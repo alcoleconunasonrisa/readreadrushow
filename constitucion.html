@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Constitución Española - Lectura y Evaluación Interactiva</title>
+    <style>
+        /* PALETA DE COLORES INSPIRADA EN LA CONSTITUCIÓN ESPAÑOLA (ROJO CARMESÍ, DORADO Y AZUL INSTITUCIONAL) */
+        :root {
+            --morado-principal: #b91c1c;
+            --morado-oscuro: #7f1d1d;
+            --lila: #dc2626;
+            --naranja: #d97706;
+            --verde: #10b981;
+            --verde-oscuro: #059669;
+            --rojo: #ef4444;
+            --amarillo: #facc15;
+            --fondo: #450a0a;
+            --texto: #1e293b;
+            --sombra: 0 10px 25px rgba(185, 28, 28, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #7f1d1d 0%, #b45309 45%, #fffbeb 100%);
+            color: var(--texto);
+            padding: 20px 10px 50px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* CABECERA ILUSTRADA */
+        header {
+            background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #d97706 100%);
+            color: white;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 24px;
+            box-shadow: var(--sombra);
+            width: 100%;
+            max-width: 960px;
+            margin-bottom: 22px;
+            border: 4px solid rgba(250, 204, 21, 0.85);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.08rem;
+            margin-top: 6px;
+            opacity: 0.96;
+            font-weight: 500;
+        }
+
+        /* BARRA DE PESTAÑAS */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 22px;
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--texto);
+            border: 2px solid #cbd5e1;
+            padding: 11px 15px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--morado-principal);
+            color: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--morado-principal);
+            color: white;
+            border-color: var(--morado-oscuro);
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.35);
+        }
+
+        .tab-btn.btn-eval {
+            background: #fef9c3;
+            border-color: var(--amarillo);
+            color: #92400e;
+        }
+
+        .tab-btn.btn-eval.active {
+            background: var(--naranja);
+            color: white;
+            border-color: #b45309;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            background: white;
+            border-radius: 26px;
+            box-shadow: var(--sombra);
+            padding: clamp(20px, 4vw, 38px);
+            width: 100%;
+            max-width: 960px;
+            border-top: 10px solid var(--morado-principal);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.28s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--morado-oscuro);
+            font-size: 1.55rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-desc {
+            margin-bottom: 20px;
+            color: #475569;
+            line-height: 1.55;
+            font-size: 1rem;
+        }
+
+        /* SECCIÓN 1: LECTURA Y RECORDATORIO */
+        .resumen-card {
+            background: #fef2f2;
+            border-left: 6px solid var(--morado-principal);
+            padding: 22px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 24px;
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+
+        .resumen-card h3 {
+            color: var(--morado-oscuro);
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        .resumen-card p + p {
+            margin-top: 12px;
+        }
+
+        .puntos-clave {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 700px) {
+            .puntos-clave {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .puntos-clave li {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .puntos-clave strong {
+            color: var(--morado-principal);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.08rem;
+        }
+
+        /* SECCIÓN 2: TEST */
+        .cat-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .cat-badge.inf {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .cat-badge.ref {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .q-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--texto);
+        }
+
+        .opts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .opt-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 13px 16px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: var(--texto);
+        }
+
+        .opt-btn:hover {
+            background: #fef2f2;
+            border-color: var(--morado-principal);
+        }
+
+        .opt-btn.selected {
+            background: #fee2e2;
+            border-color: var(--morado-principal);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        /* SECCIÓN 3: SOPA DE LETRAS */
+        .sopa-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            max-width: 430px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .celda {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.18s;
+        }
+
+        .celda:hover {
+            border-color: var(--morado-principal);
+            background: #fef2f2;
+        }
+
+        .celda.marcada {
+            background: var(--amarillo);
+            color: #713f12;
+            border-color: #eab308;
+            transform: scale(1.05);
+        }
+
+        .celda.encontrada {
+            background: var(--verde);
+            color: white;
+            border-color: var(--verde-oscuro);
+        }
+
+        .palabras-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-tag {
+            background: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #475569;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s;
+        }
+
+        .word-tag.found {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+            text-decoration: line-through;
+        }
+
+        /* SECCIÓN 4: CRUCIGRAMA (12x12 TOTALMENTE CONECTADO Y LIMPIO) */
+        .crossword-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (min-width: 860px) {
+            .crossword-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+        }
+
+        .cw-board-wrap {
+            width: 100%;
+            max-width: 470px;
+            margin: 0 auto;
+        }
+
+        #cw-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3px;
+            background: #1e293b;
+            padding: 8px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+        }
+
+        .cw-cell-empty {
+            aspect-ratio: 1;
+            background: #0f172a;
+            border-radius: 5px;
+        }
+
+        .cw-cell-box {
+            position: relative;
+            aspect-ratio: 1;
+            background: #ffffff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .cw-num {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            color: var(--morado-oscuro);
+            line-height: 1;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cw-input {
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            text-align: center;
+            font-size: clamp(0.85rem, 2.1vw, 1.12rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--texto);
+            background: transparent;
+            outline: none;
+            padding-top: 4px;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .cw-input:focus {
+            border-color: var(--morado-principal);
+            background: #fef2f2;
+        }
+
+        .cw-input.cw-active-word {
+            background: #fee2e2;
+        }
+
+        .cw-input.cw-ok {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #22c55e;
+        }
+
+        .cw-input.cw-err {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #ef4444;
+        }
+
+        .cw-clues {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cw-clue-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .cw-clue-card h3 {
+            font-size: 1.05rem;
+            color: var(--morado-principal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cw-clue-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.94rem;
+            line-height: 1.45;
+        }
+
+        .cw-clue-list li {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cw-clue-list li:hover,
+        .cw-clue-list li.active-clue {
+            border-color: var(--morado-principal);
+            background: #fef2f2;
+        }
+
+        .cw-dir-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--morado-oscuro);
+            background: #fee2e2;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .cw-status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* SECCIÓN 5: GRAMÁTICA */
+        .gram-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .gram-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .gram-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .gram-word-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--morado-principal);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .gram-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gram-choice-btn {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gram-choice-btn:hover {
+            border-color: #94a3b8;
+        }
+
+        .gram-choice-btn.selected-sustantivo {
+            background: #b91c1c;
+            color: white;
+            border-color: #7f1d1d;
+        }
+
+        .gram-choice-btn.selected-verbo {
+            background: #d97706;
+            color: white;
+            border-color: #b45309;
+        }
+
+        .gram-choice-btn.selected-adjetivo {
+            background: #0ea5e9;
+            color: white;
+            border-color: #0284c7;
+        }
+
+        /* SECCIÓN 6: ORDENAR ORACIONES */
+        .box-oracion {
+            min-height: 82px;
+            border: 3px dashed var(--morado-principal);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            background: #fef2f2;
+        }
+
+        .palabras-oracion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .chip-palabra {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #cbd5e1;
+            font-size: 1.05rem;
+            transition: all 0.18s;
+            color: var(--texto);
+        }
+
+        .chip-palabra:hover {
+            border-color: var(--morado-principal);
+            background: #fef2f2;
+        }
+
+        .chip-palabra.usada {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* SECCIÓN 7: TALLER DE ESCRITURA */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--texto);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            line-height: 1.5;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--morado-principal);
+        }
+
+        /* BOTONES GLOBALES */
+        .btn-action {
+            background: var(--morado-principal);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+        }
+
+        .btn-action:hover {
+            background: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-center-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        /* SECCIÓN 8: RESULTADOS Y PDF */
+        .eval-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .eval-score {
+            text-align: center;
+            margin: 18px 0;
+            padding: 22px;
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+        }
+
+        .eval-score .score-val {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--verde-oscuro);
+        }
+
+        .feedback-details {
+            margin-top: 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feedback-item {
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-item.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .feedback-item.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-retry-item {
+            background: white;
+            border: 1.5px solid #991b1b;
+            color: #991b1b;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-retry-item:hover {
+            background: #991b1b;
+            color: white;
+        }
+
+        /* IMPRESIÓN / PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            header, .tabs, .btn-action, .btn-retry-item, .no-print {
+                display: none !important;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .section {
+                display: none !important;
+            }
+            #sec-eval {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📜 La Constitución Española</h1>
+        <p>Lectura interactiva, juegos de palabras y autoevaluación sobre nuestras normas, derechos y deberes</p>
+    </header>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS -->
+    <nav class="tabs" aria-label="Actividades educativas">
+        <button class="tab-btn active" onclick="showTab('sec-lectura', this)">📖 Lectura</button>
+        <button class="tab-btn" onclick="showTab('sec-test', this)">📝 Test (15 Preguntas)</button>
+        <button class="tab-btn" onclick="showTab('sec-sopa', this)">🔍 Sopa de Letras</button>
+        <button class="tab-btn" onclick="showTab('sec-crucigrama', this)">✏️ Crucigrama (8 Palabras)</button>
+        <button class="tab-btn" onclick="showTab('sec-gramatica', this)">🅰️ Tipos de Palabras</button>
+        <button class="tab-btn" onclick="showTab('sec-ordenar', this)">🧩 Ordena Oraciones</button>
+        <button class="tab-btn" onclick="showTab('sec-escritura', this)">✍️ Taller de Escritura</button>
+        <button class="tab-btn btn-eval" onclick="showTab('sec-eval', this)">📊 Resultados y PDF</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- 1. LECTURA -->
+        <section id="sec-lectura" class="section active">
+            <h2>📜 La Constitución Española</h2>
+            <p class="subtitle-desc">Lee atentamente este texto sobre nuestra ley fundamental, quiénes la redactaron y qué derechos, deberes y símbolos protege.</p>
+
+            <div class="resumen-card">
+                <p>La <strong>Constitución Española</strong> es como el «manual de reglas» de nuestro país. Esta importante ley fue aprobada el <strong>6 de diciembre de 1978</strong> y marcó un hito crucial en la historia de España. Pero la actual Constitución no es la primera carta magna del país: antes de esta, otras <strong>seis constituciones</strong> han existido durante la historia de España.</p>
+
+                <h3>Los Padres de la Constitución</h3>
+                <p>La Constitución Española es como un <strong>mapa</strong> que guía la convivencia de los españoles, estableciendo las reglas fundamentales del país. Pero, ¿quién fue el cerebro detrás de este mapa? Aquí es donde entran en juego <strong>«Los Padres de la Constitución»</strong>, <strong>siete ponentes</strong> que se encargaron de la redacción de la Constitución Española de 1978; entre sus nombres podemos encontrar a Gabriel Cisneros Laborda, Jordi Solé Tura o Miguel Herrero y Rodríguez de Miñón.</p>
+
+                <h3>Derechos, deberes y valores fundamentales</h3>
+                <p>¿Pero qué tiene de especial la Constitución? Bueno, tiene algunas reglas muy importantes. Primero, establece que España es un <strong>«Estado social y democrático de Derecho»</strong>. Eso significa que todos tienen <strong>derechos y deberes</strong>, y que viven en un país donde la <strong>justicia</strong> y la <strong>igualdad</strong> son fundamentales.</p>
+                <p>La Constitución también habla sobre cómo elegir a quienes nos representan, cómo se organiza el gobierno y qué derechos tienen los ciudadanos. Además, protege cosas muy importantes, como la <strong>libertad</strong>, la <strong>privacidad</strong> y la <strong>dignidad</strong>.</p>
+
+                <h3>Símbolos de identidad y unidad</h3>
+                <p>Nuestra Constitución Española no solo es un conjunto de reglas, sino que también da vida a algunos de los símbolos más destacados del país. Estos símbolos, como la <strong>bandera</strong> y el <strong>himno nacional</strong>, son como emblemas que representan su <strong>identidad</strong> y <strong>unidad</strong>.</p>
+            </div>
+
+            <ul class="puntos-clave">
+                <li>
+                    <strong>📅 6 de diciembre de 1978:</strong>
+                    Fecha en la que se aprobó nuestra Constitución actual, tras haber existido otras seis constituciones anteriores en España.
+                </li>
+                <li>
+                    <strong>✍️ Siete ponentes:</strong>
+                    «Los Padres de la Constitución» fueron los siete encargados de redactar las reglas que guían nuestra convivencia.
+                </li>
+                <li>
+                    <strong>⚖️ Justicia, igualdad y libertad:</strong>
+                    Todos los ciudadanos tenemos derechos y deberes, y se protegen la libertad, la privacidad y la dignidad.
+                </li>
+                <li>
+                    <strong>🇪🇸 Bandera e himno nacional:</strong>
+                    Son los emblemas reconocidos en la Constitución que representan nuestra identidad y unidad.
+                </li>
+            </ul>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-test', 1)">¡Comenzar las Actividades! 🚀</button>
+            </div>
+        </section>
+
+        <!-- 2. TEST (15 PREGUNTAS CON RESPUESTAS REPARTIDAS ENTRE A, B, C Y D) -->
+        <section id="sec-test" class="section">
+            <h2>📝 Comprensión Lectora y Reflexión (15 Preguntas)</h2>
+            <p class="subtitle-desc">Elige la respuesta correcta para cada pregunta. Lee con atención todas las opciones antes de decidir:</p>
+            <div id="quiz-container"></div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-sopa', 2)">Siguiente: Sopa de Letras 🔍</button>
+            </div>
+        </section>
+
+        <!-- 3. SOPA DE LETRAS INTERACTIVA -->
+        <section id="sec-sopa" class="section">
+            <h2>🔍 Sopa de Letras de la Constitución</h2>
+            <p class="subtitle-desc">Haz clic en las letras para encontrar las 6 palabras clave de la lectura. Si te equivocas, vuelve a pulsar la casilla para desmarcarla:</p>
+            <div class="sopa-wrapper">
+                <div class="palabras-lista">
+                    <span class="word-tag" id="p-REGLAS">REGLAS</span>
+                    <span class="word-tag" id="p-HIMNO">HIMNO</span>
+                    <span class="word-tag" id="p-MAPA">MAPA</span>
+                    <span class="word-tag" id="p-BANDERA">BANDERA</span>
+                    <span class="word-tag" id="p-DEBERES">DEBERES</span>
+                    <span class="word-tag" id="p-JUSTICIA">JUSTICIA</span>
+                </div>
+                <div id="sopa-grid"></div>
+            </div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-crucigrama', 3)">Siguiente: Crucigrama ✏️</button>
+            </div>
+        </section>
+
+        <!-- 4. CRUCIGRAMA INTERACTIVO (12x12) - LIMPIO Y ADAPTADO A 10 AÑOS -->
+        <section id="sec-crucigrama" class="section">
+            <h2>✏️ Crucigrama de la Constitución (8 Palabras)</h2>
+            <p class="subtitle-desc">Escribe una letra en cada casilla siguiendo las pistas. Todas las palabras se cruzan correctamente sin montarse. Si haces clic dos veces en una casilla de cruce, cambiarás entre horizontal y vertical:</p>
+
+            <div class="crossword-layout">
+                <div class="cw-board-wrap">
+                    <div id="cw-grid" aria-label="Cuadrícula del crucigrama"></div>
+                    <div style="text-align: center;">
+                        <span id="cw-dir-indicator" class="cw-dir-badge">Dirección activa: ➡️ Horizontal</span>
+                    </div>
+                    <div id="cw-status" class="cw-status-msg"></div>
+                    <div class="btn-center-wrap" style="margin-top: 16px;">
+                        <button class="btn-action" style="background: var(--verde); padding: 11px 20px; font-size: 0.95rem;" onclick="comprobarCrucigrama()">✅ Comprobar Crucigrama</button>
+                        <button class="btn-action" style="background: #64748b; padding: 11px 20px; font-size: 0.95rem;" onclick="limpiarCrucigrama()">🗑️ Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="cw-clues">
+                    <div class="cw-clue-card">
+                        <h3>➡️ Horizontales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-3-H" onclick="focusWord(3, 'H')"><strong>3.</strong> Dibujo o guía con la que el texto compara la Constitución (4 letras).</li>
+                            <li id="clue-7-H" onclick="focusWord(7, 'H')"><strong>7.</strong> Número de ponentes llamados «Los Padres de la Constitución» (5 letras).</li>
+                            <li id="clue-8-H" onclick="focusWord(8, 'H')"><strong>8.</strong> Valor fundamental junto a la justicia que significa que todos valemos lo mismo (8 letras).</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-clue-card">
+                        <h3>⬇️ Verticales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-1-V" onclick="focusWord(1, 'V')"><strong>1.</strong> Música oficial del país que, junto a la bandera, es un símbolo nacional (5 letras).</li>
+                            <li id="clue-2-V" onclick="focusWord(2, 'V')"><strong>2.</strong> Nombre con el que se conoce a los siete redactores de la Constitución: «Los ... de la Constitución» (6 letras).</li>
+                            <li id="clue-4-V" onclick="focusWord(4, 'V')"><strong>4.</strong> Derecho muy importante que protege la Constitución junto a la privacidad y la dignidad (8 letras).</li>
+                            <li id="clue-5-V" onclick="focusWord(5, 'V')"><strong>5.</strong> Lo que tenemos todos los ciudadanos junto con los deberes (8 letras).</li>
+                            <li id="clue-6-V" onclick="focusWord(6, 'V')"><strong>6.</strong> Lo que representan la bandera y el himno junto a la identidad del país (6 letras).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-gramatica', 4)">Siguiente: Tipos de Palabras 🅰️</button>
+            </div>
+        </section>
+
+        <!-- 5. GRAMÁTICA -->
+        <section id="sec-gramatica" class="section">
+            <h2>🅰️ Clasifica cada Palabra</h2>
+            <p class="subtitle-desc">Selecciona si cada palabra extraída del texto es un <strong>Sustantivo</strong>, un <strong>Verbo</strong> o un <strong>Adjetivo</strong>:</p>
+
+            <div class="gram-list" id="gram-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-ordenar', 5)">Siguiente: Ordena Oraciones 🧩</button>
+            </div>
+        </section>
+
+        <!-- 6. ORDENAR ORACIONES (6 FRASES INCLUYENDO 2 DE ~10 PALABRAS) -->
+        <section id="sec-ordenar" class="section">
+            <h2>🧩 Ordena la Oración</h2>
+            <p class="subtitle-desc">Construye frases clave de la lectura pulsando sobre las fichas desordenadas en el orden correcto:</p>
+
+            <div style="text-align: center; font-weight: 800; color: var(--morado-oscuro); margin-bottom: 14px; font-size: 1.1rem;">
+                Frase <span id="ord-current-idx">1</span> de 6
+            </div>
+
+            <div class="box-oracion" id="drop-oracion"></div>
+            <div class="palabras-oracion" id="words-oracion"></div>
+
+            <div class="btn-center-wrap" style="margin-top: 18px;">
+                <button class="btn-action" style="background: var(--rojo);" onclick="clearOracion()">🗑️ Borrar y rehacer</button>
+                <button class="btn-action" style="background: var(--verde);" id="btn-next-ord" onclick="nextOracion()">Siguiente Frase ⏭️</button>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-escritura', 6)">Siguiente: Taller de Escritura ✍️</button>
+            </div>
+        </section>
+
+        <!-- 7. TALLER DE ESCRITURA -->
+        <section id="sec-escritura" class="section">
+            <h2>✍️ Taller de Escritura y Reflexión</h2>
+            <p class="subtitle-desc">Completa tus datos y responde a las dos partes de este taller basado en la Constitución Española:</p>
+
+            <div class="form-group">
+                <label for="alumno-nombre">👤 Nombre y Apellidos:</label>
+                <input type="text" id="alumno-nombre" class="form-control" placeholder="Escribe tu nombre y apellidos aquí...">
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-historia">📖 1. Lo que he aprendido sobre la Constitución Española:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    Explica con tus propias palabras qué es la Constitución Española, cuándo se aprobó, quiénes fueron sus «Padres» y por qué se compara con un manual de reglas o un mapa.
+                </p>
+                <textarea id="alumno-texto-historia" class="form-control" rows="5" placeholder="Escribe aquí tu explicación sobre la Constitución..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-ods">🌟 2. Nuestros derechos y deberes en el colegio y en la sociedad:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    Elige dos derechos o valores que protege la Constitución (como la igualdad, la libertad, la justicia o la dignidad) y explica qué deberes podemos cumplir en clase para respetarlos entre todos.
+                </p>
+                <textarea id="alumno-texto-ods" class="form-control" rows="5" placeholder="Escribe aquí tus ideas sobre derechos y deberes..."></textarea>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--naranja);">🏆 Finalizar y Ver Resultados</button>
+            </div>
+        </section>
+
+        <!-- 8. RESULTADOS Y PDF -->
+        <section id="sec-eval" class="section">
+            <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--verde);">🔄 Actualizar Evaluación</button>
+            </div>
+
+            <h2>📊 Ficha de Autoevaluación Global</h2>
+            <p class="subtitle-desc">Comprueba tus aciertos y usa los botones rojos si necesitas volver atrás para corregir:</p>
+
+            <div class="eval-card" id="eval-print-area">
+                <div style="text-align: center; margin-bottom: 14px;">
+                    <h3 style="color: var(--morado-oscuro); font-size: 1.3rem;">Informe de Progreso: La Constitución Española</h3>
+                    <p style="margin-top: 6px;"><strong>Estudiante:</strong> <span id="rep-nombre">(No especificado)</span></p>
+                </div>
+
+                <div class="eval-score">
+                    <div style="font-weight: 700; color: #166534;">Puntuación Total Consolidada</div>
+                    <div class="score-val"><span id="rep-nota">0.0</span> <small style="font-size: 1.25rem; color: #64748b;">/ 10</small></div>
+                    <div id="rep-insignia" style="margin-top: 6px; font-weight: 800; color: var(--morado-principal);"></div>
+                </div>
+
+                <div class="feedback-details" id="feedback-container">
+                    <p style="text-align: center; color: #64748b;">Pulsa el botón superior para generar tu informe de corrección.</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <strong>📖 1. Resumen sobre la Constitución Española:</strong>
+                    <div id="rep-redaccion-historia" style="margin-top: 8px; margin-bottom: 16px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+
+                    <strong>🌟 2. Reflexión sobre derechos y deberes:</strong>
+                    <div id="rep-redaccion-ods" style="margin-top: 8px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap no-print">
+                <button class="btn-action" onclick="window.print();" style="background: var(--naranja);">🖨️ Descargar e Imprimir Evaluación en PDF</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           NAVEGACIÓN ENTRE PESTAÑAS
+           ========================================================= */
+        function showTab(id, btnEl) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const btns = document.querySelectorAll('.tab-btn');
+                const tabsMap = {
+                    'sec-lectura': 0,
+                    'sec-test': 1,
+                    'sec-sopa': 2,
+                    'sec-crucigrama': 3,
+                    'sec-gramatica': 4,
+                    'sec-ordenar': 5,
+                    'sec-escritura': 6,
+                    'sec-eval': 7
+                };
+                if (tabsMap[id] !== undefined && btns[tabsMap[id]]) {
+                    btns[tabsMap[id]].classList.add('active');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToTab(id, idx) {
+            const btns = document.querySelectorAll('.tab-btn');
+            showTab(id, btns[idx]);
+        }
+
+        /* =========================================================
+           1. TEST DE COMPRENSIÓN LECTORA (15 PREGUNTAS EQUILIBRADAS A/B/C/D)
+           ========================================================= */
+        const preguntas = [
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "1. ¿Con qué objeto compara el primer párrafo a la Constitución Española?",
+                opts: [
+                    "a) Con un libro de cuentos tradicionales sobre la historia antigua.",
+                    "b) Con una enciclopedia de ciencias naturales y geografía.",
+                    "c) Con el «manual de reglas» de nuestro país.",
+                    "d) Con un diccionario de palabras difíciles del idioma español."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "2. ¿En qué fecha exacta fue aprobada la actual Constitución Española?",
+                opts: [
+                    "a) El 12 de octubre de 1492.",
+                    "b) El 1 de enero de 2000.",
+                    "c) El 23 de abril de 1616.",
+                    "d) El 6 de diciembre de 1978."
+                ],
+                ans: 3
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "3. ¿Cuántas constituciones existieron en la historia de España antes de la actual?",
+                opts: [
+                    "a) Otras seis constituciones.",
+                    "b) Ninguna, porque la de 1978 fue la primera de toda la historia.",
+                    "c) Solo una constitución escrita hace diez años.",
+                    "d) Veinte constituciones aprobadas en el mismo mes."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "4. ¿Cuántos ponentes se encargaron de redactar la Constitución Española de 1978?",
+                opts: [
+                    "a) Tres ponentes elegidos por sorteo en el colegio.",
+                    "b) Siete ponentes conocidos como «Los Padres de la Constitución».",
+                    "c) Doce ponentes venidos de otros continentes.",
+                    "d) Cincuenta ponentes que trabajaron durante un siglo."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "5. ¿Qué tres nombres de «Los Padres de la Constitución» aparecen mencionados en el texto?",
+                opts: [
+                    "a) Miguel de Cervantes, Francisco de Goya y Federico García Lorca.",
+                    "b) Cristóbal Colón, Hernán Cortés y Francisco Pizarro.",
+                    "c) Rafael Nadal, Pau Gasol e Iker Casillas.",
+                    "d) Gabriel Cisneros Laborda, Jordi Solé Tura y Miguel Herrero y Rodríguez de Miñón."
+                ],
+                ans: 3
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "6. ¿Cómo define la Constitución a España según el tercer párrafo?",
+                opts: [
+                    "a) Como un territorio sin normas ni representantes elegidos.",
+                    "b) Como una isla dedicada únicamente al comercio marítimo.",
+                    "c) Como un «Estado social y democrático de Derecho».",
+                    "d) Como un país donde solo existen deberes pero ningún derecho."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "7. ¿Qué dos símbolos destacados del país menciona el último párrafo de la lectura?",
+                opts: [
+                    "a) La bandera y el himno nacional.",
+                    "b) El mapa de carreteras y el reloj de la plaza.",
+                    "c) Una medalla deportiva y un trofeo de fútbol.",
+                    "d) Un castillo medieval y un barco de vela."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "8. ¿Por qué dice el texto que la Constitución Española es como un «mapa»?",
+                opts: [
+                    "a) Porque sirve para encontrar tesoros escondidos en las montañas.",
+                    "b) Porque guía la convivencia de los españoles estableciendo las reglas fundamentales del país.",
+                    "c) Porque indica el tiempo meteorológico que va a hacer cada semana.",
+                    "d) Porque muestra todas las líneas de autobús y tren de las ciudades."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "9. ¿Qué significa vivir en un «Estado social y democrático de Derecho» según la lectura?",
+                opts: [
+                    "a) Que cada persona puede hacer lo que quiera sin respetar ninguna ley.",
+                    "b) Que solo los adultos tienen derechos y los niños no están protegidos.",
+                    "c) Que las leyes cambian todos los días según el humor de cada uno.",
+                    "d) Que todos tienen derechos y deberes, y viven en un país donde la justicia y la igualdad son fundamentales."
+                ],
+                ans: 3
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "10. Además de los derechos y deberes, ¿qué aspectos sobre el funcionamiento del país explica la Constitución?",
+                opts: [
+                    "a) Cómo cocinar los platos típicos de cada comunidad autónoma.",
+                    "b) Cómo elegir a quienes nos representan y cómo se organiza el gobierno.",
+                    "c) Cómo construir viviendas y carreteras en todo el territorio.",
+                    "d) Cómo se organizan los torneos escolares de cada provincia."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "11. ¿Qué tres bienes personales importantes protege la Constitución según el cuarto párrafo?",
+                opts: [
+                    "a) El dinero, los juguetes y las vacaciones de verano.",
+                    "b) La velocidad, la fuerza física y la fama en televisión.",
+                    "c) La libertad, la privacidad y la dignidad.",
+                    "d) Los teléfonos móviles, los ordenadores y las bicicletas."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "12. ¿Qué representan emblemas como la bandera y el himno nacional según el texto?",
+                opts: [
+                    "a) La obligación de viajar al extranjero todos los años.",
+                    "b) El recuerdo de las seis constituciones anteriores del siglo XIX.",
+                    "c) Las normas de circulación de las ciudades españolas.",
+                    "d) La identidad y la unidad del país."
+                ],
+                ans: 3
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "13. ¿Por qué es necesario que existan tanto «derechos» como «deberes» para una buena convivencia?",
+                opts: [
+                    "a) Porque los derechos nos protegen y los deberes nos recuerdan nuestras responsabilidades para respetar a los demás.",
+                    "b) Porque los deberes sirven para quitarles los derechos a los demás compañeros.",
+                    "c) Porque en un país democrático nadie tiene que cumplir ninguna norma.",
+                    "d) Porque solo las personas que redactan leyes deben respetarlas."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "14. ¿Qué pasaría en un país o en un colegio si no existiera un «manual de reglas» común?",
+                opts: [
+                    "a) Todo funcionaría mejor porque nadie tendría que ponerse de acuerdo.",
+                    "b) No sabríamos qué normas respetar para convivir en paz ni cómo proteger los derechos de cada persona.",
+                    "c) Todos tendrían exactamente los mismos gustos y opiniones sin necesidad de hablar.",
+                    "d) No haría falta elegir representantes ni organizar el gobierno."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "15. ¿Por qué se celebra cada 6 de diciembre el Día de la Constitución en España?",
+                opts: [
+                    "a) Porque ese día se inventó la primera bandera del mundo.",
+                    "b) Porque ese día se celebran las elecciones en todos los colegios.",
+                    "c) Porque conmemoramos la aprobación de la Constitución de 1978, que garantiza nuestra convivencia y derechos.",
+                    "d) Porque ese día se escribieron las seis constituciones anteriores a la vez."
+                ],
+                ans: 2
+            }
+        ];
+
+        let userAnswersTest = Array(15).fill(null);
+
+        function renderTest() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+            preguntas.forEach((p, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "q-card";
+                card.innerHTML = `
+                    <span class="cat-badge ${p.cls}">${p.cat}</span>
+                    <div class="q-title">${p.q}</div>
+                `;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "opts-grid";
+
+                p.opts.forEach((o, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `opt-btn ${userAnswersTest[qIdx] === oIdx ? 'selected' : ''}`;
+                    btn.innerText = o;
+                    btn.onclick = () => {
+                        if (userAnswersTest[qIdx] === oIdx) {
+                            userAnswersTest[qIdx] = null;
+                            btn.classList.remove('selected');
+                        } else {
+                            userAnswersTest[qIdx] = oIdx;
+                            Array.from(optsDiv.children).forEach(c => c.classList.remove('selected'));
+                            btn.classList.add('selected');
+                        }
+                    };
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(optsDiv);
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           2. SOPA DE LETRAS INTERACTIVA (SIN COLISIONES ENTRE PALABRAS)
+           ========================================================= */
+        const palabrasSopa = ["REGLAS", "HIMNO", "MAPA", "BANDERA", "DEBERES", "JUSTICIA"];
+        const filasSopa = 10, colsSopa = 10;
+        let tableroSopa = Array(filasSopa).fill().map(() => Array(colsSopa).fill(''));
+        let coordenadasPalabras = {};
+        let palabrasEncontradasSopa = new Set();
+
+        function generarSopa() {
+            const posiciones = [
+                { word: "REGLAS",   r: 0, c: 1, vert: false },
+                { word: "HIMNO",    r: 2, c: 0, vert: false },
+                { word: "MAPA",     r: 4, c: 2, vert: false },
+                { word: "BANDERA",  r: 6, c: 1, vert: false },
+                { word: "DEBERES",  r: 1, c: 9, vert: true  },
+                { word: "JUSTICIA", r: 9, c: 1, vert: false }
+            ];
+
+            posiciones.forEach(p => {
+                coordenadasPalabras[p.word] = [];
+                for (let i = 0; i < p.word.length; i++) {
+                    const rr = p.r + (p.vert ? i : 0);
+                    const cc = p.c + (p.vert ? 0 : i);
+                    tableroSopa[rr][cc] = p.word[i];
+                    coordenadasPalabras[p.word].push(`${rr}-${cc}`);
+                }
+            });
+
+            const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+            const sopaGrid = document.getElementById('sopa-grid');
+            sopaGrid.innerHTML = "";
+
+            for (let r = 0; r < filasSopa; r++) {
+                for (let c = 0; c < colsSopa; c++) {
+                    if (tableroSopa[r][c] === '') {
+                        tableroSopa[r][c] = letras[Math.floor(Math.random() * letras.length)];
+                    }
+                    const celda = document.createElement('div');
+                    celda.className = 'celda';
+                    celda.dataset.coord = `${r}-${c}`;
+                    celda.innerText = tableroSopa[r][c];
+                    celda.onclick = function () {
+                        if (this.classList.contains('encontrada')) return;
+                        this.classList.toggle('marcada');
+                        chequearSopa();
+                    };
+                    sopaGrid.appendChild(celda);
+                }
+            }
+        }
+
+        function chequearSopa() {
+            const marcadasSet = new Set();
+            document.querySelectorAll('.celda.marcada').forEach(m => {
+                marcadasSet.add(m.dataset.coord);
+            });
+
+            palabrasSopa.forEach(pal => {
+                if (palabrasEncontradasSopa.has(pal)) return;
+                const coords = coordenadasPalabras[pal];
+                const todasMarcadas = coords.every(coord => marcadasSet.has(coord));
+                if (todasMarcadas) {
+                    palabrasEncontradasSopa.add(pal);
+                    const tagEl = document.getElementById("p-" + pal);
+                    if (tagEl) tagEl.classList.add('found');
+
+                    coords.forEach(coord => {
+                        const cellEl = document.querySelector(`.celda[data-coord="${coord}"]`);
+                        if (cellEl) {
+                            cellEl.classList.remove('marcada');
+                            cellEl.classList.add('encontrada');
+                        }
+                    });
+                }
+            });
+        }
+
+        /* =========================================================
+           3. CRUCIGRAMA INTERACTIVO (12x12) - 100% CONECTADO Y LIMPIO
+           ========================================================= */
+        const crosswordWords = [
+            { num: 1, dir: 'V', word: 'HIMNO',    r: 0,  c: 2 },
+            { num: 2, dir: 'V', word: 'PADRES',   r: 1,  c: 5 },
+            { num: 3, dir: 'H', word: 'MAPA',     r: 2,  c: 2 },
+            { num: 4, dir: 'V', word: 'LIBERTAD', r: 3,  c: 7 },
+            { num: 5, dir: 'V', word: 'DERECHOS', r: 3,  c: 9 },
+            { num: 6, dir: 'V', word: 'UNIDAD',   r: 6,  c: 3 },
+            { num: 7, dir: 'H', word: 'SIETE',    r: 6,  c: 5 },
+            { num: 8, dir: 'H', word: 'IGUALDAD', r: 10, c: 0 }
+        ];
+
+        const cwRows = 12;
+        const cwCols = 12;
+        let cwSolutionMap = {};
+        let cwCurrentDir = 'H';
+        let cwLastClickedKey = null;
+
+        function updateCwDirectionUI(r, c) {
+            const indicator = document.getElementById('cw-dir-indicator');
+            if (indicator) {
+                indicator.textContent = cwCurrentDir === 'H'
+                    ? 'Dirección activa: ➡️ Horizontal'
+                    : 'Dirección activa: ⬇️ Vertical';
+            }
+
+            document.querySelectorAll('.cw-input').forEach(el => el.classList.remove('cw-active-word'));
+            document.querySelectorAll('.cw-clue-list li').forEach(li => li.classList.remove('active-clue'));
+
+            const cellData = cwSolutionMap[`${r}-${c}`];
+            if (!cellData) return;
+
+            const activeWordObj = cellData.words.find(w => w.dir === cwCurrentDir) || cellData.words[0];
+            if (!activeWordObj) return;
+
+            const clueEl = document.getElementById(`clue-${activeWordObj.num}-${activeWordObj.dir}`);
+            if (clueEl) clueEl.classList.add('active-clue');
+
+            for (let i = 0; i < activeWordObj.word.length; i++) {
+                const rr = activeWordObj.r + (activeWordObj.dir === 'V' ? i : 0);
+                const cc = activeWordObj.c + (activeWordObj.dir === 'H' ? i : 0);
+                const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                if (inp) inp.classList.add('cw-active-word');
+            }
+        }
+
+        function buildCrossword() {
+            cwSolutionMap = {};
+
+            crosswordWords.forEach(item => {
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const key = `${rr}-${cc}`;
+                    if (!cwSolutionMap[key]) {
+                        cwSolutionMap[key] = { letter: item.word[i], nums: [], words: [] };
+                    }
+                    cwSolutionMap[key].words.push(item);
+                    if (i === 0 && !cwSolutionMap[key].nums.includes(item.num)) {
+                        cwSolutionMap[key].nums.push(item.num);
+                    }
+                }
+            });
+
+            const gridEl = document.getElementById('cw-grid');
+            gridEl.innerHTML = '';
+
+            for (let r = 0; r < cwRows; r++) {
+                for (let c = 0; c < cwCols; c++) {
+                    const key = `${r}-${c}`;
+                    const cellData = cwSolutionMap[key];
+
+                    if (!cellData) {
+                        const emptyDiv = document.createElement('div');
+                        emptyDiv.className = 'cw-cell-empty';
+                        gridEl.appendChild(emptyDiv);
+                    } else {
+                        const box = document.createElement('div');
+                        box.className = 'cw-cell-box';
+
+                        if (cellData.nums.length > 0) {
+                            const numSpan = document.createElement('span');
+                            numSpan.className = 'cw-num';
+                            numSpan.textContent = cellData.nums.join('/');
+                            box.appendChild(numSpan);
+                        }
+
+                        const inp = document.createElement('input');
+                        inp.type = 'text';
+                        inp.maxLength = 1;
+                        inp.className = 'cw-input';
+                        inp.dataset.r = r;
+                        inp.dataset.c = c;
+                        inp.setAttribute('aria-label', `Fila ${r + 1}, Columna ${c + 1}`);
+
+                        inp.addEventListener('click', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (cwLastClickedKey === key && hasH && hasV) {
+                                cwCurrentDir = cwCurrentDir === 'H' ? 'V' : 'H';
+                            } else if (hasH && !hasV) {
+                                cwCurrentDir = 'H';
+                            } else if (hasV && !hasH) {
+                                cwCurrentDir = 'V';
+                            }
+                            cwLastClickedKey = key;
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('focus', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (hasH && !hasV) cwCurrentDir = 'H';
+                            else if (hasV && !hasH) cwCurrentDir = 'V';
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('input', (e) => {
+                            inp.classList.remove('cw-ok', 'cw-err');
+                            document.getElementById('cw-status').style.display = 'none';
+                            const val = e.target.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ]/g, '').toUpperCase();
+                            e.target.value = val.slice(-1);
+
+                            if (e.target.value) {
+                                moveFocusCw(r, c, 1);
+                            }
+                        });
+
+                        inp.addEventListener('keydown', (e) => {
+                            if (e.key === 'Backspace' && !inp.value) {
+                                e.preventDefault();
+                                moveFocusCw(r, c, -1);
+                            } else if (e.key === 'ArrowRight') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c + 1);
+                            } else if (e.key === 'ArrowLeft') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c - 1);
+                            } else if (e.key === 'ArrowDown') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r + 1, c);
+                            } else if (e.key === 'ArrowUp') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r - 1, c);
+                            }
+                        });
+
+                        box.appendChild(inp);
+                        gridEl.appendChild(box);
+                    }
+                }
+            }
+        }
+
+        function focusCell(r, c) {
+            const target = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+            if (target) target.focus();
+        }
+
+        function moveFocusCw(r, c, step) {
+            const nr = r + (cwCurrentDir === 'V' ? step : 0);
+            const nc = c + (cwCurrentDir === 'H' ? step : 0);
+            focusCell(nr, nc);
+        }
+
+        function focusWord(num, dir) {
+            const item = crosswordWords.find(w => w.num === num && (!dir || w.dir === dir));
+            if (!item) return;
+            cwCurrentDir = item.dir;
+            cwLastClickedKey = `${item.r}-${item.c}`;
+            focusCell(item.r, item.c);
+            updateCwDirectionUI(item.r, item.c);
+        }
+
+        function normalizeLetter(ch) {
+            return (ch || '')
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[̀-ͯ]/g, "");
+        }
+
+        function contarPalabrasCrucigramaCorrectas() {
+            let correctas = 0;
+            crosswordWords.forEach(item => {
+                let palabraUsuario = '';
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                    palabraUsuario += normalizeLetter(inp ? inp.value : '');
+                }
+                if (palabraUsuario === item.word) {
+                    correctas++;
+                }
+            });
+            return correctas;
+        }
+
+        function comprobarCrucigrama() {
+            Object.keys(cwSolutionMap).forEach(key => {
+                const [r, c] = key.split('-');
+                const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+                if (!inp) return;
+                const val = normalizeLetter(inp.value);
+                inp.classList.remove('cw-ok', 'cw-err');
+                if (val === cwSolutionMap[key].letter) {
+                    inp.classList.add('cw-ok');
+                } else if (val !== '') {
+                    inp.classList.add('cw-err');
+                }
+            });
+
+            const aciertos = contarPalabrasCrucigramaCorrectas();
+            const statusEl = document.getElementById('cw-status');
+            statusEl.style.display = 'block';
+            if (aciertos === 8) {
+                statusEl.style.background = '#dcfce7';
+                statusEl.style.color = '#166534';
+                statusEl.textContent = '🎉 ¡Fantástico! Has completado las 8 palabras del crucigrama correctamente.';
+            } else {
+                statusEl.style.background = '#fef9c3';
+                statusEl.style.color = '#854d0e';
+                statusEl.textContent = `⭐ Llevas ${aciertos} de 8 palabras correctas. ¡Sigue completando!`;
+            }
+        }
+
+        function limpiarCrucigrama() {
+            document.querySelectorAll('.cw-input').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('cw-ok', 'cw-err');
+            });
+            document.getElementById('cw-status').style.display = 'none';
+        }
+
+        /* =========================================================
+           4. GRAMÁTICA (ORDEN VARIADO SIN SECUENCIA REPETITIVA)
+           ========================================================= */
+        const palabrasGram = [
+            { p: "Aprobar",      t: "verbo" },
+            { p: "Bandera",      t: "sustantivo" },
+            { p: "Importante",   t: "adjetivo" },
+            { p: "Democrático",  t: "adjetivo" },
+            { p: "Proteger",     t: "verbo" },
+            { p: "Justicia",     t: "sustantivo" },
+            { p: "Gobierno",     t: "sustantivo" },
+            { p: "Nacional",     t: "adjetivo" },
+            { p: "Elegir",       t: "verbo" },
+            { p: "Libertad",     t: "sustantivo" },
+            { p: "Representar",  t: "verbo" },
+            { p: "Dignidad",     t: "sustantivo" }
+        ];
+
+        let userGramAnswers = Array(12).fill(null);
+
+        function renderGrammar() {
+            const container = document.getElementById('gram-container');
+            container.innerHTML = "";
+
+            palabrasGram.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = "gram-item";
+
+                const wordLabel = document.createElement('div');
+                wordLabel.className = "gram-word-title";
+                wordLabel.innerText = item.p;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = "gram-btn-group";
+
+                const cats = [
+                    { id: "sustantivo", label: "SUSTANTIVO" },
+                    { id: "verbo",      label: "VERBO" },
+                    { id: "adjetivo",   label: "ADJETIVO" }
+                ];
+
+                cats.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = "gram-choice-btn";
+                    if (userGramAnswers[idx] === cat.id) {
+                        btn.classList.add("selected-" + cat.id);
+                    }
+                    btn.innerText = cat.label;
+                    btn.onclick = () => {
+                        if (userGramAnswers[idx] === cat.id) {
+                            userGramAnswers[idx] = null;
+                        } else {
+                            userGramAnswers[idx] = cat.id;
+                        }
+                        renderGrammar();
+                    };
+                    btnGroup.appendChild(btn);
+                });
+
+                row.appendChild(wordLabel);
+                row.appendChild(btnGroup);
+                container.appendChild(row);
+            });
+        }
+
+        /* =========================================================
+           5. ORDENAR ORACIONES (6 FRASES, INCLUIDAS 2 DE ~10 PALABRAS)
+           ========================================================= */
+        const datosOraciones = [
+            {
+                s: "Todos tienen derechos y deberes.",
+                words: ["Todos", "tienen", "derechos", "y", "deberes."]
+            },
+            {
+                s: "La justicia y la igualdad son fundamentales.",
+                words: ["La", "justicia", "y", "la", "igualdad", "son", "fundamentales."]
+            },
+            {
+                s: "La Constitución protege la libertad y la dignidad.",
+                words: ["La", "Constitución", "protege", "la", "libertad", "y", "la", "dignidad."]
+            },
+            {
+                s: "Siete ponentes redactaron la Constitución de 1978.",
+                words: ["Siete", "ponentes", "redactaron", "la", "Constitución", "de", "1978."]
+            },
+            {
+                s: "La Constitución Española es como el manual de reglas de nuestro país.",
+                words: ["La", "Constitución", "Española", "es", "como", "el", "manual", "de", "reglas", "de", "nuestro", "país."]
+            },
+            {
+                s: "La bandera y el himno nacional representan su identidad y unidad.",
+                words: ["La", "bandera", "y", "el", "himno", "nacional", "representan", "su", "identidad", "y", "unidad."]
+            }
+        ];
+
+        let ordIdx = 0;
+        let ordUserWords = Array(6).fill().map(() => []);
+        let ordShuffledWords = datosOraciones.map(item => [...item.words].sort(() => Math.random() - 0.5));
+
+        function loadOracion() {
+            document.getElementById('ord-current-idx').innerText = ordIdx + 1;
+            const dropZone = document.getElementById('drop-oracion');
+            const wordsZone = document.getElementById('words-oracion');
+
+            dropZone.innerHTML = "";
+            wordsZone.innerHTML = "";
+
+            ordUserWords[ordIdx].forEach((w, wIdx) => {
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                chip.onclick = () => deselectWord(wIdx);
+                dropZone.appendChild(chip);
+            });
+
+            ordShuffledWords[ordIdx].forEach((w) => {
+                const countInUser = ordUserWords[ordIdx].filter(item => item === w).length;
+                const countInOriginal = ordShuffledWords[ordIdx].filter(item => item === w).length;
+
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                if (countInUser >= countInOriginal) {
+                    chip.classList.add('usada');
+                } else {
+                    chip.onclick = () => selectWord(w);
+                }
+                wordsZone.appendChild(chip);
+            });
+        }
+
+        function selectWord(w) {
+            ordUserWords[ordIdx].push(w);
+            loadOracion();
+        }
+
+        function deselectWord(wIdx) {
+            ordUserWords[ordIdx].splice(wIdx, 1);
+            loadOracion();
+        }
+
+        function clearOracion() {
+            ordUserWords[ordIdx] = [];
+            loadOracion();
+        }
+
+        function nextOracion() {
+            ordIdx = (ordIdx + 1) % datosOraciones.length;
+            loadOracion();
+        }
+
+        /* =========================================================
+           6. EVALUACIÓN GLOBAL E INFORME DETALLADO
+           ========================================================= */
+        function evaluarYVerResultados() {
+            let totalAciertosTest = 0;
+            let feedbackHtml = "";
+
+            preguntas.forEach((p, idx) => {
+                if (userAnswersTest[idx] === p.ans) {
+                    totalAciertosTest++;
+                    feedbackHtml += `<div class="feedback-item correct"><span>✓ Test - Pregunta ${idx + 1}: Correcta</span></div>`;
+                } else {
+                    feedbackHtml += `<div class="feedback-item incorrect">
+                        <span>✗ Test - Pregunta ${idx + 1}: Incorrecta o sin responder</span>
+                        <button class="btn-retry-item" onclick="goToTab('sec-test', 1)">Corregir en Test 📝</button>
+                    </div>`;
+                }
+            });
+
+            const totalSopa = palabrasEncontradasSopa.size;
+            if (totalSopa === 6) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Sopa de Letras: ¡6 / 6 palabras encontradas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Sopa de Letras: ${totalSopa} / 6 palabras encontradas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-sopa', 2)">Buscar palabras 🔍</button>
+                </div>`;
+            }
+
+            const totalCrucigrama = contarPalabrasCrucigramaCorrectas();
+            if (totalCrucigrama === 8) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Crucigrama: ¡8 / 8 palabras completadas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Crucigrama: ${totalCrucigrama} / 8 palabras correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-crucigrama', 3)">Completar crucigrama ✏️</button>
+                </div>`;
+            }
+
+            let totalGram = 0;
+            palabrasGram.forEach((item, idx) => {
+                if (userGramAnswers[idx] === item.t) totalGram++;
+            });
+
+            if (totalGram === 12) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Tipos de Palabras: ¡12 / 12 correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Tipos de Palabras: ${totalGram} / 12 correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-gramatica', 4)">Revisar palabras 🅰️</button>
+                </div>`;
+            }
+
+            let totalOrd = 0;
+            datosOraciones.forEach((item, idx) => {
+                if (ordUserWords[idx].join(" ") === item.s) totalOrd++;
+            });
+
+            if (totalOrd === 6) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Ordenar Oraciones: ¡6 / 6 frases correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Ordenar Oraciones: ${totalOrd} / 6 frases correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-ordenar', 5)">Reordenar frases 🧩</button>
+                </div>`;
+            }
+
+            const notaNum = (
+                (totalAciertosTest / 15) * 4.0 +
+                (totalSopa / 6) * 1.5 +
+                (totalCrucigrama / 8) * 1.5 +
+                (totalGram / 12) * 1.5 +
+                (totalOrd / 6) * 1.5
+            );
+            const nota = notaNum.toFixed(1);
+
+            document.getElementById('rep-nota').innerText = nota;
+            document.getElementById('feedback-container').innerHTML = feedbackHtml;
+
+            const insigniaEl = document.getElementById('rep-insignia');
+            if (notaNum >= 8.5) {
+                insigniaEl.innerText = "🏆 ¡Insignia de Ciudadano/a Ejemplar!";
+            } else if (notaNum >= 6.0) {
+                insigniaEl.innerText = "🎖️ ¡Insignia de Defensor/a de la Convivencia! ¡Muy bien!";
+            } else {
+                insigniaEl.innerText = "✨ ¡Insignia de Explorador/a de la Constitución! Revisa los fallos para mejorar.";
+            }
+
+            const nombre = document.getElementById('alumno-nombre').value.trim();
+            const textoHistoria = document.getElementById('alumno-texto-historia').value.trim();
+            const textoOds = document.getElementById('alumno-texto-ods').value.trim();
+            document.getElementById('rep-nombre').innerText = nombre !== "" ? nombre : "(No especificado)";
+            document.getElementById('rep-redaccion-historia').innerText = textoHistoria !== "" ? textoHistoria : "(Sin respuesta)";
+            document.getElementById('rep-redaccion-ods').innerText = textoOds !== "" ? textoOds : "(Sin respuesta)";
+
+            goToTab('sec-eval', 7);
+        }
+
+        /* =========================================================
+           INICIALIZACIÓN
+           ========================================================= */
+        window.onload = () => {
+            renderTest();
+            generarSopa();
+            buildCrossword();
+            renderGrammar();
+            loadOracion();
+        };
+    </script>
+</body>
+</html>
