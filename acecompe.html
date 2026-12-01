@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ACENTO RUSH OW: Plataforma Multijuego de Acentuación para el Aula</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Libs Externas desde CDN seguro -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" crossorigin="anonymous"></script>
+    <!-- Biblioteca jsPDF y Plugin AutoTable para PDF Nativo Real -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js" crossorigin="anonymous"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --panel-bg: rgba(16, 23, 44, 0.96);
+            --red-team: #ff3f34;
+            --red-glow: rgba(255, 63, 52, 0.55);
+            --blue-team: #00d2ff;
+            --blue-glow: rgba(0, 210, 255, 0.55);
+            --yellow: #f9d423;
+            --purple-accent: #a855f7;
+            --indigo: #6366f1;
+            --indigo-bright: #818cf8;
+            --green: #22c55e;
+            --tonica: #fb7185;
+            --tonica-bg: rgba(244, 63, 94, 0.2);
+            --atona: #38bdf8;
+            --atona-bg: rgba(14, 165, 233, 0.16);
+            --font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-display: 'Fredoka', 'Segoe UI', sans-serif;
+            --font-mono: 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 63, 52, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
+            color: #ffffff;
+            font-family: var(--font-family);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 12px;
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: var(--font-display);
+        }
+
+        .btn-home {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: #182038;
+            border: 2px solid var(--blue-team);
+            color: var(--blue-team);
+            padding: 9px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
+        }
+
+        .btn-home:hover {
+            background: var(--blue-team);
+            color: var(--bg-dark);
+            transform: scale(1.04);
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            border: 3px solid #2a3352;
+            border-radius: 28px;
+            padding: 26px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.75);
+            width: 100%;
+            max-width: 820px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            color: var(--yellow);
+            font-size: clamp(1.9rem, 5vw, 2.75rem);
+            margin-bottom: 6px;
+            text-shadow: 0 0 20px rgba(249, 212, 35, 0.45);
+        }
+
+        p.subtitle {
+            color: #a0aec0;
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--blue-team);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 13px 15px;
+            background: #0d1326;
+            border: 2px solid #2a3352;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.05rem;
+            font-family: var(--font-family);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--yellow);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+            border: none;
+            color: #000;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 15px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(249, 212, 35, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(249, 212, 35, 0.55); }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.35);
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            color: white;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* TARJETAS DE MINIJUEGOS */
+        .minigame-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .minigame-card {
+            background: #101628;
+            border: 3px solid #2a3352;
+            border-radius: 18px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .minigame-card:hover, .minigame-card.selected {
+            border-color: var(--yellow);
+            background: #1a233d;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(249, 212, 35, 0.25);
+        }
+
+        .minigame-card h3 {
+            color: var(--yellow);
+            font-size: 1.18rem;
+            margin-bottom: 4px;
+        }
+
+        .minigame-card p {
+            color: #a0aec0;
+            font-size: 0.84rem;
+            line-height: 1.35;
+        }
+
+        /* TARJETAS DE NIVELES DE ACENTUACIÓN (1 A 5) */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .level-card {
+            background: #0e1529;
+            border: 2.5px solid #2a3352;
+            border-radius: 15px;
+            padding: 13px 14px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .level-card:hover {
+            border-color: var(--blue-team);
+            background: #15203d;
+        }
+
+        .level-card.selected {
+            border-color: var(--blue-team);
+            background: rgba(0, 210, 255, 0.14);
+            box-shadow: 0 0 18px rgba(0, 210, 255, 0.25);
+        }
+
+        .level-card.level-full {
+            grid-column: 1 / -1;
+            border-color: rgba(236, 72, 153, 0.45);
+        }
+
+        .level-card.level-full.selected {
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.15);
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.3);
+        }
+
+        .level-card strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .level-card span {
+            display: block;
+            font-size: 0.8rem;
+            color: #9cb2d9;
+        }
+
+        /* LOBBY */
+        .pin-box {
+            font-size: 2.8rem;
+            font-family: var(--font-mono);
+            letter-spacing: 8px;
+            color: var(--yellow);
+            background: #080b14;
+            padding: 10px 22px;
+            border-radius: 16px;
+            display: inline-block;
+            border: 2px dashed var(--yellow);
+            margin: 8px 0;
+            font-weight: 900;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 12px;
+            border-radius: 16px;
+            display: inline-block;
+            margin: 8px 0;
+        }
+
+        .players-lobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 210px;
+            overflow-y: auto;
+            margin: 14px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 16px;
+            border: 1px solid #2a3352;
+        }
+
+        .player-chip {
+            background: #1a233d;
+            border: 2px solid var(--blue-team);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .player-chip.red { border-color: var(--red-team); background: rgba(255, 63, 52, 0.18); }
+        .player-chip.blue { border-color: var(--blue-team); background: rgba(0, 210, 255, 0.18); }
+
+        /* PIZARRA DIGITAL */
+        .arena-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: var(--panel-bg);
+            border-radius: 24px;
+            padding: 18px;
+            border: 4px solid #2a3352;
+        }
+
+        .timer {
+            font-family: var(--font-mono);
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(249, 212, 35, 0.4);
+        }
+
+        canvas#gameCanvas {
+            width: 100%;
+            height: 410px;
+            border-radius: 18px;
+            background: #060913;
+            border: 2px solid #2a3352;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .live-feed-bar {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: rgba(8, 12, 24, 0.8);
+            border: 1px solid #2a3352;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* =====================================================================
+           MANDO TÁCTIL DE 4 PASOS (ACENTO.HTML INTEGRADO EN MÓVIL/TABLET)
+           ===================================================================== */
+        .controller-card {
+            background: var(--panel-bg);
+            border-radius: 24px;
+            padding: clamp(14px, 2.5vh, 22px);
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            border: 4px solid #334155;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.75);
+            max-height: 95dvh;
+            overflow-y: auto;
+            margin: auto;
+        }
+
+        .controller-card.red { border-color: var(--red-team); box-shadow: 0 0 25px var(--red-glow); }
+        .controller-card.blue { border-color: var(--blue-team); box-shadow: 0 0 25px var(--blue-glow); }
+
+        .ctrl-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 184, 255, 0.16);
+        }
+
+        .ctrl-player-info {
+            text-align: left;
+        }
+
+        .ctrl-player-info h2 {
+            font-size: 1.2rem;
+            color: var(--yellow);
+            line-height: 1.1;
+        }
+
+        .ctrl-team-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #9cb2d9;
+        }
+
+        .ctrl-score-pill {
+            background: rgba(249, 212, 35, 0.15);
+            border: 1px solid rgba(249, 212, 35, 0.4);
+            color: var(--yellow);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        /* STEPPER DE 4 PASOS EN EL MANDO */
+        .mini-steps-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .mini-step {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(148, 184, 255, 0.2);
+            border-radius: 10px;
+            padding: 6px 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #9cb2d9;
+            opacity: 0.6;
+            transition: all 0.15s ease;
+        }
+
+        .mini-step.active {
+            opacity: 1;
+            border-color: var(--indigo-bright);
+            background: rgba(99, 102, 241, 0.24);
+            color: #ffffff;
+        }
+
+        .mini-step.done {
+            opacity: 1;
+            border-color: rgba(34, 197, 94, 0.55);
+            background: rgba(34, 197, 94, 0.18);
+            color: #86efac;
+        }
+
+        /* MEMORIA ACUMULADA EN LA PALABRA ACTUAL */
+        .word-memory-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            min-height: 26px;
+        }
+
+        .mem-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(148, 184, 255, 0.3);
+            color: #e2e8f0;
+        }
+
+        .mem-badge.tonic {
+            background: var(--tonica-bg);
+            border-color: rgba(251, 113, 133, 0.55);
+            color: #fda4af;
+        }
+
+        .mem-badge.type {
+            background: rgba(99, 102, 241, 0.22);
+            border-color: rgba(129, 140, 248, 0.5);
+            color: #c7d2fe;
+        }
+
+        .step-prompt {
+            margin-bottom: 12px;
+        }
+
+        .step-prompt h3 {
+            font-size: 1.18rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .step-prompt p {
+            font-size: 0.82rem;
+            color: #9cb2d9;
+        }
+
+        /* PASO 1: SPLITTER DE SÍLABAS */
+        .splitter-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin: 12px 0;
+        }
+
+        .letter-tile {
+            font-family: var(--font-display);
+            font-size: clamp(1.45rem, 5vw, 2rem);
+            font-weight: 700;
+            background: #0b142c;
+            border: 1.5px solid rgba(148, 184, 255, 0.35);
+            border-radius: 11px;
+            padding: 8px 10px;
+            color: #ffffff;
+            min-width: 38px;
+            text-align: center;
+        }
+
+        .cut-slot {
+            width: 24px;
+            height: 48px;
+            border-radius: 8px;
+            border: 2px dashed rgba(148, 184, 255, 0.38);
+            background: transparent;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            color: #9cb2d9;
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: all 0.12s ease;
+        }
+
+        .cut-slot.active {
+            border: 2px solid var(--indigo-bright);
+            background: var(--indigo);
+            color: white;
+            width: 28px;
+        }
+
+        .preview-syllables {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: #7dd3fc;
+            min-height: 30px;
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        /* PASO 2: BOTONES DE SÍLABA TÓNICA */
+        .syllable-choices {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .syl-btn {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+            font-weight: 700;
+            padding: 13px 22px;
+            border-radius: 15px;
+            border: 2px solid rgba(148, 184, 255, 0.35);
+            background: #0d1733;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .syl-btn:hover {
+            border-color: var(--tonica);
+            background: var(--tonica-bg);
+        }
+
+        .syl-btn.wrong {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: var(--red-team);
+            color: #fca5a5;
+            animation: shake 0.25s ease;
+        }
+
+        /* PASO 3: CLASIFICAR */
+        .syllables-visual-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .visual-syl-box {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 2px solid rgba(56, 189, 248, 0.4);
+            background: var(--atona-bg);
+            color: #7dd3fc;
+        }
+
+        .visual-syl-box.is-tonic {
+            border-color: var(--tonica);
+            background: var(--tonica-bg);
+            color: #ffffff;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin: 10px 0;
+        }
+
+        .opt-btn {
+            padding: 12px 10px;
+            border-radius: 14px;
+            border: 2px solid rgba(148, 184, 255, 0.32);
+            background: #0d1733;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .opt-btn small {
+            font-family: var(--font-family);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #9cb2d9;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--indigo-bright);
+            background: rgba(99, 102, 241, 0.22);
+        }
+
+        .opt-btn.wrong {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: var(--red-team);
+            animation: shake 0.25s ease;
+        }
+
+        /* PASO 4: TILDE O SIN TILDE */
+        .tilde-choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tilde-choice-btn {
+            padding: 15px 10px;
+            border-radius: 16px;
+            border: 2px solid rgba(148, 184, 255, 0.35);
+            background: #0d1733;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tilde-choice-btn:hover {
+            border-color: var(--yellow);
+            background: rgba(249, 212, 35, 0.14);
+        }
+
+        .tilde-choice-btn .word-preview {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .tilde-choice-btn .choice-desc {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #9cb2d9;
+        }
+
+        .tilde-choice-btn.wrong {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: var(--red-team);
+            animation: shake 0.25s ease;
+        }
+
+        /* AVISO DE ERROR Y FLASH DE ACIERTO EN MANDO */
+        .inline-hint {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .inline-hint.visible {
+            display: block;
+        }
+
+        .word-complete-banner {
+            padding: 16px 12px;
+            border-radius: 16px;
+            background: rgba(34, 197, 94, 0.18);
+            border: 2px solid rgba(34, 197, 94, 0.55);
+            margin: 10px 0;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .word-complete-banner h3 {
+            color: #86efac;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .word-complete-banner .solved-word {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: #ffffff;
+            margin: 4px 0;
+        }
+
+        .word-complete-banner p {
+            font-size: 0.82rem;
+            color: #e2e8f0;
+        }
+
+        /* PODIO FINAL */
+        .podium-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            margin: 22px 0 15px 0;
+            height: 210px;
+        }
+
+        .podium-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            width: 125px;
+            border-radius: 16px 16px 0 0;
+            padding: 12px 6px;
+            font-weight: 900;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .podium-1 { height: 185px; background: linear-gradient(180deg, #f9d423, #d4ac0d); color: #000; }
+        .podium-2 { height: 140px; background: linear-gradient(180deg, #e2e8f0, #94a3b8); color: #000; }
+        .podium-3 { height: 105px; background: linear-gradient(180deg, #f97316, #c2410c); color: #fff; }
+
+        .error-msg {
+            color: var(--red-team);
+            font-weight: 800;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @media (max-width: 820px) {
+            canvas#gameCanvas { height: 270px; }
+            .minigame-grid, .levels-grid { grid-template-columns: 1fr; }
+            .podium-container { height: 175px; gap: 8px; }
+            .podium-step { width: 95px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button type="button" class="btn-home" onclick="location.reload()">🏠 INICIO</button>
+
+    <!-- PANTALLA 1: INICIO -->
+    <div id="screen-home" class="screen active">
+        <div class="card">
+            <h1>✍️ ACENTO RUSH OW</h1>
+            <p class="subtitle">Plataforma Multijuego de Acentuación Ortográfica para el Aula</p>
+            <p style="font-size: 0.88rem; color: #f9d423; margin-bottom: 18px; font-weight: 700;">
+                📡 CONEXIÓN EN TIEMPO REAL: Pizarra Digital + Dispositivos de Alumnos (4 pasos por palabra)
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+                <button class="btn" onclick="showScreen('screen-setup')">📺 CREAR SALA (Pizarra Digital)</button>
+                <button class="btn btn-secondary" onclick="showScreen('screen-join')">📱 UNIRME CON CÓDIGO PIN (Mando)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: CONFIGURACIÓN DE PARTIDA -->
+    <div id="screen-setup" class="screen">
+        <div class="card">
+            <h1>⚙️ CONFIGURAR PARTIDA</h1>
+            
+            <p class="subtitle" style="margin-bottom: 10px;">1. Selecciona el Minijuego de Aula:</p>
+            <div class="minigame-grid">
+                <div class="minigame-card selected" id="game-rope" onclick="selectMinigame('rope')">
+                    <h3>🪢 La Cuerda</h3>
+                    <p>Duelo por equipos (Rojo vs Azul). Cada palabra completada en 4 pasos tira de la cuerda hacia tu bando.</p>
+                </div>
+                <div class="minigame-card" id="game-birds" onclick="selectMinigame('birds')">
+                    <h3>🐦 Carrera de Aves</h3>
+                    <p>Todos contra todos. Avanza velozmente por la pista aérea con cada palabra resuelta.</p>
+                </div>
+                <div class="minigame-card" id="game-jar" onclick="selectMinigame('jar')">
+                    <h3>🫙 Llenar la Jarra</h3>
+                    <p>Cooperativo. Toda la clase suma palabras resueltas para llenar el recipiente antes de agotar el tiempo.</p>
+                </div>
+                <div class="minigame-card" id="game-marathon" onclick="selectMinigame('marathon')">
+                    <h3>🏃 Modo Maratón</h3>
+                    <p>Resistencia individual. Clasificación en vivo por palabras completadas y precisión ortográfica.</p>
+                </div>
+            </div>
+
+            <p class="subtitle" style="margin-bottom: 10px;">2. Selecciona el Nivel de Acentuación:</p>
+            <div class="levels-grid" id="levels-grid">
+                <div class="level-card selected" id="lvl-card-1" onclick="selectAccentLevel(1)">
+                    <strong>Nivel 1 · Directas e inversas</strong>
+                    <span>casa, árbol, melón, lápiz, música, reloj...</span>
+                </div>
+                <div class="level-card" id="lvl-card-2" onclick="selectAccentLevel(2)">
+                    <strong>Nivel 2 · Trabadas y dígrafos</strong>
+                    <span>plátano, dragón, trébol, brújula, cristal...</span>
+                </div>
+                <div class="level-card" id="lvl-card-3" onclick="selectAccentLevel(3)">
+                    <strong>Nivel 3 · Diptongos y triptongos</strong>
+                    <span>canción, murciélago, ciudad, huésped, estudiáis...</span>
+                </div>
+                <div class="level-card" id="lvl-card-4" onclick="selectAccentLevel(4)">
+                    <strong>Nivel 4 · Hiatos</strong>
+                    <span>país, baúl, día, poesía, teatro, león, búho...</span>
+                </div>
+                <div class="level-card level-full" id="lvl-card-5" onclick="selectAccentLevel(5)">
+                    <strong>Nivel 5 · Todos los tipos mezclados</strong>
+                    <span>Reto global combinando todos los niveles anteriores</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px;">
+                <div class="form-group">
+                    <label>⏱️ Duración del Juego:</label>
+                    <select id="select-time">
+                        <option value="90">1 Minuto y 30 seg</option>
+                        <option value="180" selected>3 Minutos (Recomendado)</option>
+                        <option value="300">5 Minutos</option>
+                        <option value="420">7 Minutos</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="jar-target-group" style="display:none;">
+                    <label>🫙 Palabras por alumno (Modo Jarra):</label>
+                    <select id="select-jar-target">
+                        <option value="4">🎯 4 Palabras por alumno</option>
+                        <option value="6" selected>🎯 6 Palabras por alumno</option>
+                        <option value="8">🎯 8 Palabras por alumno</option>
+                        <option value="10">🎯 10 Palabras por alumno</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="createRoom()">GENERAR SALA Y QR 🚀</button>
+            <button class="btn btn-secondary" style="margin-top: 10px;" onclick="showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 3: LOBBY (SALA DE ESPERA) -->
+    <div id="screen-lobby" class="screen">
+        <div class="card">
+            <h2>ESCANEA EL QR O ENTRA CON EL PIN</h2>
+            <div class="pin-box" id="display-pin">------</div>
+            <div>
+                <div class="qr-container" id="qrcode"></div>
+            </div>
+            <p id="lobby-config-summary" style="color: #7dd3fc; font-weight: 700; font-size: 0.95rem; margin-top: 4px;"></p>
+
+            <p style="color: #a0aec0; font-size: 1rem; margin-top: 10px; font-weight: 700;">Alumnos Conectados:</p>
+            <div class="players-lobby-list" id="players-list">
+                <span style="color: #718096; font-size: 0.95rem;">Esperando a que se unan los alumnos...</span>
+            </div>
+
+            <button class="btn" id="btn-start-game" disabled onclick="startGame()">¡EMPEZAR PARTIDA! ⚔️</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 4: UNIRSE CON PIN (MANDO) -->
+    <div id="screen-join" class="screen">
+        <div class="card" style="max-width: 500px;">
+            <h1>ENTRAR AL TALLER</h1>
+            <p class="subtitle">Introduce tu nombre y el PIN de la Pizarra Digital</p>
+            <div class="form-group">
+                <label>Tu Nombre / Alias:</label>
+                <input type="text" id="input-name" placeholder="Ej: Lucía" maxlength="14" style="text-align: center; font-size: 1.25rem;">
+            </div>
+            <div class="form-group">
+                <label>PIN de la Sala:</label>
+                <input type="number" id="input-pin" placeholder="6 dígitos" style="text-align: center; font-size: 1.55rem; letter-spacing: 4px;">
+            </div>
+
+            <button class="btn" id="btn-join" onclick="joinRoom()">UNIRME A LA SALA 🎮</button>
+            <div id="join-error-msg" class="error-msg"></div>
+            <button class="btn btn-secondary" style="margin-top: 10px;" onclick="showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 5: PIZARRA DIGITAL DEL JUEGO -->
+    <div id="screen-board" class="screen">
+        <div class="arena-center">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div>
+                    <h2 id="board-game-title" style="color: var(--yellow); font-size: 1.65rem;">ACENTO RUSH OW</h2>
+                    <span id="board-level-subtitle" style="color: #7dd3fc; font-size: 0.88rem; font-weight: 700;"></span>
+                </div>
+                <div class="timer" id="timer-display">03:00</div>
+            </div>
+            <canvas id="gameCanvas" width="900" height="410"></canvas>
+            <div class="live-feed-bar">
+                <span id="live-activity-text">📡 Esperando primeras palabras resueltas...</span>
+                <span id="live-stats-pill" style="color: var(--yellow); font-weight: 800;">Palabras resueltas: 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 6: MANDO DEL ALUMNO (4 PASOS DE ACENTUACIÓN POR PALABRA) -->
+    <div id="screen-controller" class="screen">
+        <div class="controller-card" id="controller-card">
+            <div class="ctrl-topbar">
+                <div class="ctrl-player-info">
+                    <h2 id="controller-name-title">ALUMNO</h2>
+                    <div class="ctrl-team-tag" id="controller-team-label">Conectado</div>
+                </div>
+                <div class="ctrl-score-pill" id="controller-score-pill">⭐ 0 palabras</div>
+            </div>
+
+            <!-- Barra de 4 pasos -->
+            <div class="mini-steps-bar">
+                <div class="mini-step active" id="mStep1">1. Sílabas</div>
+                <div class="mini-step" id="mStep2">2. Tónica</div>
+                <div class="mini-step" id="mStep3">3. Tipo</div>
+                <div class="mini-step" id="mStep4">4. ¿Tilde?</div>
+            </div>
+
+            <!-- Memoria visual de los pasos superados en esta palabra -->
+            <div class="word-memory-bar" id="wordMemoryBar"></div>
+
+            <!-- Escenario interactivo del paso actual -->
+            <div id="stepStage">
+                <p style="color:#9cb2d9; padding: 25px 0;">⏳ Esperando a que el profesor inicie la partida en la pizarra...</p>
+            </div>
+
+            <!-- Aviso pedagógico si se equivoca en algún paso -->
+            <div class="inline-hint" id="inlineHint"></div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 7: RESULTADOS FINALES Y PODIO -->
+    <div id="screen-winner" class="screen">
+        <div class="card">
+            <h1>🏆 RESULTADOS FINALES</h1>
+            <p id="winner-subtitle" class="subtitle" style="font-size: 1.2rem; color: white;"></p>
+            
+            <div class="podium-container" id="podium-display"></div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                <button class="btn btn-pdf" onclick="downloadPDFReport()">📄 DESCARGAR INFORME EN PDF</button>
+                <button class="btn" onclick="location.reload()">NUEVA PARTIDA 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. BANCO DE PALABRAS DE ACENTO.HTML VERIFICADO POR NIVELES (1 A 4)
+           ========================================================================= */
+        const RAW_WORDS = [
+            { raw: "casa", sRaw: ["ca", "sa"], final: "casa", sFinal: ["ca", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ca») y termina en vocal: no lleva tilde." },
+            { raw: "arbol", sRaw: ["ar", "bol"], final: "árbol", sFinal: ["ár", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas / mixtas", r: "Es llana (tónica en «ár») y termina en «l»: lleva tilde." },
+            { raw: "melon", sRaw: ["me", "lon"], final: "melón", sFinal: ["me", "lón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lón») y acaba en «n»: lleva tilde." },
+            { raw: "lapiz", sRaw: ["la", "piz"], final: "lápiz", sFinal: ["lá", "piz"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lá») y termina en «z»: lleva tilde." },
+            { raw: "musica", sRaw: ["mu", "si", "ca"], final: "música", sFinal: ["mú", "si", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «mú»): todas las esdrújulas llevan tilde." },
+            { raw: "pajaro", sRaw: ["pa", "ja", "ro"], final: "pájaro", sFinal: ["pá", "ja", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (golpe de voz en «pá»): lleva tilde siempre." },
+            { raw: "cartel", sRaw: ["car", "tel"], final: "cartel", sFinal: ["car", "tel"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «tel»), pero termina en «l»: no lleva tilde." },
+            { raw: "tomate", sRaw: ["to", "ma", "te"], final: "tomate", sFinal: ["to", "ma", "te"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ma») y termina en vocal: no lleva tilde." },
+            { raw: "reloj", sRaw: ["re", "loj"], final: "reloj", sFinal: ["re", "loj"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «loj») y acaba en «j»: no lleva tilde." },
+            { raw: "sofa", sRaw: ["so", "fa"], final: "sofá", sFinal: ["so", "fá"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «fá») y termina en vocal: lleva tilde." },
+            { raw: "ventana", sRaw: ["ven", "ta", "na"], final: "ventana", sFinal: ["ven", "ta", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ta») y acaba en vocal: no lleva tilde." },
+            { raw: "raton", sRaw: ["ra", "ton"], final: "ratón", sFinal: ["ra", "tón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «tón») y termina en «n»: lleva tilde." },
+            { raw: "azucar", sRaw: ["a", "zu", "car"], final: "azúcar", sFinal: ["a", "zú", "car"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «zú») y acaba en «r»: lleva tilde." },
+            { raw: "sabado", sRaw: ["sa", "ba", "do"], final: "sábado", sFinal: ["sá", "ba", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «sá»): siempre lleva tilde." },
+            { raw: "espada", sRaw: ["es", "pa", "da"], final: "espada", sFinal: ["es", "pa", "da"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana acabada en vocal y no lleva tilde." },
+            { raw: "caracol", sRaw: ["ca", "ra", "col"], final: "caracol", sFinal: ["ca", "ra", "col"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «col»), pero acaba en «l» y no lleva tilde." },
+            { raw: "cafe", sRaw: ["ca", "fe"], final: "café", sFinal: ["ca", "fé"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «fé») y termina en vocal: lleva tilde." },
+            { raw: "mesa", sRaw: ["me", "sa"], final: "mesa", sFinal: ["me", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «me») y acaba en vocal: no lleva tilde." },
+            { raw: "cesped", sRaw: ["ces", "ped"], final: "césped", sFinal: ["cés", "ped"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «cés») y termina en «d»: lleva tilde." },
+            { raw: "medico", sRaw: ["me", "di", "co"], final: "médico", sFinal: ["mé", "di", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «mé»): lleva tilde siempre." },
+            { raw: "balcon", sRaw: ["bal", "con"], final: "balcón", sFinal: ["bal", "cón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «cón») y termina en «n»: lleva tilde." },
+            { raw: "tunel", sRaw: ["tu", "nel"], final: "túnel", sFinal: ["tú", "nel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «tú») y acaba en «l»: lleva tilde." },
+            { raw: "lampara", sRaw: ["lam", "pa", "ra"], final: "lámpara", sFinal: ["lám", "pa", "ra"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «lám»): siempre lleva tilde." },
+            { raw: "papel", sRaw: ["pa", "pel"], final: "papel", sFinal: ["pa", "pel"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «pel»), pero termina en «l» y no lleva tilde." },
+            { raw: "camisa", sRaw: ["ca", "mi", "sa"], final: "camisa", sFinal: ["ca", "mi", "sa"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «mi») y termina en vocal: no lleva tilde." },
+            { raw: "compas", sRaw: ["com", "pas"], final: "compás", sFinal: ["com", "pás"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «pás») y termina en «s»: lleva tilde." },
+            { raw: "movil", sRaw: ["mo", "vil"], final: "móvil", sFinal: ["mó", "vil"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «mó») y acaba en «l»: lleva tilde." },
+            { raw: "telefono", sRaw: ["te", "le", "fo", "no"], final: "teléfono", sFinal: ["te", "lé", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lé»): lleva tilde siempre." },
+            { raw: "pared", sRaw: ["pa", "red"], final: "pared", sFinal: ["pa", "red"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «red») y termina en «d»: no lleva tilde." },
+            { raw: "jardin", sRaw: ["jar", "din"], final: "jardín", sFinal: ["jar", "dín"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «dín») y acaba en «n»: lleva tilde." },
+            { raw: "album", sRaw: ["al", "bum"], final: "álbum", sFinal: ["ál", "bum"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas y mixtas", r: "Es llana (tónica en «ál») y termina en «m»: lleva tilde." },
+            { raw: "numero", sRaw: ["nu", "me", "ro"], final: "número", sFinal: ["nú", "me", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «nú»): siempre lleva tilde." },
+            { raw: "boton", sRaw: ["bo", "ton"], final: "botón", sFinal: ["bo", "tón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «tón») acabada en «n»: lleva tilde." },
+            { raw: "dificil", sRaw: ["di", "fi", "cil"], final: "difícil", sFinal: ["di", "fí", "cil"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «fí») y termina en «l»: lleva tilde." },
+            { raw: "facil", sRaw: ["fa", "cil"], final: "fácil", sFinal: ["fá", "cil"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «fá») y acaba en «l»: lleva tilde." },
+            { raw: "pelicula", sRaw: ["pe", "li", "cu", "la"], final: "película", sFinal: ["pe", "lí", "cu", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí»): lleva tilde siempre." },
+            { raw: "tenedor", sRaw: ["te", "ne", "dor"], final: "tenedor", sFinal: ["te", "ne", "dor"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «dor»), pero acaba en «r» y no lleva tilde." },
+            { raw: "limon", sRaw: ["li", "mon"], final: "limón", sFinal: ["li", "món"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «món») acabada en «n»: lleva tilde." },
+            { raw: "rapido", sRaw: ["ra", "pi", "do"], final: "rápido", sFinal: ["rá", "pi", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»): lleva tilde siempre." },
+            { raw: "examen", sRaw: ["e", "xa", "men"], final: "examen", sFinal: ["e", "xa", "men"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «xa») y termina en «n»: no lleva tilde." },
+            { raw: "examenes", sRaw: ["e", "xa", "me", "nes"], final: "exámenes", sFinal: ["e", "xá", "me", "nes"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas", r: "Al pasar a plural es esdrújula (tónica en «xá»): lleva tilde." },
+            { raw: "martes", sRaw: ["mar", "tes"], final: "martes", sFinal: ["mar", "tes"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas", r: "Es llana (tónica en «mar») y termina en «s»: no lleva tilde." },
+            { raw: "calor", sRaw: ["ca", "lor"], final: "calor", sFinal: ["ca", "lor"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lor») y termina en «r»: no lleva tilde." },
+            { raw: "caracter", sRaw: ["ca", "rac", "ter"], final: "carácter", sFinal: ["ca", "rác", "ter"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «rác») y acaba en «r»: lleva tilde." },
+            { raw: "corazon", sRaw: ["co", "ra", "zon"], final: "corazón", sFinal: ["co", "ra", "zón"], t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «zón») y acaba en «n»: lleva tilde." },
+            { raw: "angel", sRaw: ["an", "gel"], final: "ángel", sFinal: ["án", "gel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «án») y acaba en «l»: lleva tilde." },
+            { raw: "futbol", sRaw: ["fut", "bol"], final: "fútbol", sFinal: ["fút", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «fút») y termina en «l»: lleva tilde." },
+            { raw: "boligrafo", sRaw: ["bo", "li", "gra", "fo"], final: "bolígrafo", sFinal: ["bo", "lí", "gra", "fo"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí»): lleva tilde siempre." },
+            { raw: "pagina", sRaw: ["pa", "gi", "na"], final: "página", sFinal: ["pá", "gi", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «pá»): lleva tilde siempre." },
+            { raw: "piramide", sRaw: ["pi", "ra", "mi", "de"], final: "pirámide", sFinal: ["pi", "rá", "mi", "de"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»): lleva tilde siempre." },
+
+            /* NIVEL 2: TRABADAS Y DÍGRAFOS */
+            { raw: "platano", sRaw: ["pla", "ta", "no"], final: "plátano", sFinal: ["plá", "ta", "no"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» inseparable; al ser esdrújula siempre lleva tilde." },
+            { raw: "dragon", sRaw: ["dra", "gon"], final: "dragón", sFinal: ["dra", "gón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Es aguda (tónica en «gón») y acaba en «n»: lleva tilde." },
+            { raw: "trebol", sRaw: ["tre", "bol"], final: "trébol", sFinal: ["tré", "bol"], t: 0, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» en la sílaba tónica; es llana terminada en «l»: lleva tilde." },
+            { raw: "brujula", sRaw: ["bru", "ju", "la"], final: "brújula", sFinal: ["brú", "ju", "la"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (br)", r: "Es esdrújula (tónica en «brú»): siempre lleva tilde." },
+            { raw: "cristal", sRaw: ["cris", "tal"], final: "cristal", sFinal: ["cris", "tal"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Es aguda (tónica en «tal») acabada en «l»: no lleva tilde." },
+            { raw: "sombrero", sRaw: ["som", "bre", "ro"], final: "sombrero", sFinal: ["som", "bre", "ro"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "El grupo «br» no se separa; es llana terminada en vocal sin tilde." },
+            { raw: "estrella", sRaw: ["es", "tre", "lla"], final: "estrella", sFinal: ["es", "tre", "lla"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ll", r: "Grupo «tr» y dígrafo «ll» inseparables; es llana acabada en vocal sin tilde." },
+            { raw: "chocolate", sRaw: ["cho", "co", "la", "te"], final: "chocolate", sFinal: ["cho", "co", "la", "te"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "colchon", sRaw: ["col", "chon"], final: "colchón", sFinal: ["col", "chón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Dígrafo ch", r: "Es aguda (tónica en «chón») y termina en «n»: lleva tilde." },
+            { raw: "lagrima", sRaw: ["la", "gri", "ma"], final: "lágrima", sFinal: ["lá", "gri", "ma"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «lá»): lleva tilde siempre." },
+            { raw: "principe", sRaw: ["prin", "ci", "pe"], final: "príncipe", sFinal: ["prín", "ci", "pe"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pr)", r: "Es esdrújula con grupo trabado «pr» en la tónica: lleva tilde." },
+            { raw: "guitarra", sRaw: ["gui", "ta", "rra"], final: "guitarra", sFinal: ["gui", "ta", "rra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafos gu / rr", r: "Dígrafos «gu» y «rr» inseparables; llana acabada en vocal sin tilde." },
+            { raw: "alfombra", sRaw: ["al", "fom", "bra"], final: "alfombra", sFinal: ["al", "fom", "bra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Es llana (tónica en «fom») y acaba en vocal: no lleva tilde." },
+            { raw: "brocoli", sRaw: ["bro", "co", "li"], final: "brócoli", sFinal: ["bró", "co", "li"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (br)", r: "Es esdrújula (tónica en «bró»): lleva tilde siempre." },
+            { raw: "plancha", sRaw: ["plan", "cha"], final: "plancha", sFinal: ["plan", "cha"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ch", r: "Grupo «pl» y dígrafo «ch»; es llana acabada en vocal sin tilde." },
+            { raw: "clavel", sRaw: ["cla", "vel"], final: "clavel", sFinal: ["cla", "vel"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Es aguda (tónica en «vel»), pero termina en «l» y no lleva tilde." },
+            { raw: "crater", sRaw: ["cra", "ter"], final: "cráter", sFinal: ["crá", "ter"], t: 0, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (cr)", r: "Es llana (tónica en «crá») y termina en «r»: lleva tilde." },
+            { raw: "agricola", sRaw: ["a", "gri", "co", "la"], final: "agrícola", sFinal: ["a", "grí", "co", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «grí»): lleva tilde siempre." },
+            { raw: "perro", sRaw: ["pe", "rro"], final: "perro", sFinal: ["pe", "rro"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo rr", r: "El dígrafo «rr» no se separa; es llana terminada en vocal sin tilde." },
+            { raw: "castillo", sRaw: ["cas", "ti", "llo"], final: "castillo", sFinal: ["cas", "ti", "llo"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "El dígrafo «ll» va unido en «llo»; es llana acabada en vocal sin tilde." },
+            { raw: "queso", sRaw: ["que", "so"], final: "queso", sFinal: ["que", "so"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "«qu» es inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "quimica", sRaw: ["qui", "mi", "ca"], final: "química", sFinal: ["quí", "mi", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Dígrafo qu", r: "Es esdrújula (tónica en «quí»): lleva tilde siempre." },
+            { raw: "publico", sRaw: ["pu", "bli", "co"], final: "público", sFinal: ["pú", "bli", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (bl)", r: "Es esdrújula (tónica en «pú»): lleva tilde siempre." },
+            { raw: "cocodrilo", sRaw: ["co", "co", "dri", "lo"], final: "cocodrilo", sFinal: ["co", "co", "dri", "lo"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Es llana (tónica en «dri») y termina en vocal: no lleva tilde." },
+            { raw: "ingles", sRaw: ["in", "gles"], final: "inglés", sFinal: ["in", "glés"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (gl)", r: "Es aguda (tónica en «glés») y termina en «s»: lleva tilde." },
+            { raw: "frances", sRaw: ["fran", "ces"], final: "francés", sFinal: ["fran", "cés"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (fr)", r: "Es aguda (tónica en «cés») acabada en «s»: lleva tilde." },
+            { raw: "esdrujula", sRaw: ["es", "dru", "ju", "la"], final: "esdrújula", sFinal: ["es", "drú", "ju", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Es esdrújula (tónica en «drú»): lleva tilde siempre." },
+            { raw: "tractor", sRaw: ["trac", "tor"], final: "tractor", sFinal: ["trac", "tor"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (tr)", r: "Es aguda (tónica en «tor»), pero termina en «r» y no lleva tilde." },
+            { raw: "microfono", sRaw: ["mi", "cro", "fo", "no"], final: "micrófono", sFinal: ["mi", "cró", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (cr)", r: "Es esdrújula (tónica en «cró»): lleva tilde siempre." },
+            { raw: "ladron", sRaw: ["la", "dron"], final: "ladrón", sFinal: ["la", "drón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «drón»; es aguda acabada en «n» y lleva tilde." },
+            { raw: "cronometro", sRaw: ["cro", "no", "me", "tro"], final: "cronómetro", sFinal: ["cro", "nó", "me", "tro"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (cr y tr)", r: "Es esdrújula (tónica en «nó»): lleva tilde obligatoria." },
+            { raw: "gramatica", sRaw: ["gra", "ma", "ti", "ca"], final: "gramática", sFinal: ["gra", "má", "ti", "ca"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «má»): siempre lleva tilde." },
+            { raw: "maquina", sRaw: ["ma", "qui", "na"], final: "máquina", sFinal: ["má", "qui", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» en «qui»; es esdrújula (tónica en «má») y lleva tilde." },
+
+            /* NIVEL 3: DIPTONGOS Y TRIPTONGOS */
+            { raw: "cancion", sRaw: ["can", "cion"], final: "canción", sFinal: ["can", "ción"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "«ción» forma diptongo; es aguda acabada en «n» y la tilde va en la abierta «o»." },
+            { raw: "murcielago", sRaw: ["mur", "cie", "la", "go"], final: "murciélago", sFinal: ["mur", "cié", "la", "go"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie»: lleva tilde sobre la vocal abierta «e»." },
+            { raw: "ciudad", sRaw: ["ciu", "dad"], final: "ciudad", sFinal: ["ciu", "dad"], t: 1, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo (iu)", r: "Dos vocales cerradas distintas (i+u) forman diptongo; aguda acabada en «d» sin tilde." },
+            { raw: "puerta", sRaw: ["puer", "ta"], final: "puerta", sFinal: ["puer", "ta"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «puer»; es llana terminada en vocal sin tilde." },
+            { raw: "aceite", sRaw: ["a", "cei", "te"], final: "aceite", sFinal: ["a", "cei", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «cei»; es llana acabada en vocal sin tilde." },
+            { raw: "despues", sRaw: ["des", "pues"], final: "después", sFinal: ["des", "pués"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es aguda (tónica en «pués») acabada en «s»: lleva tilde en la abierta «e»." },
+            { raw: "huesped", sRaw: ["hues", "ped"], final: "huésped", sFinal: ["hués", "ped"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es llana (tónica en «hués») acabada en «d»: lleva tilde en la «e»." },
+            { raw: "estudiais", sRaw: ["es", "tu", "diais"], final: "estudiáis", sFinal: ["es", "tu", "diáis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» lleva tilde en la abierta «a»." },
+            { raw: "limpiais", sRaw: ["lim", "piais"], final: "limpiáis", sFinal: ["lim", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» con tilde en la «a»." },
+            { raw: "camion", sRaw: ["ca", "mion"], final: "camión", sFinal: ["ca", "mión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «mión»; aguda acabada en «n» lleva tilde en la «o»." },
+            { raw: "cuidado", sRaw: ["cui", "da", "do"], final: "cuidado", sFinal: ["cui", "da", "do"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ui)", r: "«ui» forma diptongo; es llana acabada en vocal sin tilde." },
+            { raw: "acuatico", sRaw: ["a", "cua", "ti", "co"], final: "acuático", sFinal: ["a", "cuá", "ti", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ua)", r: "Es esdrújula con diptongo «ua»: lleva tilde sobre la abierta «a»." },
+            { raw: "Paraguay", sRaw: ["Pa", "ra", "guay"], final: "Paraguay", sFinal: ["Pa", "ra", "guay"], t: 2, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo (uay)", r: "Triptongo «uay» acabado en «y» (consonante ortográfica): no lleva tilde." },
+            { raw: "avion", sRaw: ["a", "vion"], final: "avión", sFinal: ["a", "vión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «vión»; aguda acabada en «n» lleva tilde en la «o»." },
+            { raw: "miercoles", sRaw: ["mier", "co", "les"], final: "miércoles", sFinal: ["miér", "co", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie»: lleva tilde en la vocal abierta «e»." },
+            { raw: "periodico", sRaw: ["pe", "rio", "di", "co"], final: "periódico", sFinal: ["pe", "rió", "di", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (io)", r: "Es esdrújula con diptongo «io» en la tónica: lleva tilde en la «o»." },
+            { raw: "nautico", sRaw: ["nau", "ti", "co"], final: "náutico", sFinal: ["náu", "ti", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en la sílaba tónica; al ser esdrújula lleva tilde en la «a»." },
+            { raw: "cuidate", sRaw: ["cui", "da", "te"], final: "cuídate", sFinal: ["cuí", "da", "te"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ui)", r: "En diptongos de dos cerradas (ui), la tilde va en la segunda vocal («í»); es esdrújula." },
+            { raw: "dieciseis", sRaw: ["die", "ci", "seis"], final: "dieciséis", sFinal: ["die", "ci", "séis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «séis»; aguda acabada en «s» lleva tilde en la «e»." },
+            { raw: "tambien", sRaw: ["tam", "bien"], final: "también", sFinal: ["tam", "bién"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en la última sílaba; aguda acabada en «n» lleva tilde en la «e»." },
+            { raw: "adios", sRaw: ["a", "dios"], final: "adiós", sFinal: ["a", "diós"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «diós»; aguda acabada en «s» lleva tilde en la «o»." },
+            { raw: "copiais", sRaw: ["co", "piais"], final: "copiáis", sFinal: ["co", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» lleva tilde en la abierta «a»." },
+            { raw: "averiguais", sRaw: ["a", "ve", "ri", "guais"], final: "averiguáis", sFinal: ["a", "ve", "ri", "guáis"], t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (uai)", r: "Triptongo «uai»; aguda acabada en «s» lleva tilde en la «a»." },
+            { raw: "sueter", sRaw: ["sue", "ter"], final: "suéter", sFinal: ["sué", "ter"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «sué»; es llana acabada en «r» y lleva tilde en la «e»." },
+            { raw: "bonsai", sRaw: ["bon", "sai"], final: "bonsái", sFinal: ["bon", "sái"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en la última sílaba; aguda acabada en vocal lleva tilde en la «a»." },
+            { raw: "reunion", sRaw: ["reu", "nion"], final: "reunión", sFinal: ["reu", "nión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (eu y io)", r: "Aguda acabada en «n» con tilde en la vocal abierta «o» de «nión»." },
+
+            /* NIVEL 4: HIATOS */
+            { raw: "pais", sRaw: ["pa", "is"], final: "país", sFinal: ["pa", "ís"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de vocal abierta (a) + cerrada tónica (i): siempre lleva tilde en la cerrada." },
+            { raw: "baul", sRaw: ["ba", "ul"], final: "baúl", sFinal: ["ba", "úl"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La vocal cerrada «u» es tónica junto a «a»: forma hiato y lleva tilde obligatoria." },
+            { raw: "dia", sRaw: ["di", "a"], final: "día", sFinal: ["dí", "a"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque sea llana acabada en vocal." },
+            { raw: "poesia", sRaw: ["po", "e", "si", "a"], final: "poesía", sFinal: ["po", "e", "sí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Doble hiato", r: "«o-e» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta." },
+            { raw: "teatro", sRaw: ["te", "a", "tro"], final: "teatro", sFinal: ["te", "a", "tro"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + a) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "leon", sRaw: ["le", "on"], final: "león", sFinal: ["le", "ón"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde." },
+            { raw: "raiz", sRaw: ["ra", "iz"], final: "raíz", sFinal: ["ra", "íz"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La vocal cerrada tónica «i» se separa de «a» y lleva tilde obligatoria." },
+            { raw: "buho", sRaw: ["bu", "ho"], final: "búho", sFinal: ["bú", "ho"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "La h intercalada no impide el hiato entre «u» tónica y «o»: lleva tilde." },
+            { raw: "heroe", sRaw: ["he", "ro", "e"], final: "héroe", sFinal: ["hé", "ro", "e"], t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "«o-e» forman hiato y convierten la palabra en esdrújula: lleva tilde." },
+            { raw: "sandia", sRaw: ["san", "di", "a"], final: "sandía", sFinal: ["san", "dí", "a"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "oceano", sRaw: ["o", "ce", "a", "no"], final: "océano", sFinal: ["o", "cé", "a", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Las vocales abiertas (e + a) se separan; es esdrújula y lleva tilde en «cé»." },
+            { raw: "toalla", sRaw: ["to", "a", "lla"], final: "toalla", sFinal: ["to", "a", "lla"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "sonreir", sRaw: ["son", "re", "ir"], final: "sonreír", sFinal: ["son", "re", "ír"], t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "aereo", sRaw: ["a", "e", "re", "o"], final: "aéreo", sFinal: ["a", "é", "re", "o"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Doble hiato", r: "Todas sus vocales son abiertas y forman hiato; es esdrújula y lleva tilde en «é»." },
+            { raw: "grua", sRaw: ["gru", "a"], final: "grúa", sFinal: ["grú", "a"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (u) + abierta (a): lleva tilde obligatoria en la «ú»." },
+            { raw: "maiz", sRaw: ["ma", "iz"], final: "maíz", sFinal: ["ma", "íz"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La cerrada tónica «i» se separa de «a» y lleva tilde obligatoria." },
+            { raw: "ataud", sRaw: ["a", "ta", "ud"], final: "ataúd", sFinal: ["a", "ta", "úd"], t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (u): lleva tilde aunque acabe en «d»." },
+            { raw: "oido", sRaw: ["o", "i", "do"], final: "oído", sFinal: ["o", "í", "do"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "alegria", sRaw: ["a", "le", "gri", "a"], final: "alegría", sFinal: ["a", "le", "grí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "vehiculo", sRaw: ["ve", "hi", "cu", "lo"], final: "vehículo", sFinal: ["ve", "hí", "cu", "lo"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "La «h» no impide el hiato entre «e» e «í» tónica: lleva tilde." },
+            { raw: "prohibe", sRaw: ["pro", "hi", "be"], final: "prohíbe", sFinal: ["pro", "hí", "be"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "Hiato entre «o» abierta e «i» cerrada tónica con «h» intercalada: lleva tilde." },
+            { raw: "camaleon", sRaw: ["ca", "ma", "le", "on"], final: "camaleón", sFinal: ["ca", "ma", "le", "ón"], t: 3, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Hiato de dos vocales abiertas (e + o); es aguda terminada en «n» y lleva tilde." },
+            { raw: "linea", sRaw: ["li", "ne", "a"], final: "línea", sFinal: ["lí", "ne", "a"], t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "«e-a» forman hiato, por lo que la palabra es esdrújula y lleva tilde en «lí»." },
+            { raw: "egoista", sRaw: ["e", "go", "is", "ta"], final: "egoísta", sFinal: ["e", "go", "ís", "ta"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "energia", sRaw: ["e", "ner", "gi", "a"], final: "energía", sFinal: ["e", "ner", "gí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato en «gí-a»; la cerrada tónica «í» lleva tilde obligatoria." },
+            { raw: "policia", sRaw: ["po", "li", "ci", "a"], final: "policía", sFinal: ["po", "li", "cí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "paises", sRaw: ["pa", "i", "ses"], final: "países", sFinal: ["pa", "í", "ses"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "raices", sRaw: ["ra", "i", "ces"], final: "raíces", sFinal: ["ra", "í", "ces"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "maestro", sRaw: ["ma", "es", "tro"], final: "maestro", sFinal: ["ma", "es", "tro"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + e) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "oasis", sRaw: ["o", "a", "sis"], final: "oasis", sFinal: ["o", "a", "sis"], t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en «s» sin tilde." }
+        ];
+
+        /* Validación automática del diccionario al cargar */
+        const WORDS = (() => {
+            const seen = new Set();
+            const valid = [];
+            for (const item of RAW_WORDS) {
+                if (!item || !item.raw || !item.final) continue;
+                if (item.sRaw.join("") !== item.raw) continue;
+                if (item.sFinal.join("") !== item.final) continue;
+                if (item.sRaw.length !== item.sFinal.length) continue;
+                if (item.t < 0 || item.t >= item.sRaw.length) continue;
+                const key = item.final.toLowerCase();
+                if (seen.has(key)) continue;
+                seen.add(key);
+                valid.push(item);
+            }
+            return valid;
+        })();
+
+        const LEVEL_NAMES = {
+            1: "Nivel 1 · Directas e inversas",
+            2: "Nivel 2 · Trabadas y dígrafos",
+            3: "Nivel 3 · Diptongos y triptongos",
+            4: "Nivel 4 · Hiatos",
+            5: "Nivel 5 · Todos los tipos mezclados"
+        };
+
+        const TIPO_LABELS = {
+            aguda: "Aguda",
+            llana: "Llana",
+            esdrujula: "Esdrújula",
+            sobresdrujula: "Sobresdrújula"
+        };
+
+        /* =========================================================================
+           2. CONFIGURACIÓN PEERJS Y VARIABLES DE SALA
+           ========================================================================= */
+        const peerOptions = {
+            host: '0.peerjs.com',
+            port: 443,
+            path: '/',
+            secure: true,
+            debug: 1,
+            config: {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' }
+                ]
+            }
+        };
+
+        let selectedMinigame = 'rope';
+        let selectedLevel = 1;
+        let roomPin = "";
+        let gameTime = 180;
+        let jarTargetPerUser = 6;
+        let timerInterval = null;
+        let gameStarted = false;
+
+        let peer = null;
+        let connections = {};
+        let players = {};
+        let hostConnection = null;
+        let myId = "";
+        let myName = "";
+        let myTeam = "red";
+
+        // Variables de minijuegos en pizarra
+        let ropePosition = 0; // -105 a +105
+        let jarWaterLevel = 0;
+        let dynamicJarTarget = 12;
+        let totalClassWords = 0;
+
+        // Estado local del mando del alumno (4 pasos por palabra)
+        const clientState = {
+            usedWords: new Set(),
+            currentWord: null,
+            currentStep: 1, // 1: sílabas, 2: tónica, 3: tipo, 4: tilde, 5: completada
+            hadMistakeInWord: false,
+            cuts: new Set(),
+            solvedCount: 0,
+            stepErrors: 0
+        };
+
+        /* =========================================================================
+           3. SONIDO SINTÉTICO (WEB AUDIO API)
+           ========================================================================= */
+        let audioCtx = null;
+        function playTone(type) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === "tap") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(520, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now); osc.stop(now + 0.05);
+                } else if (type === "step") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.setValueAtTime(800, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    osc.start(now); osc.stop(now + 0.16);
+                } else if (type === "ok") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now); osc.stop(now + 0.3);
+                } else if (type === "bad") {
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.setValueAtTime(165, now + 0.1);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now); osc.stop(now + 0.24);
+                }
+            } catch (e) {}
+        }
+
+        /* =========================================================================
+           4. NAVEGACIÓN Y CONFIGURACIÓN DE SALA
+           ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const pinParam = urlParams.get('pin');
+            if (pinParam) {
+                showScreen('screen-join');
+                document.getElementById('input-pin').value = pinParam;
+            }
+        });
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+        }
+
+        function selectMinigame(type) {
+            playTone("tap");
+            selectedMinigame = type;
+            document.querySelectorAll('.minigame-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('game-' + type).classList.add('selected');
+
+            const jarTargetGroup = document.getElementById('jar-target-group');
+            if (jarTargetGroup) {
+                jarTargetGroup.style.display = (type === 'jar') ? 'block' : 'none';
+            }
+        }
+
+        function selectAccentLevel(lvl) {
+            playTone("tap");
+            selectedLevel = Number(lvl);
+            document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('lvl-card-' + lvl).classList.add('selected');
+        }
+
+        function sendMsg(msg) {
+            if (hostConnection && hostConnection.open) {
+                hostConnection.send(msg);
+            }
+        }
+
+        /* =========================================================================
+           5. LÓGICA DEL ANFITRIÓN / PIZARRA DIGITAL (HOST)
+           ========================================================================= */
+        function createRoom() {
+            roomPin = Math.floor(100000 + Math.random() * 900000).toString();
+            gameTime = parseInt(document.getElementById('select-time').value, 10);
+            jarTargetPerUser = parseInt(document.getElementById('select-jar-target').value, 10);
+
+            document.getElementById('display-pin').innerText = roomPin;
+            document.getElementById('lobby-config-summary').innerText =
+                `Minijuego: ${getMinigameName(selectedMinigame)}  |  ${LEVEL_NAMES[selectedLevel]}`;
+
+            if (peer) { try { peer.destroy(); } catch (e) {} }
+
+            peer = new Peer('acentorush_suite_' + roomPin, peerOptions);
+
+            peer.on('open', () => { renderQR(); });
+            peer.on('error', () => { renderQR(); });
+
+            peer.on('connection', (conn) => {
+                conn.on('data', (data) => handleHostMessage(conn, data));
+                conn.on('close', () => {
+                    delete connections[conn.peer];
+                    delete players[conn.peer];
+                    updateLobbyUI();
+                    recalculateJarTarget();
+                });
+            });
+
+            showScreen('screen-lobby');
+        }
+
+        function getMinigameName(type) {
+            const names = {
+                rope: '🪢 La Cuerda',
+                birds: '🐦 Carrera de Aves',
+                jar: '🫙 Llenar la Jarra',
+                marathon: '🏃 Modo Maratón'
+            };
+            return names[type] || type;
+        }
+
+        function renderQR() {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            let currentUrl = window.location.origin + window.location.pathname;
+            if (window.location.protocol === 'file:') currentUrl = "https://localhost/";
+            const joinUrl = `${currentUrl}?pin=${roomPin}`;
+            try {
+                new QRCode(qrContainer, { text: joinUrl, width: 155, height: 155, correctLevel: QRCode.CorrectLevel.M });
+            } catch (e) {
+                qrContainer.innerText = "Error generando QR";
+            }
+        }
+
+        function handleHostMessage(conn, data) {
+            if (!data) return;
+
+            if (data.type === 'CONNECT') {
+                let assignedTeam = "red";
+                if (selectedMinigame === 'rope') {
+                    const currentPlayers = Object.values(players);
+                    const redCount = currentPlayers.filter(p => p.team === 'red').length;
+                    const blueCount = currentPlayers.filter(p => p.team === 'blue').length;
+                    assignedTeam = (redCount <= blueCount) ? 'red' : 'blue';
+                }
+
+                connections[conn.peer] = conn;
+                players[conn.peer] = {
+                    id: conn.peer,
+                    name: data.name || "Alumno",
+                    team: assignedTeam,
+                    score: 0,
+                    wordsSolved: 0,
+                    perfectWords: 0,
+                    stepErrors: 0
+                };
+
+                conn.send({
+                    type: 'CONNECTED_ACK',
+                    minigame: selectedMinigame,
+                    level: selectedLevel,
+                    team: assignedTeam,
+                    gameStarted: gameStarted
+                });
+
+                updateLobbyUI();
+                recalculateJarTarget();
+            }
+
+            if (data.type === 'WORD_COMPLETED') {
+                const p = players[conn.peer];
+                if (!p) return;
+
+                p.wordsSolved += 1;
+                if (data.perfect) {
+                    p.perfectWords += 1;
+                    p.score += 15;
+                } else {
+                    p.score += 10;
+                }
+                p.stepErrors += (data.errors || 0);
+                totalClassWords += 1;
+
+                // Actualizar mecánica del minijuego
+                if (selectedMinigame === 'rope') {
+                    const pull = data.perfect ? 12 : 9;
+                    ropePosition += (p.team === 'red') ? -pull : pull;
+                    ropePosition = Math.max(-105, Math.min(105, ropePosition));
+                } else if (selectedMinigame === 'jar') {
+                    jarWaterLevel += 1;
+                    if (jarWaterLevel >= dynamicJarTarget) {
+                        drawCanvas();
+                        endGame();
+                        return;
+                    }
+                }
+
+                // Feed en vivo en la pizarra
+                const teamBadge = selectedMinigame === 'rope' ? (p.team === 'red' ? '🔴' : '🔵') : '✨';
+                document.getElementById('live-activity-text').innerText =
+                    `${teamBadge} ${p.name} completó «${data.wordFinal}» (${data.perfect ? '¡Sin fallos!' : '4 pasos'})`;
+                document.getElementById('live-stats-pill').innerText =
+                    `Palabras resueltas: ${totalClassWords}`;
+
+                drawCanvas();
+            }
+
+            if (data.type === 'STEP_MISTAKE') {
+                const p = players[conn.peer];
+                if (!p) return;
+                p.stepErrors += 1;
+                if (selectedMinigame === 'rope') {
+                    ropePosition += (p.team === 'red') ? 2.5 : -2.5;
+                    ropePosition = Math.max(-105, Math.min(105, ropePosition));
+                    drawCanvas();
+                }
+            }
+        }
+
+        function updateLobbyUI() {
+            const container = document.getElementById('players-list');
+            const keys = Object.keys(players);
+            if (keys.length === 0) {
+                container.innerHTML = '<span style="color: #718096; font-size: 0.95rem;">Esperando a que se unan los alumnos...</span>';
+                document.getElementById('btn-start-game').disabled = true;
+                return;
+            }
+
+            container.innerHTML = '';
+            keys.forEach(k => {
+                const p = players[k];
+                const chip = document.createElement('div');
+                if (selectedMinigame === 'rope') {
+                    chip.className = `player-chip ${p.team}`;
+                    const teamIcon = p.team === 'red' ? '🔴 Rojo' : '🔵 Azul';
+                    chip.innerText = `👤 ${p.name} (${teamIcon})`;
+                } else {
+                    chip.className = 'player-chip';
+                    chip.innerText = `👤 ${p.name}`;
+                }
+                container.appendChild(chip);
+            });
+
+            document.getElementById('btn-start-game').disabled = false;
+        }
+
+        function recalculateJarTarget() {
+            const numPlayers = Math.max(Object.keys(players).length, 1);
+            dynamicJarTarget = numPlayers * jarTargetPerUser;
+        }
+
+        function startGame() {
+            gameStarted = true;
+            showScreen('screen-board');
+            ropePosition = 0;
+            jarWaterLevel = 0;
+            totalClassWords = 0;
+
+            recalculateJarTarget();
+
+            const minigameTitles = {
+                rope: '🪢 LA CUERDA ORTOGRÁFICA (ROJO VS AZUL)',
+                birds: '🐦 CARRERA DE AVES DE LA ACENTUACIÓN',
+                jar: '🫙 LLENAR LA JARRA (RETO COOPERATIVO)',
+                marathon: '🏃 MARATÓN DE PALABRAS (4 PASOS)'
+            };
+            document.getElementById('board-game-title').innerText = minigameTitles[selectedMinigame];
+            document.getElementById('board-level-subtitle').innerText = LEVEL_NAMES[selectedLevel];
+
+            Object.keys(connections).forEach(id => {
+                if (connections[id].open) {
+                    connections[id].send({ type: 'START_GAME', level: selectedLevel });
+                }
+            });
+
+            startTimer();
+            drawCanvas();
+        }
+
+        function startTimer() {
+            let t = gameTime;
+            clearInterval(timerInterval);
+            updateTimerText(t);
+            timerInterval = setInterval(() => {
+                t--;
+                updateTimerText(t);
+                if (t <= 0) {
+                    clearInterval(timerInterval);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText(t) {
+            const m = Math.floor(t / 60);
+            const s = t % 60;
+            document.getElementById('timer-display').innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        /* =========================================================================
+           6. LÓGICA DEL CLIENTE / MANDO DEL ALUMNO (4 PASOS DE ACENTO.HTML)
+           ========================================================================= */
+        function joinRoom() {
+            const name = document.getElementById('input-name').value.trim();
+            const pin = document.getElementById('input-pin').value.trim();
+            const errDiv = document.getElementById('join-error-msg');
+            errDiv.innerText = "";
+
+            if (!name) { errDiv.innerText = "Por favor, introduce tu nombre."; return; }
+            if (!pin || pin.length !== 6) { errDiv.innerText = "Introduce un PIN de 6 dígitos válido."; return; }
+
+            myName = name;
+            document.getElementById('btn-join').innerText = "CONECTANDO...";
+            document.getElementById('btn-join').disabled = true;
+
+            roomPin = pin;
+            if (peer) { try { peer.destroy(); } catch (e) {} }
+
+            peer = new Peer(peerOptions);
+
+            peer.on('open', (id) => {
+                myId = id;
+                hostConnection = peer.connect('acentorush_suite_' + roomPin, { reliable: true });
+
+                hostConnection.on('open', () => {
+                    sendMsg({ type: 'CONNECT', name: myName });
+                });
+
+                hostConnection.on('data', (data) => {
+                    if (data.type === 'CONNECTED_ACK') {
+                        selectedMinigame = data.minigame;
+                        selectedLevel = data.level || 1;
+                        if (data.team) myTeam = data.team;
+                        setupControllerLobbyUI(data.gameStarted);
+                    } else if (data.type === 'START_GAME') {
+                        selectedLevel = data.level || selectedLevel;
+                        startClientWordLoop();
+                    } else if (data.type === 'END_GAME') {
+                        document.getElementById('stepStage').innerHTML = `
+                            <div class="word-complete-banner">
+                                <h3>🏁 ¡Tiempo agotado!</h3>
+                                <div class="solved-word">${clientState.solvedCount} palabras</div>
+                                <p>Mira la pizarra digital para ver el podio final y los resultados de la clase.</p>
+                            </div>
+                        `;
+                    }
+                });
+
+                hostConnection.on('error', () => {
+                    errDiv.innerText = "Error de conexión con la Pizarra.";
+                    resetJoinButton();
+                });
+            });
+
+            peer.on('error', () => {
+                errDiv.innerText = "No se pudo conectar. Revisa el PIN o tu red Wi-Fi.";
+                resetJoinButton();
+            });
+        }
+
+        function resetJoinButton() {
+            document.getElementById('btn-join').innerText = "UNIRME A LA SALA 🎮";
+            document.getElementById('btn-join').disabled = false;
+        }
+
+        function setupControllerLobbyUI(alreadyStarted) {
+            document.getElementById('controller-name-title').innerText = myName;
+            const card = document.getElementById('controller-card');
+            const teamLabel = document.getElementById('controller-team-label');
+
+            if (selectedMinigame === 'rope') {
+                card.className = 'controller-card ' + myTeam;
+                teamLabel.innerText = myTeam === 'red' ? '🔴 EQUIPO ROJO' : '🔵 EQUIPO AZUL';
+            } else {
+                card.className = 'controller-card';
+                teamLabel.innerText = LEVEL_NAMES[selectedLevel];
+            }
+
+            showScreen('screen-controller');
+
+            if (alreadyStarted) {
+                startClientWordLoop();
+            }
+        }
+
+        function startClientWordLoop() {
+            clientState.usedWords.clear();
+            clientState.solvedCount = 0;
+            clientState.stepErrors = 0;
+            updateClientScorePill();
+            nextClientWord();
+        }
+
+        function updateClientScorePill() {
+            document.getElementById('controller-score-pill').innerText =
+                `⭐ ${clientState.solvedCount} palabra${clientState.solvedCount === 1 ? '' : 's'}`;
+        }
+
+        function pickClientWord() {
+            const pool = selectedLevel === 5
+                ? WORDS
+                : WORDS.filter(item => item.l === selectedLevel);
+
+            let fresh = pool.filter(item => !clientState.usedWords.has(item.final));
+            if (fresh.length === 0) {
+                pool.forEach(item => clientState.usedWords.delete(item.final));
+                fresh = pool;
+            }
+            const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+            clientState.usedWords.add(chosen.final);
+            return chosen;
+        }
+
+        function nextClientWord() {
+            clientState.currentWord = pickClientWord();
+            clientState.currentStep = 1;
+            clientState.hadMistakeInWord = false;
+            clientState.cuts = new Set();
+            hideInlineHint();
+            renderClientStep();
+        }
+
+        function showInlineHint(msg) {
+            const box = document.getElementById('inlineHint');
+            box.innerText = msg;
+            box.classList.add('visible');
+        }
+
+        function hideInlineHint() {
+            document.getElementById('inlineHint').classList.remove('visible');
+        }
+
+        function updateClientStepper() {
+            const labels = ["1. Sílabas", "2. Tónica", "3. Tipo", "4. ¿Tilde?"];
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`mStep${i}`);
+                el.classList.remove("active", "done");
+                if (i < clientState.currentStep) {
+                    el.classList.add("done");
+                    el.innerText = "✓ " + labels[i - 1].split(" ")[1];
+                } else if (i === clientState.currentStep) {
+                    el.classList.add("active");
+                    el.innerText = labels[i - 1];
+                } else {
+                    el.innerText = labels[i - 1];
+                }
+            }
+
+            const memBar = document.getElementById("wordMemoryBar");
+            const w = clientState.currentWord;
+            let badges = "";
+            if (clientState.currentStep >= 2) {
+                badges += `<span class="mem-badge">✂️ ${w.sRaw.join(" - ")}</span>`;
+            }
+            if (clientState.currentStep >= 3) {
+                badges += `<span class="mem-badge tonic">🔴 Tónica: ${w.sRaw[w.t]}</span>`;
+            }
+            if (clientState.currentStep >= 4) {
+                badges += `<span class="mem-badge type">🏷️ ${TIPO_LABELS[w.tipo]}</span>`;
+            }
+            memBar.innerHTML = badges;
+        }
+
+        function renderClientStep() {
+            hideInlineHint();
+            updateClientStepper();
+
+            if (clientState.currentStep === 1) renderStep1Syllables();
+            else if (clientState.currentStep === 2) renderStep2Tonic();
+            else if (clientState.currentStep === 3) renderStep3Classify();
+            else if (clientState.currentStep === 4) renderStep4Tilde();
+        }
+
+        /* PASO 1: SEPARAR SÍLABAS */
+        function renderStep1Syllables() {
+            const w = clientState.currentWord;
+            const letters = Array.from(w.raw);
+
+            let html = `
+                <div class="step-prompt">
+                    <h3>Paso 1 · Separa en sílabas</h3>
+                    <p>Toca entre las letras para marcar los cortes</p>
+                </div>
+                <div class="splitter-wrap">
+            `;
+
+            letters.forEach((ch, idx) => {
+                html += `<div class="letter-tile">${ch}</div>`;
+                if (idx < letters.length - 1) {
+                    const active = clientState.cuts.has(idx + 1);
+                    html += `<button type="button" class="cut-slot ${active ? "active" : ""}" onclick="toggleCut(${idx + 1}, this)">${active ? "|" : "·"}</button>`;
+                }
+            });
+
+            html += `</div>
+                <div class="preview-syllables" id="previewSyllables">${getUserSyllables().join(" - ")}</div>
+                <button type="button" class="btn" style="padding: 12px 20px; font-size: 1.1rem;" onclick="validateStep1()">COMPROBAR SÍLABAS ✓</button>
+            `;
+
+            document.getElementById("stepStage").innerHTML = html;
+        }
+
+        function toggleCut(pos, btn) {
+            playTone("tap");
+            hideInlineHint();
+            if (clientState.cuts.has(pos)) {
+                clientState.cuts.delete(pos);
+                btn.classList.remove("active");
+                btn.innerText = "·";
+            } else {
+                clientState.cuts.add(pos);
+                btn.classList.add("active");
+                btn.innerText = "|";
+            }
+            document.getElementById("previewSyllables").innerText = getUserSyllables().join(" - ");
+        }
+
+        function getUserSyllables() {
+            const raw = clientState.currentWord.raw;
+            const sorted = Array.from(clientState.cuts).sort((a, b) => a - b);
+            const res = [];
+            let prev = 0;
+            for (const c of sorted) {
+                res.push(raw.slice(prev, c));
+                prev = c;
+            }
+            res.push(raw.slice(prev));
+            return res;
+        }
+
+        function validateStep1() {
+            const userSyls = getUserSyllables();
+            const target = clientState.currentWord.sRaw;
+            const ok = userSyls.length === target.length && userSyls.every((v, i) => v === target[i]);
+
+            if (ok) {
+                playTone("step");
+                clientState.currentStep = 2;
+                renderClientStep();
+            } else {
+                clientState.hadMistakeInWord = true;
+                clientState.stepErrors += 1;
+                playTone("bad");
+                sendMsg({ type: 'STEP_MISTAKE' });
+                showInlineHint(`«${userSyls.join(" - ")}» no es exacto. No separes grupos trabados ni diptongos; sí separa hiatos.`);
+            }
+        }
+
+        /* PASO 2: SÍLABA TÓNICA */
+        function renderStep2Tonic() {
+            const w = clientState.currentWord;
+            let html = `
+                <div class="step-prompt">
+                    <h3>Paso 2 · ¿Cuál es la sílaba tónica?</h3>
+                    <p>Pulsa la sílaba que suena con más fuerza</p>
+                </div>
+                <div class="syllable-choices">
+            `;
+            w.sRaw.forEach((syl, idx) => {
+                html += `<button type="button" class="syl-btn" onclick="validateStep2(${idx}, this)">${syl}</button>`;
+            });
+            html += `</div>`;
+            document.getElementById("stepStage").innerHTML = html;
+        }
+
+        function validateStep2(idx, btn) {
+            const w = clientState.currentWord;
+            if (idx === w.t) {
+                playTone("step");
+                clientState.currentStep = 3;
+                renderClientStep();
+            } else {
+                clientState.hadMistakeInWord = true;
+                clientState.stepErrors += 1;
+                playTone("bad");
+                btn.classList.add("wrong");
+                setTimeout(() => btn.classList.remove("wrong"), 300);
+                sendMsg({ type: 'STEP_MISTAKE' });
+                showInlineHint(`«${w.sRaw[idx]}» es átona. Pronuncia la palabra cargando la voz en otra sílaba.`);
+            }
+        }
+
+        /* PASO 3: CLASIFICACIÓN (AGUDA, LLANA, ESDRÚJULA, SOBRESDRÚJULA) */
+        function renderStep3Classify() {
+            const w = clientState.currentWord;
+            let visualSyllables = `<div class="syllables-visual-row">`;
+            w.sRaw.forEach((syl, idx) => {
+                const isT = idx === w.t;
+                visualSyllables += `<div class="visual-syl-box ${isT ? "is-tonic" : ""}">${syl}</div>`;
+            });
+            visualSyllables += `</div>`;
+
+            const options = [
+                { id: "aguda", label: "Aguda", desc: "Última tónica" },
+                { id: "llana", label: "Llana", desc: "Penúltima tónica" },
+                { id: "esdrujula", label: "Esdrújula", desc: "Antepenúltima" },
+                { id: "sobresdrujula", label: "Sobresdrújula", desc: "Anterior a antep." }
+            ];
+
+            let html = `
+                <div class="step-prompt">
+                    <h3>Paso 3 · ¿Qué tipo de palabra es?</h3>
+                    <p>Cuenta desde la última sílaba hacia atrás</p>
+                </div>
+                <div>${visualSyllables}</div>
+                <div class="options-grid">
+            `;
+            options.forEach(opt => {
+                html += `
+                    <button type="button" class="opt-btn" onclick="validateStep3('${opt.id}', this)">
+                        <span>${opt.label}</span>
+                        <small>${opt.desc}</small>
+                    </button>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById("stepStage").innerHTML = html;
+        }
+
+        function validateStep3(chosenTipo, btn) {
+            const w = clientState.currentWord;
+            if (chosenTipo === w.tipo) {
+                playTone("step");
+                clientState.currentStep = 4;
+                renderClientStep();
+            } else {
+                clientState.hadMistakeInWord = true;
+                clientState.stepErrors += 1;
+                playTone("bad");
+                btn.classList.add("wrong");
+                setTimeout(() => btn.classList.remove("wrong"), 300);
+                sendMsg({ type: 'STEP_MISTAKE' });
+                const posFromEnd = w.sRaw.length - w.t;
+                const hintPos = posFromEnd === 1 ? "la última" : posFromEnd === 2 ? "la penúltima" : "la antepenúltima";
+                showInlineHint(`Fíjate: la tónica «${w.sRaw[w.t]}» está en ${hintPos} posición.`);
+            }
+        }
+
+        /* PASO 4: ¿LLEVA TILDE O NO? */
+        function renderStep4Tilde() {
+            const w = clientState.currentWord;
+            const wordWithoutTilde = w.raw;
+            const wordWithTilde = w.tilde ? w.final : buildSimulatedTildeWord(w);
+
+            let html = `
+                <div class="step-prompt">
+                    <h3>Paso 4 · ¿Lleva tilde o no?</h3>
+                    <p>Aplica la regla de las <strong>${TIPO_LABELS[w.tipo].toLowerCase()}s</strong></p>
+                </div>
+                <div class="tilde-choices-grid">
+                    <button type="button" class="tilde-choice-btn" onclick="validateStep4(false, this)">
+                        <span class="word-preview">${wordWithoutTilde}</span>
+                        <span class="choice-desc">Sin tilde</span>
+                    </button>
+                    <button type="button" class="tilde-choice-btn" onclick="validateStep4(true, this)">
+                        <span class="word-preview">${wordWithTilde}</span>
+                        <span class="choice-desc">Con tilde en «${w.tilde ? w.sFinal[w.t] : addTildeToSyllable(w.sRaw[w.t])}»</span>
+                    </button>
+                </div>
+            `;
+            document.getElementById("stepStage").innerHTML = html;
+        }
+
+        function addTildeToSyllable(syl) {
+            const map = { a: "á", e: "é", i: "í", o: "ó", u: "ú", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú" };
+            for (const openV of ["a", "e", "o", "A", "E", "O"]) {
+                if (syl.includes(openV)) return syl.replace(openV, map[openV]);
+            }
+            const chars = Array.from(syl);
+            for (let i = chars.length - 1; i >= 0; i--) {
+                if (map[chars[i]]) {
+                    chars[i] = map[chars[i]];
+                    return chars.join("");
+                }
+            }
+            return syl;
+        }
+
+        function buildSimulatedTildeWord(w) {
+            const copy = [...w.sRaw];
+            copy[w.t] = addTildeToSyllable(copy[w.t]);
+            return copy.join("");
+        }
+
+        function validateStep4(userSaysTilde, btn) {
+            const w = clientState.currentWord;
+            if (userSaysTilde === w.tilde) {
+                completeClientWord();
+            } else {
+                clientState.hadMistakeInWord = true;
+                clientState.stepErrors += 1;
+                playTone("bad");
+                btn.classList.add("wrong");
+                setTimeout(() => btn.classList.remove("wrong"), 300);
+                sendMsg({ type: 'STEP_MISTAKE' });
+
+                if (w.tipo === "aguda") {
+                    showInlineHint("Agudas: llevan tilde si acaban en vocal, -n o -s (o hiato de cerrada tónica).");
+                } else if (w.tipo === "llana") {
+                    showInlineHint("Llanas: llevan tilde si NO acaban en vocal, -n ni -s (o hiato de cerrada tónica).");
+                } else {
+                    showInlineHint("Esdrújulas y sobresdrújulas: llevan tilde siempre.");
+                }
+            }
+        }
+
+        function completeClientWord() {
+            const w = clientState.currentWord;
+            const isPerfect = !clientState.hadMistakeInWord;
+
+            clientState.currentStep = 5;
+            updateClientStepper();
+            hideInlineHint();
+            playTone("ok");
+
+            clientState.solvedCount += 1;
+            updateClientScorePill();
+
+            // Notificar a la Pizarra Digital
+            sendMsg({
+                type: 'WORD_COMPLETED',
+                wordFinal: w.final,
+                perfect: isPerfect,
+                errors: clientState.stepErrors
+            });
+
+            // Mostrar breve confirmación pedagógica antes de pasar automáticamente a la siguiente palabra
+            document.getElementById("stepStage").innerHTML = `
+                <div class="word-complete-banner">
+                    <h3>${isPerfect ? "🌟 ¡4 pasos perfectos!" : "✅ ¡Palabra completada!"}</h3>
+                    <div class="solved-word">${w.final}</div>
+                    <p>${w.r}</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                nextClientWord();
+            }, 1350);
+        }
+
+        /* =========================================================================
+           7. RENDERIZADO EN CANVAS DE LOS 4 MINIJUEGOS (PIZARRA DIGITAL)
+           ========================================================================= */
+        function drawCanvas() {
+            const canvas = document.getElementById('gameCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (selectedMinigame === 'rope') drawRopeMinigame(ctx, w, h);
+            else if (selectedMinigame === 'birds') drawBirdsMinigame(ctx, w, h);
+            else if (selectedMinigame === 'jar') drawJarMinigame(ctx, w, h);
+            else if (selectedMinigame === 'marathon') drawMarathonMinigame(ctx, w, h);
+        }
+
+        /* MINIJUEGO 1: LA CUERDA */
+        function drawRopeMinigame(ctx, w, h) {
+            ctx.fillStyle = "rgba(255, 63, 52, 0.25)";
+            ctx.fillRect(0, 0, 90, h);
+            ctx.strokeStyle = "rgba(255, 63, 52, 0.6)";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            for (let i = 0; i < h; i += 24) {
+                ctx.moveTo(0, i); ctx.lineTo(45, i + 24);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(0, 210, 255, 0.25)";
+            ctx.fillRect(w - 90, 0, 90, h);
+            ctx.strokeStyle = "rgba(0, 210, 255, 0.6)";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            for (let i = 0; i < h; i += 24) {
+                ctx.moveTo(w - 45, i); ctx.lineTo(w, i + 24);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "#111729";
+            ctx.fillRect(0, h - 60, w, 60);
+
+            // Marcadores de equipos
+            const redWords = Object.values(players).filter(p => p.team === 'red').reduce((acc, p) => acc + p.wordsSolved, 0);
+            const blueWords = Object.values(players).filter(p => p.team === 'blue').reduce((acc, p) => acc + p.wordsSolved, 0);
+
+            ctx.fillStyle = "#ff3f34";
+            ctx.font = "800 20px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(`🔴 ROJO: ${redWords} palabras`, 110, 40);
+
+            ctx.fillStyle = "#00d2ff";
+            ctx.textAlign = "right";
+            ctx.fillText(`🔵 AZUL: ${blueWords} palabras`, w - 110, 40);
+
+            ctx.strokeStyle = "rgba(249, 212, 35, 0.5)";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h - 60);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const shift = (ropePosition / 105) * (w * 0.36);
+
+            ctx.strokeStyle = "#e5c158";
+            ctx.lineWidth = 18;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(60, h / 2 - 10);
+            ctx.lineTo(w - 60, h / 2 - 10);
+            ctx.stroke();
+
+            const centerPos = (w / 2) + shift;
+            ctx.fillStyle = "#f9d423";
+            ctx.beginPath();
+            ctx.moveTo(centerPos, h / 2 - 58);
+            ctx.lineTo(centerPos + 30, h / 2 - 32);
+            ctx.lineTo(centerPos, h / 2 - 6);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            const redX = (w / 2) - 100 + shift;
+            ctx.fillStyle = "#ff3f34";
+            ctx.beginPath(); ctx.arc(redX, h / 2 - 38, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillRect(redX - 10, h / 2 - 22, 20, 30);
+
+            const blueX = (w / 2) + 100 + shift;
+            ctx.fillStyle = "#00d2ff";
+            ctx.beginPath(); ctx.arc(blueX, h / 2 - 38, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillRect(blueX - 10, h / 2 - 22, 20, 30);
+        }
+
+        /* MINIJUEGO 2: CARRERA DE AVES */
+        function drawBirdsMinigame(ctx, w, h) {
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, h);
+            skyGradient.addColorStop(0, "#0c102b");
+            skyGradient.addColorStop(1, "#1e1b4b");
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+            for (let i = 0; i < 25; i++) {
+                ctx.fillRect((i * 37) % w, (i * 19) % h, 2, 2);
+            }
+
+            const sortedPlayers = Object.values(players)
+                .sort((a, b) => b.wordsSolved - a.wordsSolved || b.score - a.score)
+                .slice(0, 8);
+            if (sortedPlayers.length === 0) return;
+
+            const rowHeight = h / sortedPlayers.length;
+
+            sortedPlayers.forEach((p, index) => {
+                const y = (index * rowHeight) + (rowHeight / 2);
+                // Avance proporcional (cada palabra completa avanza 65px)
+                const progressX = Math.min(w - 60, 75 + (p.wordsSolved * 65));
+
+                ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+                ctx.fillRect(40, y - rowHeight / 2 + 4, w - 80, rowHeight - 8);
+
+                ctx.strokeStyle = "rgba(0, 210, 255, 0.3)";
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w - 40, y); ctx.stroke();
+
+                ctx.fillStyle = "#f9d423";
+                ctx.font = "bold 15px sans-serif";
+                ctx.textAlign = "left";
+                ctx.fillText(`${index + 1}º. ${p.name} (${p.wordsSolved} pal.)`, 12, y - 10);
+
+                ctx.fillStyle = "#ec4899";
+                ctx.beginPath();
+                ctx.arc(progressX, y, 20, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = "20px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🐦", progressX, y + 7);
+            });
+        }
+
+        /* MINIJUEGO 3: LLENAR LA JARRA */
+        function drawJarMinigame(ctx, w, h) {
+            ctx.fillStyle = "#0a0e1a";
+            ctx.fillRect(0, 0, w, h);
+
+            const jarW = 165, jarH = 245;
+            const jarX = (w / 2) - (jarW / 2), jarY = h - jarH - 35;
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 7;
+            ctx.strokeRect(jarX, jarY, jarW, jarH);
+
+            const fillH = Math.min(1, jarWaterLevel / dynamicJarTarget) * jarH;
+
+            const waterGradient = ctx.createLinearGradient(0, jarY + jarH - fillH, 0, jarY + jarH);
+            waterGradient.addColorStop(0, "#00d2ff");
+            waterGradient.addColorStop(1, "#3b82f6");
+
+            ctx.fillStyle = waterGradient;
+            ctx.fillRect(jarX + 4, jarY + jarH - fillH, jarW - 8, fillH);
+
+            ctx.fillStyle = "#f9d423";
+            ctx.font = "900 23px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(`🫙 PALABRAS EN LA JARRA: ${jarWaterLevel} / ${dynamicJarTarget}`, w / 2, 42);
+
+            ctx.fillStyle = "#a0aec0";
+            ctx.font = "600 15px sans-serif";
+            ctx.fillText(`(Meta cooperativa: ${jarTargetPerUser} palabras de 4 pasos por alumno)`, w / 2, 70);
+        }
+
+        /* MINIJUEGO 4: MODO MARATÓN */
+        function drawMarathonMinigame(ctx, w, h) {
+            ctx.fillStyle = "#0a0e1a";
+            ctx.fillRect(0, 0, w, h);
+
+            const sorted = Object.values(players)
+                .sort((a, b) => b.wordsSolved - a.wordsSolved || b.score - a.score)
+                .slice(0, 8);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 21px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText("🏃 CLASIFICACIÓN MODO MARATÓN (Top 8):", 40, 42);
+
+            sorted.forEach((p, i) => {
+                ctx.fillStyle = (i === 0) ? "#f9d423" : (i === 1 ? "#e2e8f0" : (i === 2 ? "#f97316" : "#a0aec0"));
+                ctx.font = "bold 18px sans-serif";
+                ctx.fillText(
+                    `${i + 1}º. ${p.name} — ${p.wordsSolved} Palabras (${p.perfectWords} perfectas · ${p.score} pts)`,
+                    40,
+                    90 + (i * 38)
+                );
+            });
+        }
+
+        /* =========================================================================
+           8. FINALIZACIÓN, PODIO E INFORME PDF
+           ========================================================================= */
+        function endGame() {
+            clearInterval(timerInterval);
+            gameStarted = false;
+
+            Object.keys(connections).forEach(id => {
+                if (connections[id].open) {
+                    connections[id].send({ type: 'END_GAME' });
+                }
+            });
+
+            showScreen('screen-winner');
+
+            const podiumContainer = document.getElementById('podium-display');
+            podiumContainer.innerHTML = '';
+
+            const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+            const top3 = sorted.slice(0, 3);
+
+            const podiumData = [];
+            if (top3[1]) podiumData.push({ p: top3[1], className: 'podium-2', medal: '🥈 2º' });
+            if (top3[0]) podiumData.push({ p: top3[0], className: 'podium-1', medal: '🥇 1º' });
+            if (top3[2]) podiumData.push({ p: top3[2], className: 'podium-3', medal: '🥉 3º' });
+
+            podiumData.forEach(item => {
+                const step = document.createElement('div');
+                step.className = `podium-step ${item.className}`;
+                step.innerHTML = `
+                    <div style="font-size: 1.1rem; margin-bottom: 4px;">${item.p.name}</div>
+                    <div style="font-size: 0.85rem;">${item.p.wordsSolved} pal. (${item.p.score} pts)</div>
+                    <div style="margin-top: 8px;">${item.medal}</div>
+                `;
+                podiumContainer.appendChild(step);
+            });
+
+            if (selectedMinigame === 'rope') {
+                const redScore = Object.values(players).filter(p => p.team === 'red').reduce((s, p) => s + p.score, 0);
+                const blueScore = Object.values(players).filter(p => p.team === 'blue').reduce((s, p) => s + p.score, 0);
+                const winnerTeamText = redScore > blueScore
+                    ? "🔴 ¡Victoria del EQUIPO ROJO!"
+                    : (blueScore > redScore ? "🔵 ¡Victoria del EQUIPO AZUL!" : "🤝 ¡Empate técnico entre equipos!");
+                document.getElementById('winner-subtitle').innerText = winnerTeamText;
+            } else {
+                document.getElementById('winner-subtitle').innerText = top3[0]
+                    ? `¡Felicidades a ${top3[0].name} por liderar el taller de acentuación!`
+                    : "¡Partida finalizada con éxito!";
+            }
+        }
+
+        function downloadPDFReport() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+
+                doc.setFillColor(15, 23, 42);
+                doc.rect(0, 0, 210, 38, 'F');
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(18);
+                doc.text("INFORME DE ACENTUACION - ACENTO RUSH OW", 105, 16, { align: "center" });
+
+                doc.setFontSize(10);
+                doc.setFont("helvetica", "normal");
+                doc.text(
+                    `Sala PIN: ${roomPin}  |  Minijuego: ${selectedMinigame.toUpperCase()}  |  ${LEVEL_NAMES[selectedLevel]}`,
+                    105,
+                    27,
+                    { align: "center" }
+                );
+
+                const tableBody = sorted.map((p, index) => {
+                    const totalSteps = (p.wordsSolved * 4) + p.stepErrors;
+                    const precision = totalSteps > 0
+                        ? (((p.wordsSolved * 4) / totalSteps) * 100).toFixed(1) + "%"
+                        : "0%";
+                    return [
+                        `#${index + 1}`,
+                        p.name,
+                        p.wordsSolved,
+                        p.perfectWords,
+                        p.stepErrors,
+                        precision,
+                        `${p.score} pts`
+                    ];
+                });
+
+                doc.autoTable({
+                    startY: 46,
+                    head: [['Pos.', 'Alumno', 'Palabras (4 pasos)', 'Sin fallos', 'Errores en pasos', 'Precisión', 'Puntos']],
+                    body: tableBody,
+                    theme: 'striped',
+                    headStyles: { fillColor: [79, 70, 229], textColor: 255, fontStyle: 'bold' },
+                    styles: { fontSize: 9.5, halign: 'center' },
+                    columnStyles: {
+                        1: { halign: 'left' }
+                    }
+                });
+
+                doc.save(`Informe_AcentoRushOW_PIN_${roomPin}.pdf`);
+            } catch (error) {
+                console.error("Error generando PDF:", error);
+                alert("Ocurrió un error generando el PDF. Asegúrate de tener conexión a internet.");
+            }
+        }
+    </script>
+</body>
+</html>
