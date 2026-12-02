@@ -1156,19 +1156,24 @@
   </style>
 </head>
 <body>
-
+  
   <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="brand" onclick="goHome()" title="Volver a la configuración inicial">
-          <div class="brand-logo">ÁÉ</div>
+      <div class="brand-group" style="display: flex; align-items: center; gap: 10px;">
+        <a href="index.html" title="Volver al inicio" aria-label="Volver al inicio" style="text-decoration: none; font-size: 1.4rem; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.12); color: inherit; display: inline-flex; align-items: center;">
+          🏠
+        </a>
+        <a href="#menu-juegos" class="brand" title="Ir al menú de juegos" style="text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 10px;">
+          <div class="brand-logo">🎮</div>
           <div>
-            <div class="brand-title">Taller de Acentuación</div>
-            <div class="brand-sub">Laboratorio guiado en 4 pasos</div>
+            <div class="brand-title">Menú de juegos</div>
+            <div class="brand-sub">Actividades y retos</div>
           </div>
-        </div>
+        </a>
       </div>
+         </div>
+
 
       <div class="topbar-actions">
         <div class="stat-pill" title="Palabras completadas">⭐ <span id="statScore">0</span></div>
