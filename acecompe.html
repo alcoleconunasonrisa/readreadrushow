@@ -237,7 +237,7 @@
             line-height: 1.35;
         }
 
-        /* TARJETAS DE NIVELES DE ACENTUACIÓN (1 A 5) */
+        /* TARJETAS DE NIVELES DE ACENTUACIÓN (1, 2, 3+4, TODOS) */
         .levels-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -265,17 +265,6 @@
             border-color: var(--blue-team);
             background: rgba(0, 210, 255, 0.14);
             box-shadow: 0 0 18px rgba(0, 210, 255, 0.25);
-        }
-
-        .level-card.level-full {
-            grid-column: 1 / -1;
-            border-color: rgba(236, 72, 153, 0.45);
-        }
-
-        .level-card.level-full.selected {
-            border-color: #ec4899;
-            background: rgba(236, 72, 153, 0.15);
-            box-shadow: 0 0 18px rgba(236, 72, 153, 0.3);
         }
 
         .level-card strong {
@@ -882,16 +871,12 @@
                     <span>plátano, dragón, trébol, brújula, cristal...</span>
                 </div>
                 <div class="level-card" id="lvl-card-3" onclick="selectAccentLevel(3)">
-                    <strong>Nivel 3 · Diptongos y triptongos</strong>
-                    <span>canción, murciélago, ciudad, huésped, estudiáis...</span>
+                    <strong>Nivel 3 · Diptongos, triptongos e hiatos</strong>
+                    <span>canción, murciélago, país, baúl, día, poesía...</span>
                 </div>
                 <div class="level-card" id="lvl-card-4" onclick="selectAccentLevel(4)">
-                    <strong>Nivel 4 · Hiatos</strong>
-                    <span>país, baúl, día, poesía, teatro, león, búho...</span>
-                </div>
-                <div class="level-card level-full" id="lvl-card-5" onclick="selectAccentLevel(5)">
-                    <strong>Nivel 5 · Todos los tipos mezclados</strong>
-                    <span>Reto global combinando todos los niveles anteriores</span>
+                    <strong>Todos los niveles mezclados</strong>
+                    <span>Reto global combinando todos los niveles</span>
                 </div>
             </div>
 
@@ -1028,154 +1013,479 @@
 
     <script>
         /* =========================================================================
-           1. BANCO DE PALABRAS DE ACENTO.HTML VERIFICADO POR NIVELES (1 A 4)
+           1. BANCO DE PALABRAS DE ACENTO.HTML (NIVEL 3 CON DIPTONGOS, TRIPTONGOS E HIATOS)
            ========================================================================= */
         const RAW_WORDS = [
-            { raw: "casa", sRaw: ["ca", "sa"], final: "casa", sFinal: ["ca", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ca») y termina en vocal: no lleva tilde." },
-            { raw: "arbol", sRaw: ["ar", "bol"], final: "árbol", sFinal: ["ár", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas / mixtas", r: "Es llana (tónica en «ár») y termina en «l»: lleva tilde." },
-            { raw: "melon", sRaw: ["me", "lon"], final: "melón", sFinal: ["me", "lón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lón») y acaba en «n»: lleva tilde." },
-            { raw: "lapiz", sRaw: ["la", "piz"], final: "lápiz", sFinal: ["lá", "piz"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lá») y termina en «z»: lleva tilde." },
-            { raw: "musica", sRaw: ["mu", "si", "ca"], final: "música", sFinal: ["mú", "si", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «mú»): todas las esdrújulas llevan tilde." },
-            { raw: "pajaro", sRaw: ["pa", "ja", "ro"], final: "pájaro", sFinal: ["pá", "ja", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (golpe de voz en «pá»): lleva tilde siempre." },
-            { raw: "cartel", sRaw: ["car", "tel"], final: "cartel", sFinal: ["car", "tel"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «tel»), pero termina en «l»: no lleva tilde." },
+            { raw: "casa", sRaw: ["ca", "sa"], final: "casa", sFinal: ["ca", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ca») y termina en vocal, por lo que no lleva tilde." },
+            { raw: "arbol", sRaw: ["ar", "bol"], final: "árbol", sFinal: ["ár", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas / mixtas", r: "Es llana (tónica en «ár») y termina en consonante «l» (distinta de n o s), así que lleva tilde." },
+            { raw: "melon", sRaw: ["me", "lon"], final: "melón", sFinal: ["me", "lón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lón») y acaba en «n», por eso lleva tilde." },
+            { raw: "lapiz", sRaw: ["la", "piz"], final: "lápiz", sFinal: ["lá", "piz"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lá») y termina en «z» (no vocal, n ni s): lleva tilde." },
+            { raw: "musica", sRaw: ["mu", "si", "ca"], final: "música", sFinal: ["mú", "si", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en la antepenúltima «mú») y todas las esdrújulas llevan tilde." },
+            { raw: "pajaro", sRaw: ["pa", "ja", "ro"], final: "pájaro", sFinal: ["pá", "ja", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (golpe de voz en «pá»), por lo que siempre lleva tilde." },
+            { raw: "cartel", sRaw: ["car", "tel"], final: "cartel", sFinal: ["car", "tel"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «tel»), pero termina en «l» (no vocal, n ni s): no lleva tilde." },
             { raw: "tomate", sRaw: ["to", "ma", "te"], final: "tomate", sFinal: ["to", "ma", "te"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ma») y termina en vocal: no lleva tilde." },
-            { raw: "reloj", sRaw: ["re", "loj"], final: "reloj", sFinal: ["re", "loj"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «loj») y acaba en «j»: no lleva tilde." },
+            { raw: "reloj", sRaw: ["re", "loj"], final: "reloj", sFinal: ["re", "loj"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «loj») y acaba en «j», por tanto no lleva tilde." },
             { raw: "sofa", sRaw: ["so", "fa"], final: "sofá", sFinal: ["so", "fá"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «fá») y termina en vocal: lleva tilde." },
-            { raw: "ventana", sRaw: ["ven", "ta", "na"], final: "ventana", sFinal: ["ven", "ta", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ta») y acaba en vocal: no lleva tilde." },
+            { raw: "ventana", sRaw: ["ven", "ta", "na"], final: "ventana", sFinal: ["ven", "ta", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ta») y acaba en vocal, así que no lleva tilde." },
             { raw: "raton", sRaw: ["ra", "ton"], final: "ratón", sFinal: ["ra", "tón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «tón») y termina en «n»: lleva tilde." },
-            { raw: "azucar", sRaw: ["a", "zu", "car"], final: "azúcar", sFinal: ["a", "zú", "car"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «zú») y acaba en «r»: lleva tilde." },
-            { raw: "sabado", sRaw: ["sa", "ba", "do"], final: "sábado", sFinal: ["sá", "ba", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «sá»): siempre lleva tilde." },
-            { raw: "espada", sRaw: ["es", "pa", "da"], final: "espada", sFinal: ["es", "pa", "da"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana acabada en vocal y no lleva tilde." },
+            { raw: "azucar", sRaw: ["a", "zu", "car"], final: "azúcar", sFinal: ["a", "zú", "car"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «zú») y acaba en «r», por lo que lleva tilde." },
+            { raw: "sabado", sRaw: ["sa", "ba", "do"], final: "sábado", sFinal: ["sá", "ba", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «sá»): las esdrújulas siempre llevan tilde." },
+            { raw: "espada", sRaw: ["es", "pa", "da"], final: "espada", sFinal: ["es", "pa", "da"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "«es» es sílaba inversa; la palabra es llana acabada en vocal y no lleva tilde." },
             { raw: "caracol", sRaw: ["ca", "ra", "col"], final: "caracol", sFinal: ["ca", "ra", "col"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «col»), pero acaba en «l» y no lleva tilde." },
-            { raw: "cafe", sRaw: ["ca", "fe"], final: "café", sFinal: ["ca", "fé"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «fé») y termina en vocal: lleva tilde." },
-            { raw: "mesa", sRaw: ["me", "sa"], final: "mesa", sFinal: ["me", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «me») y acaba en vocal: no lleva tilde." },
-            { raw: "cesped", sRaw: ["ces", "ped"], final: "césped", sFinal: ["cés", "ped"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «cés») y termina en «d»: lleva tilde." },
-            { raw: "medico", sRaw: ["me", "di", "co"], final: "médico", sFinal: ["mé", "di", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «mé»): lleva tilde siempre." },
+            { raw: "cafe", sRaw: ["ca", "fe"], final: "café", sFinal: ["ca", "fé"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «fé») y termina en vocal, por lo que lleva tilde." },
+            { raw: "mesa", sRaw: ["me", "sa"], final: "mesa", sFinal: ["me", "sa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «me») y acaba en vocal, así que no lleva tilde." },
+            { raw: "cesped", sRaw: ["ces", "ped"], final: "césped", sFinal: ["cés", "ped"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «cés») y termina en «d», por tanto lleva tilde." },
+            { raw: "medico", sRaw: ["me", "di", "co"], final: "médico", sFinal: ["mé", "di", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «mé») y todas las esdrújulas llevan tilde." },
             { raw: "balcon", sRaw: ["bal", "con"], final: "balcón", sFinal: ["bal", "cón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «cón») y termina en «n»: lleva tilde." },
-            { raw: "tunel", sRaw: ["tu", "nel"], final: "túnel", sFinal: ["tú", "nel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «tú») y acaba en «l»: lleva tilde." },
+            { raw: "tunel", sRaw: ["tu", "nel"], final: "túnel", sFinal: ["tú", "nel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «tú») y acaba en «l», por lo que lleva tilde." },
             { raw: "lampara", sRaw: ["lam", "pa", "ra"], final: "lámpara", sFinal: ["lám", "pa", "ra"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «lám»): siempre lleva tilde." },
             { raw: "papel", sRaw: ["pa", "pel"], final: "papel", sFinal: ["pa", "pel"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «pel»), pero termina en «l» y no lleva tilde." },
             { raw: "camisa", sRaw: ["ca", "mi", "sa"], final: "camisa", sFinal: ["ca", "mi", "sa"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «mi») y termina en vocal: no lleva tilde." },
-            { raw: "compas", sRaw: ["com", "pas"], final: "compás", sFinal: ["com", "pás"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «pás») y termina en «s»: lleva tilde." },
+            { raw: "compas", sRaw: ["com", "pas"], final: "compás", sFinal: ["com", "pás"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «pás») y termina en «s», por eso lleva tilde." },
             { raw: "movil", sRaw: ["mo", "vil"], final: "móvil", sFinal: ["mó", "vil"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «mó») y acaba en «l»: lleva tilde." },
-            { raw: "telefono", sRaw: ["te", "le", "fo", "no"], final: "teléfono", sFinal: ["te", "lé", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lé»): lleva tilde siempre." },
-            { raw: "pared", sRaw: ["pa", "red"], final: "pared", sFinal: ["pa", "red"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «red») y termina en «d»: no lleva tilde." },
+            { raw: "telefono", sRaw: ["te", "le", "fo", "no"], final: "teléfono", sFinal: ["te", "lé", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en la antepenúltima «lé»): lleva tilde siempre." },
+            { raw: "pared", sRaw: ["pa", "red"], final: "pared", sFinal: ["pa", "red"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «red») y termina en «d», así que no lleva tilde." },
             { raw: "jardin", sRaw: ["jar", "din"], final: "jardín", sFinal: ["jar", "dín"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «dín») y acaba en «n»: lleva tilde." },
-            { raw: "album", sRaw: ["al", "bum"], final: "álbum", sFinal: ["ál", "bum"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas y mixtas", r: "Es llana (tónica en «ál») y termina en «m»: lleva tilde." },
-            { raw: "numero", sRaw: ["nu", "me", "ro"], final: "número", sFinal: ["nú", "me", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «nú»): siempre lleva tilde." },
+            { raw: "album", sRaw: ["al", "bum"], final: "álbum", sFinal: ["ál", "bum"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Inversas y mixtas", r: "Es llana (tónica en «ál») y termina en «m» (distinta de n o s): lleva tilde." },
+            { raw: "numero", sRaw: ["nu", "me", "ro"], final: "número", sFinal: ["nú", "me", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «nú»), por lo que siempre lleva tilde." },
+            { raw: "autobuses", sRaw: ["au", "to", "bu", "ses"], final: "autobuses", sFinal: ["au", "to", "bu", "ses"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «bu») y termina en «s», por eso pierde la tilde del singular." },
             { raw: "boton", sRaw: ["bo", "ton"], final: "botón", sFinal: ["bo", "tón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «tón») acabada en «n»: lleva tilde." },
-            { raw: "dificil", sRaw: ["di", "fi", "cil"], final: "difícil", sFinal: ["di", "fí", "cil"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «fí») y termina en «l»: lleva tilde." },
+            { raw: "dificil", sRaw: ["di", "fi", "cil"], final: "difícil", sFinal: ["di", "fí", "cil"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «fí») y termina en «l», así que lleva tilde." },
             { raw: "facil", sRaw: ["fa", "cil"], final: "fácil", sFinal: ["fá", "cil"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «fá») y acaba en «l»: lleva tilde." },
-            { raw: "pelicula", sRaw: ["pe", "li", "cu", "la"], final: "película", sFinal: ["pe", "lí", "cu", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí»): lleva tilde siempre." },
+            { raw: "pelicula", sRaw: ["pe", "li", "cu", "la"], final: "película", sFinal: ["pe", "lí", "cu", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí») y todas las esdrújulas llevan tilde." },
             { raw: "tenedor", sRaw: ["te", "ne", "dor"], final: "tenedor", sFinal: ["te", "ne", "dor"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «dor»), pero acaba en «r» y no lleva tilde." },
             { raw: "limon", sRaw: ["li", "mon"], final: "limón", sFinal: ["li", "món"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «món») acabada en «n»: lleva tilde." },
-            { raw: "rapido", sRaw: ["ra", "pi", "do"], final: "rápido", sFinal: ["rá", "pi", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»): lleva tilde siempre." },
-            { raw: "examen", sRaw: ["e", "xa", "men"], final: "examen", sFinal: ["e", "xa", "men"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «xa») y termina en «n»: no lleva tilde." },
-            { raw: "examenes", sRaw: ["e", "xa", "me", "nes"], final: "exámenes", sFinal: ["e", "xá", "me", "nes"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas", r: "Al pasar a plural es esdrújula (tónica en «xá»): lleva tilde." },
+            { raw: "rapido", sRaw: ["ra", "pi", "do"], final: "rápido", sFinal: ["rá", "pi", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»), por tanto lleva tilde siempre." },
+            { raw: "examen", sRaw: ["e", "xa", "men"], final: "examen", sFinal: ["e", "xa", "men"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «xa») y termina en «n», así que no lleva tilde." },
+            { raw: "examenes", sRaw: ["e", "xa", "me", "nes"], final: "exámenes", sFinal: ["e", "xá", "me", "nes"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas", r: "Al pasar a plural se convierte en esdrújula (tónica en «xá») y lleva tilde." },
             { raw: "martes", sRaw: ["mar", "tes"], final: "martes", sFinal: ["mar", "tes"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas", r: "Es llana (tónica en «mar») y termina en «s»: no lleva tilde." },
-            { raw: "calor", sRaw: ["ca", "lor"], final: "calor", sFinal: ["ca", "lor"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lor») y termina en «r»: no lleva tilde." },
+            { raw: "calor", sRaw: ["ca", "lor"], final: "calor", sFinal: ["ca", "lor"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lor») y termina en «r», por lo que no lleva tilde." },
             { raw: "caracter", sRaw: ["ca", "rac", "ter"], final: "carácter", sFinal: ["ca", "rác", "ter"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «rác») y acaba en «r»: lleva tilde." },
-            { raw: "corazon", sRaw: ["co", "ra", "zon"], final: "corazón", sFinal: ["co", "ra", "zón"], t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «zón») y acaba en «n»: lleva tilde." },
-            { raw: "angel", sRaw: ["an", "gel"], final: "ángel", sFinal: ["án", "gel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «án») y acaba en «l»: lleva tilde." },
-            { raw: "futbol", sRaw: ["fut", "bol"], final: "fútbol", sFinal: ["fút", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «fút») y termina en «l»: lleva tilde." },
-            { raw: "boligrafo", sRaw: ["bo", "li", "gra", "fo"], final: "bolígrafo", sFinal: ["bo", "lí", "gra", "fo"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí»): lleva tilde siempre." },
-            { raw: "pagina", sRaw: ["pa", "gi", "na"], final: "página", sFinal: ["pá", "gi", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «pá»): lleva tilde siempre." },
-            { raw: "piramide", sRaw: ["pi", "ra", "mi", "de"], final: "pirámide", sFinal: ["pi", "rá", "mi", "de"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»): lleva tilde siempre." },
-
-            /* NIVEL 2: TRABADAS Y DÍGRAFOS */
-            { raw: "platano", sRaw: ["pla", "ta", "no"], final: "plátano", sFinal: ["plá", "ta", "no"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» inseparable; al ser esdrújula siempre lleva tilde." },
-            { raw: "dragon", sRaw: ["dra", "gon"], final: "dragón", sFinal: ["dra", "gón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Es aguda (tónica en «gón») y acaba en «n»: lleva tilde." },
-            { raw: "trebol", sRaw: ["tre", "bol"], final: "trébol", sFinal: ["tré", "bol"], t: 0, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» en la sílaba tónica; es llana terminada en «l»: lleva tilde." },
+            { raw: "platano", sRaw: ["pla", "ta", "no"], final: "plátano", sFinal: ["plá", "ta", "no"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pl)", r: "Grupo trabado «pl» en sílaba tónica; al ser esdrújula siempre lleva tilde." },
+            { raw: "dragon", sRaw: ["dra", "gon"], final: "dragón", sFinal: ["dra", "gón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Es aguda (tónica en «gón») y acaba en «n», por lo que lleva tilde." },
+            { raw: "trebol", sRaw: ["tre", "bol"], final: "trébol", sFinal: ["tré", "bol"], t: 0, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» en la sílaba tónica; es llana terminada en «l», así que lleva tilde." },
             { raw: "brujula", sRaw: ["bru", "ju", "la"], final: "brújula", sFinal: ["brú", "ju", "la"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (br)", r: "Es esdrújula (tónica en «brú»): siempre lleva tilde." },
             { raw: "cristal", sRaw: ["cris", "tal"], final: "cristal", sFinal: ["cris", "tal"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Es aguda (tónica en «tal») acabada en «l»: no lleva tilde." },
-            { raw: "sombrero", sRaw: ["som", "bre", "ro"], final: "sombrero", sFinal: ["som", "bre", "ro"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "El grupo «br» no se separa; es llana terminada en vocal sin tilde." },
+            { raw: "sombrero", sRaw: ["som", "bre", "ro"], final: "sombrero", sFinal: ["som", "bre", "ro"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "El grupo «br» no se separa; es llana terminada en vocal y no lleva tilde." },
             { raw: "estrella", sRaw: ["es", "tre", "lla"], final: "estrella", sFinal: ["es", "tre", "lla"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ll", r: "Grupo «tr» y dígrafo «ll» inseparables; es llana acabada en vocal sin tilde." },
-            { raw: "chocolate", sRaw: ["cho", "co", "la", "te"], final: "chocolate", sFinal: ["cho", "co", "la", "te"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» inseparable; es llana acabada en vocal sin tilde." },
-            { raw: "colchon", sRaw: ["col", "chon"], final: "colchón", sFinal: ["col", "chón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Dígrafo ch", r: "Es aguda (tónica en «chón») y termina en «n»: lleva tilde." },
-            { raw: "lagrima", sRaw: ["la", "gri", "ma"], final: "lágrima", sFinal: ["lá", "gri", "ma"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «lá»): lleva tilde siempre." },
+            { raw: "chocolate", sRaw: ["cho", "co", "la", "te"], final: "chocolate", sFinal: ["cho", "co", "la", "te"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» inseparable; es llana acabada en vocal, sin tilde." },
+            { raw: "colchon", sRaw: ["col", "chon"], final: "colchón", sFinal: ["col", "chón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Dígrafo ch", r: "Es aguda (tónica en «chón») y termina en «n», por tanto lleva tilde." },
+            { raw: "lagrima", sRaw: ["la", "gri", "ma"], final: "lágrima", sFinal: ["lá", "gri", "ma"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gri»; al ser esdrújula (tónica en «lá») lleva tilde siempre." },
             { raw: "principe", sRaw: ["prin", "ci", "pe"], final: "príncipe", sFinal: ["prín", "ci", "pe"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pr)", r: "Es esdrújula con grupo trabado «pr» en la tónica: lleva tilde." },
-            { raw: "guitarra", sRaw: ["gui", "ta", "rra"], final: "guitarra", sFinal: ["gui", "ta", "rra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafos gu / rr", r: "Dígrafos «gu» y «rr» inseparables; llana acabada en vocal sin tilde." },
-            { raw: "alfombra", sRaw: ["al", "fom", "bra"], final: "alfombra", sFinal: ["al", "fom", "bra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Es llana (tónica en «fom») y acaba en vocal: no lleva tilde." },
-            { raw: "brocoli", sRaw: ["bro", "co", "li"], final: "brócoli", sFinal: ["bró", "co", "li"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (br)", r: "Es esdrújula (tónica en «bró»): lleva tilde siempre." },
-            { raw: "plancha", sRaw: ["plan", "cha"], final: "plancha", sFinal: ["plan", "cha"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ch", r: "Grupo «pl» y dígrafo «ch»; es llana acabada en vocal sin tilde." },
+            { raw: "guitarra", sRaw: ["gui", "ta", "rra"], final: "guitarra", sFinal: ["gui", "ta", "rra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafos gu / rr", r: "La u de «gui» es muda y «rr» es inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "alfombra", sRaw: ["al", "fom", "bra"], final: "alfombra", sFinal: ["al", "fom", "bra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Es llana (tónica en «fom») y acaba en vocal, así que no lleva tilde." },
+            { raw: "brocoli", sRaw: ["bro", "co", "li"], final: "brócoli", sFinal: ["bró", "co", "li"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (br)", r: "Es esdrújula (tónica en «bró»), por lo que lleva tilde." },
+            { raw: "plancha", sRaw: ["plan", "cha"], final: "plancha", sFinal: ["plan", "cha"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ch", r: "Grupo «pl» y dígrafo «ch»; es llana acabada en vocal y no lleva tilde." },
             { raw: "clavel", sRaw: ["cla", "vel"], final: "clavel", sFinal: ["cla", "vel"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Es aguda (tónica en «vel»), pero termina en «l» y no lleva tilde." },
             { raw: "crater", sRaw: ["cra", "ter"], final: "cráter", sFinal: ["crá", "ter"], t: 0, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (cr)", r: "Es llana (tónica en «crá») y termina en «r»: lleva tilde." },
-            { raw: "agricola", sRaw: ["a", "gri", "co", "la"], final: "agrícola", sFinal: ["a", "grí", "co", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «grí»): lleva tilde siempre." },
-            { raw: "perro", sRaw: ["pe", "rro"], final: "perro", sFinal: ["pe", "rro"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo rr", r: "El dígrafo «rr» no se separa; es llana terminada en vocal sin tilde." },
+            { raw: "agricola", sRaw: ["a", "gri", "co", "la"], final: "agrícola", sFinal: ["a", "grí", "co", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «grí») y todas las esdrújulas llevan tilde." },
+            { raw: "perro", sRaw: ["pe", "rro"], final: "perro", sFinal: ["pe", "rro"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo rr", r: "El dígrafo «rr» no se separa; es llana terminada en vocal y no lleva tilde." },
             { raw: "castillo", sRaw: ["cas", "ti", "llo"], final: "castillo", sFinal: ["cas", "ti", "llo"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "El dígrafo «ll» va unido en «llo»; es llana acabada en vocal sin tilde." },
-            { raw: "queso", sRaw: ["que", "so"], final: "queso", sFinal: ["que", "so"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "«qu» es inseparable; es llana acabada en vocal sin tilde." },
-            { raw: "quimica", sRaw: ["qui", "mi", "ca"], final: "química", sFinal: ["quí", "mi", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Dígrafo qu", r: "Es esdrújula (tónica en «quí»): lleva tilde siempre." },
-            { raw: "publico", sRaw: ["pu", "bli", "co"], final: "público", sFinal: ["pú", "bli", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (bl)", r: "Es esdrújula (tónica en «pú»): lleva tilde siempre." },
-            { raw: "cocodrilo", sRaw: ["co", "co", "dri", "lo"], final: "cocodrilo", sFinal: ["co", "co", "dri", "lo"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Es llana (tónica en «dri») y termina en vocal: no lleva tilde." },
-            { raw: "ingles", sRaw: ["in", "gles"], final: "inglés", sFinal: ["in", "glés"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (gl)", r: "Es aguda (tónica en «glés») y termina en «s»: lleva tilde." },
+            { raw: "cuchara", sRaw: ["cu", "cha", "ra"], final: "cuchara", sFinal: ["cu", "cha", "ra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Es llana (tónica en «cha») y termina en vocal: no lleva tilde." },
+            { raw: "queso", sRaw: ["que", "so"], final: "queso", sFinal: ["que", "so"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "«qu» es un dígrafo (la u no suena); es llana acabada en vocal y no lleva tilde." },
+            { raw: "quimica", sRaw: ["qui", "mi", "ca"], final: "química", sFinal: ["quí", "mi", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Dígrafo qu", r: "Es esdrújula (tónica en «quí»), por lo que lleva tilde." },
+            { raw: "paquete", sRaw: ["pa", "que", "te"], final: "paquete", sFinal: ["pa", "que", "te"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "Es llana (tónica en «que») y termina en vocal: no lleva tilde." },
+            { raw: "frigorifico", sRaw: ["fri", "go", "ri", "fi", "co"], final: "frigorífico", sFinal: ["fri", "go", "rí", "fi", "co"], t: 2, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (fr)", r: "Grupo «fr» en «fri»; es esdrújula (tónica en «rí») y lleva tilde." },
+            { raw: "biblioteca", sRaw: ["bi", "blio", "te", "ca"], final: "biblioteca", sFinal: ["bi", "blio", "te", "ca"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (bl)", r: "El grupo «bl» no se separa; es llana terminada en vocal sin tilde." },
+            { raw: "trampa", sRaw: ["tram", "pa"], final: "trampa", sFinal: ["tram", "pa"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (tr)", r: "Es llana (tónica en «tram») acabada en vocal: no lleva tilde." },
+            { raw: "almendra", sRaw: ["al", "men", "dra"], final: "almendra", sFinal: ["al", "men", "dra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "El grupo «dr» va unido en «dra»; es llana acabada en vocal sin tilde." },
+            { raw: "cocodrilo", sRaw: ["co", "co", "dri", "lo"], final: "cocodrilo", sFinal: ["co", "co", "dri", "lo"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Es llana (tónica en «dri») y termina en vocal, por lo que no lleva tilde." },
+            { raw: "globo", sRaw: ["glo", "bo"], final: "globo", sFinal: ["glo", "bo"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gl)", r: "Grupo trabado «gl»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "ingles", sRaw: ["in", "gles"], final: "inglés", sFinal: ["in", "glés"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (gl)", r: "Es aguda (tónica en «glés») y termina en «s», por tanto lleva tilde." },
             { raw: "frances", sRaw: ["fran", "ces"], final: "francés", sFinal: ["fran", "cés"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (fr)", r: "Es aguda (tónica en «cés») acabada en «s»: lleva tilde." },
+            { raw: "flecha", sRaw: ["fle", "cha"], final: "flecha", sFinal: ["fle", "cha"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas y dígrafo ch", r: "Grupo «fl» y dígrafo «ch»; es llana terminada en vocal y no lleva tilde." },
             { raw: "esdrujula", sRaw: ["es", "dru", "ju", "la"], final: "esdrújula", sFinal: ["es", "drú", "ju", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Es esdrújula (tónica en «drú»): lleva tilde siempre." },
+            { raw: "atletico", sRaw: ["a", "tle", "ti", "co"], final: "atlético", sFinal: ["a", "tlé", "ti", "co"], t: 2, tipo: "esdrujula", tilde: true, l: 2, cat: "Grupo tl", r: "Es esdrújula (tónica en «lé»), por lo que lleva tilde." },
             { raw: "tractor", sRaw: ["trac", "tor"], final: "tractor", sFinal: ["trac", "tor"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (tr)", r: "Es aguda (tónica en «tor»), pero termina en «r» y no lleva tilde." },
-            { raw: "microfono", sRaw: ["mi", "cro", "fo", "no"], final: "micrófono", sFinal: ["mi", "cró", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (cr)", r: "Es esdrújula (tónica en «cró»): lleva tilde siempre." },
-            { raw: "ladron", sRaw: ["la", "dron"], final: "ladrón", sFinal: ["la", "drón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «drón»; es aguda acabada en «n» y lleva tilde." },
+            { raw: "florero", sRaw: ["flo", "re", "ro"], final: "florero", sFinal: ["flo", "re", "ro"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (fl)", r: "Grupo «fl» inseparable; es llana terminada en vocal sin tilde." },
+            { raw: "cancion", sRaw: ["can", "cion"], final: "canción", sFinal: ["can", "ción"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "«ción» forma diptongo; es aguda acabada en «n» y la tilde va en la vocal abierta «o»." },
+            { raw: "murcielago", sRaw: ["mur", "cie", "la", "go"], final: "murciélago", sFinal: ["mur", "cié", "la", "go"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie» en la tónica: lleva tilde sobre la vocal abierta «e»." },
+            { raw: "ciudad", sRaw: ["ciu", "dad"], final: "ciudad", sFinal: ["ciu", "dad"], t: 1, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo (iu)", r: "Dos vocales cerradas distintas (i+u) forman diptongo en «ciu»; es aguda acabada en «d» sin tilde." },
+            { raw: "puerta", sRaw: ["puer", "ta"], final: "puerta", sFinal: ["puer", "ta"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en la sílaba tónica; es llana terminada en vocal y no lleva tilde." },
+            { raw: "aceite", sRaw: ["a", "cei", "te"], final: "aceite", sFinal: ["a", "cei", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «cei»; es llana acabada en vocal, por lo que no lleva tilde." },
+            { raw: "despues", sRaw: ["des", "pues"], final: "después", sFinal: ["des", "pués"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es aguda (tónica en «pués») acabada en «s»: lleva tilde sobre la vocal abierta «e»." },
+            { raw: "huesped", sRaw: ["hues", "ped"], final: "huésped", sFinal: ["hués", "ped"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es llana (tónica en «hués») acabada en «d»: lleva tilde en la vocal abierta «e»." },
+            { raw: "limpio", sRaw: ["lim", "pio"], final: "limpio", sFinal: ["lim", "pio"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (io)", r: "Diptongo átono «io» al final; es llana acabada en vocal y no lleva tilde." },
+            { raw: "estudiais", sRaw: ["es", "tu", "diais"], final: "estudiáis", sFinal: ["es", "tu", "diáis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai» en la última sílaba; al ser aguda acabada en «s» lleva tilde en la abierta «a»." },
+            { raw: "limpiais", sRaw: ["lim", "piais"], final: "limpiáis", sFinal: ["lim", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai» (cerrada + abierta + cerrada); aguda acabada en «s» con tilde en la «a»." },
+            { raw: "camion", sRaw: ["ca", "mion"], final: "camión", sFinal: ["ca", "mión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en sílaba tónica; aguda acabada en «n» lleva tilde en la abierta «o»." },
+            { raw: "cuidado", sRaw: ["cui", "da", "do"], final: "cuidado", sFinal: ["cui", "da", "do"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ui)", r: "«ui» (dos cerradas distintas) va junto; es llana acabada en vocal sin tilde." },
+            { raw: "acuatico", sRaw: ["a", "cua", "ti", "co"], final: "acuático", sFinal: ["a", "cuá", "ti", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ua)", r: "Es esdrújula con diptongo «ua» en la tónica: lleva tilde sobre la vocal abierta «a»." },
+            { raw: "Paraguay", sRaw: ["Pa", "ra", "guay"], final: "Paraguay", sFinal: ["Pa", "ra", "guay"], t: 2, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo (uay)", r: "Triptongo «uay» (la «y» suena como vocal i, pero a efectos de acentuación cuenta como consonante): no lleva tilde." },
+            { raw: "avion", sRaw: ["a", "vion"], final: "avión", sFinal: ["a", "vión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «vión»; es aguda acabada en «n» y lleva tilde en la abierta «o»." },
+            { raw: "tierra", sRaw: ["tie", "rra"], final: "tierra", sFinal: ["tie", "rra"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «tie»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "invierno", sRaw: ["in", "vier", "no"], final: "invierno", sFinal: ["in", "vier", "no"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «vier»; es llana terminada en vocal sin tilde." },
+            { raw: "miercoles", sRaw: ["mier", "co", "les"], final: "miércoles", sFinal: ["miér", "co", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie»: lleva tilde en la vocal abierta «e»." },
+            { raw: "viernes", sRaw: ["vier", "nes"], final: "viernes", sFinal: ["vier", "nes"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «vier»; es llana acabada en «s» y no lleva tilde." },
+            { raw: "periodico", sRaw: ["pe", "rio", "di", "co"], final: "periódico", sFinal: ["pe", "rió", "di", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (io)", r: "Es esdrújula con diptongo «io» en la tónica: lleva tilde en la «o»." },
+            { raw: "farmaceutico", sRaw: ["far", "ma", "ceu", "ti", "co"], final: "farmacéutico", sFinal: ["far", "ma", "céu", "ti", "co"], t: 2, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (eu)", r: "Es esdrújula con diptongo «eu»: lleva tilde sobre la vocal abierta «e»." },
+            { raw: "nautico", sRaw: ["nau", "ti", "co"], final: "náutico", sFinal: ["náu", "ti", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en la sílaba tónica; al ser esdrújula lleva tilde en la «a»." },
+            { raw: "jaula", sRaw: ["jau", "la"], final: "jaula", sFinal: ["jau", "la"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en «jau»; es llana terminada en vocal y no lleva tilde." },
+            { raw: "ruido", sRaw: ["rui", "do"], final: "ruido", sFinal: ["rui", "do"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ui)", r: "«ui» forma diptongo; es llana terminada en vocal, por lo que no lleva tilde." },
+            { raw: "cuidate", sRaw: ["cui", "da", "te"], final: "cuídate", sFinal: ["cuí", "da", "te"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ui)", r: "En diptongos de dos cerradas (ui), la tilde va en la segunda vocal («í»); es esdrújula." },
+            { raw: "veintidos", sRaw: ["vein", "ti", "dos"], final: "veintidós", sFinal: ["vein", "ti", "dós"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ei)", r: "Diptongo átono «ei» al principio; es aguda acabada en «s» y lleva tilde en «dós»." },
+            { raw: "dieciseis", sRaw: ["die", "ci", "seis"], final: "dieciséis", sFinal: ["die", "ci", "séis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en la tónica; aguda acabada en «s» lleva tilde en la abierta «e»." },
+            { raw: "paisaje", sRaw: ["pai", "sa", "je"], final: "paisaje", sFinal: ["pai", "sa", "je"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ai)", r: "Diptongo átono «ai» en «pai»; es llana acabada en vocal sin tilde." },
+            { raw: "baile", sRaw: ["bai", "le"], final: "baile", sFinal: ["bai", "le"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en «bai»; es llana terminada en vocal y no lleva tilde." },
+            { raw: "tambien", sRaw: ["tam", "bien"], final: "también", sFinal: ["tam", "bién"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en la última sílaba; aguda acabada en «n» lleva tilde en la «e»." },
+            { raw: "adios", sRaw: ["a", "dios"], final: "adiós", sFinal: ["a", "diós"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «diós»; es aguda acabada en «s» y lleva tilde en la «o»." },
+            { raw: "abuelo", sRaw: ["a", "bue", "lo"], final: "abuelo", sFinal: ["a", "bue", "lo"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «bue»; es llana terminada en vocal, así que no lleva tilde." },
+            { raw: "copiais", sRaw: ["co", "piais"], final: "copiáis", sFinal: ["co", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai» en la tónica; aguda acabada en «s» lleva tilde en la abierta «a»." },
+            { raw: "averiguais", sRaw: ["a", "ve", "ri", "guais"], final: "averiguáis", sFinal: ["a", "ve", "ri", "guáis"], t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (uai)", r: "Triptongo «uai» en la última sílaba; aguda acabada en «s» lleva tilde en la «a»." },
+            { raw: "Uruguay", sRaw: ["U", "ru", "guay"], final: "Uruguay", sFinal: ["U", "ru", "guay"], t: 2, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo (uay)", r: "Triptongo «uay» acabado en «y» (consonante a efectos ortográficos): aguda sin tilde." },
+            { raw: "estiercol", sRaw: ["es", "tier", "col"], final: "estiércol", sFinal: ["es", "tiér", "col"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en la sílaba tónica; es llana terminada en «l» y lleva tilde en la «e»." },
+            { raw: "sueter", sRaw: ["sue", "ter"], final: "suéter", sFinal: ["sué", "ter"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «sué»; es llana acabada en «r» y lleva tilde en la abierta «e»." },
+            { raw: "bonsai", sRaw: ["bon", "sai"], final: "bonsái", sFinal: ["bon", "sái"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en la última sílaba; aguda acabada en vocal lleva tilde en la abierta «a»." },
+            { raw: "pais", sRaw: ["pa", "is"], final: "país", sFinal: ["pa", "ís"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de vocal abierta (a) + cerrada tónica (i): siempre lleva tilde en la cerrada para marcar la separación." },
+            { raw: "baul", sRaw: ["ba", "ul"], final: "baúl", sFinal: ["ba", "úl"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La vocal cerrada «u» es tónica junto a una abierta «a»: forma hiato y lleva tilde obligatoria." },
+            { raw: "dia", sRaw: ["di", "a"], final: "día", sFinal: ["dí", "a"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque sea llana acabada en vocal." },
+            { raw: "poesia", sRaw: ["po", "e", "si", "a"], final: "poesía", sFinal: ["po", "e", "sí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (o-e / í-a)", r: "«o-e» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta." },
+            { raw: "teatro", sRaw: ["te", "a", "tro"], final: "teatro", sFinal: ["te", "a", "tro"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + a) forman hiato y siguen la regla general: llana acabada en vocal, sin tilde." },
+            { raw: "leon", sRaw: ["le", "on"], final: "león", sFinal: ["le", "ón"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan en sílabas; es aguda acabada en «n» y lleva tilde." },
+            { raw: "raiz", sRaw: ["ra", "iz"], final: "raíz", sFinal: ["ra", "íz"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La vocal cerrada tónica «i» se separa de la abierta «a» y lleva tilde obligatoria." },
+            { raw: "buho", sRaw: ["bu", "ho"], final: "búho", sFinal: ["bú", "ho"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada", r: "La h intercalada no impide el hiato entre «u» tónica y «o»: lleva tilde en la cerrada." },
+            { raw: "heroe", sRaw: ["he", "ro", "e"], final: "héroe", sFinal: ["hé", "ro", "e"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "«o-e» forman hiato y convierten la palabra en esdrújula (tónica en «hé»), llevando tilde." },
+            { raw: "sandia", sRaw: ["san", "di", "a"], final: "sandía", sFinal: ["san", "dí", "a"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í» aunque termine en vocal." },
+            { raw: "oceano", sRaw: ["o", "ce", "a", "no"], final: "océano", sFinal: ["o", "cé", "a", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Las vocales abiertas (e + a) se separan; al ser esdrújula lleva tilde en «cé»." },
+            { raw: "toalla", sRaw: ["to", "a", "lla"], final: "toalla", sFinal: ["to", "a", "lla"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana terminada en vocal y no lleva tilde." },
+            { raw: "sonreir", sRaw: ["son", "re", "ir"], final: "sonreír", sFinal: ["son", "re", "ír"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de vocal abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "aereo", sRaw: ["a", "e", "re", "o"], final: "aéreo", sFinal: ["a", "é", "re", "o"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Doble hiato (a-e / e-o)", r: "Todas sus vocales son abiertas y forman hiato; es esdrújula y lleva tilde en «é»." },
+            { raw: "tio", sRaw: ["ti", "o"], final: "tío", sFinal: ["tí", "o"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (o): lleva tilde en la «í»." },
+            { raw: "frio", sRaw: ["fri", "o"], final: "frío", sFinal: ["frí", "o"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La cerrada «i» lleva la fuerza de voz junto a «o»: forma hiato y lleva tilde." },
+            { raw: "grua", sRaw: ["gru", "a"], final: "grúa", sFinal: ["grú", "a"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (u) + abierta (a): lleva tilde obligatoria en la «ú»." },
+            { raw: "maiz", sRaw: ["ma", "iz"], final: "maíz", sFinal: ["ma", "íz"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La cerrada tónica «i» se separa de la abierta «a» y lleva tilde obligatoria." },
+            { raw: "ataud", sRaw: ["a", "ta", "ud"], final: "ataúd", sFinal: ["a", "ta", "úd"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de vocal abierta (a) + cerrada tónica (u): lleva tilde aunque acabe en «d»." },
+            { raw: "oido", sRaw: ["o", "i", "do"], final: "oído", sFinal: ["o", "í", "do"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "caida", sRaw: ["ca", "i", "da"], final: "caída", sFinal: ["ca", "í", "da"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La vocal cerrada «i» es tónica junto a «a»: se separan y lleva tilde en la «í»." },
+            { raw: "panaderia", sRaw: ["pa", "na", "de", "ri", "a"], final: "panadería", sFinal: ["pa", "na", "de", "rí", "a"], t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato en «rí-a» (cerrada tónica + abierta): lleva tilde obligatoria en la «í»." },
+            { raw: "alegria", sRaw: ["a", "le", "gri", "a"], final: "alegría", sFinal: ["a", "le", "grí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque acabe en vocal." },
+            { raw: "geografia", sRaw: ["ge", "o", "gra", "fi", "a"], final: "geografía", sFinal: ["ge", "o", "gra", "fí", "a"], t: 3, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (e-o / í-a)", r: "«e-o» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta." },
+            { raw: "vehiculo", sRaw: ["ve", "hi", "cu", "lo"], final: "vehículo", sFinal: ["ve", "hí", "cu", "lo"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato con h intercalada", r: "La «h» intercalada no impide el hiato entre «e» e «í» tónica: lleva tilde." },
+            { raw: "prohibe", sRaw: ["pro", "hi", "be"], final: "prohíbe", sFinal: ["pro", "hí", "be"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada", r: "Hiato entre «o» abierta e «i» cerrada tónica a pesar de la «h» intercalada: lleva tilde." },
+            { raw: "zanahoria", sRaw: ["za", "na", "ho", "ria"], final: "zanahoria", sFinal: ["za", "na", "ho", "ria"], t: 2, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h y diptongo", r: "«a-ho» es hiato de dos abiertas y «ria» es diptongo; llana acabada en vocal sin tilde." },
+            { raw: "almohada", sRaw: ["al", "mo", "ha", "da"], final: "almohada", sFinal: ["al", "mo", "ha", "da"], t: 2, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h intercalada", r: "Dos vocales abiertas (o + a) con «h» intercalada forman hiato; llana acabada en vocal sin tilde." },
+            { raw: "poeta", sRaw: ["po", "e", "ta"], final: "poeta", sFinal: ["po", "e", "ta"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + e) se separan; es llana terminada en vocal y no lleva tilde." },
+            { raw: "caos", sRaw: ["ca", "os"], final: "caos", sFinal: ["ca", "os"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en «s» y no lleva tilde." },
+            { raw: "acordeon", sRaw: ["a", "cor", "de", "on"], final: "acordeón", sFinal: ["a", "cor", "de", "ón"], t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde." },
+            { raw: "camaleon", sRaw: ["ca", "ma", "le", "on"], final: "camaleón", sFinal: ["ca", "ma", "le", "ón"], t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Hiato de dos vocales abiertas (e + o); es aguda terminada en «n» y lleva tilde." },
+            { raw: "linea", sRaw: ["li", "ne", "a"], final: "línea", sFinal: ["lí", "ne", "a"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "«e-a» forman hiato de dos abiertas, por lo que la palabra es esdrújula y lleva tilde en «lí»." },
+            { raw: "mediterraneo", sRaw: ["me", "di", "te", "rra", "ne", "o"], final: "mediterráneo", sFinal: ["me", "di", "te", "rrá", "ne", "o"], t: 3, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "El hiato «e-o» convierte la palabra en esdrújula (tónica en «rrá»): lleva tilde." },
+            { raw: "caoba", sRaw: ["ca", "o", "ba"], final: "caoba", sFinal: ["ca", "o", "ba"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en vocal y no lleva tilde." },
+            { raw: "freir", sRaw: ["fre", "ir"], final: "freír", sFinal: ["fre", "ír"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de vocal abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "reir", sRaw: ["re", "ir"], final: "reír", sFinal: ["re", "ír"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "La cerrada «i» es tónica junto a la abierta «e»: forma hiato y lleva tilde obligatoria." },
+            { raw: "buhardilla", sRaw: ["buhar", "di", "lla"], final: "buhardilla", sFinal: ["buhar", "di", "lla"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo con h intercalada", r: "La «h» intercalada no impide el diptongo «ua» en «buhar»; es llana acabada en vocal sin tilde." },
+            { raw: "egoista", sRaw: ["e", "go", "is", "ta"], final: "egoísta", sFinal: ["e", "go", "ís", "ta"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
+            { raw: "sarten", sRaw: ["sar", "ten"], final: "sartén", sFinal: ["sar", "tén"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «tén») y termina en «n»: lleva tilde." },
+            { raw: "corazon", sRaw: ["co", "ra", "zon"], final: "corazón", sFinal: ["co", "ra", "zón"], t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «zón») y acaba en «n», así que lleva tilde." },
+            { raw: "jamas", sRaw: ["ja", "mas"], final: "jamás", sFinal: ["ja", "más"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «más») y termina en «s»: lleva tilde." },
+            { raw: "menu", sRaw: ["me", "nu"], final: "menú", sFinal: ["me", "nú"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «nú») y acaba en vocal, por eso lleva tilde." },
+            { raw: "bebe", sRaw: ["be", "be"], final: "bebé", sFinal: ["be", "bé"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «bé») y termina en vocal: lleva tilde." },
+            { raw: "rubi", sRaw: ["ru", "bi"], final: "rubí", sFinal: ["ru", "bí"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «bí») y termina en vocal: lleva tilde." },
+            { raw: "aleli", sRaw: ["a", "le", "li"], final: "alelí", sFinal: ["a", "le", "lí"], t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas", r: "Es aguda (tónica en «lí») y acaba en vocal: lleva tilde." },
+            { raw: "caiman", sRaw: ["cai", "man"], final: "caimán", sFinal: ["cai", "mán"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «mán») y termina en «n», por tanto lleva tilde." },
+            { raw: "volcan", sRaw: ["vol", "can"], final: "volcán", sFinal: ["vol", "cán"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «cán») y acaba en «n»: lleva tilde." },
+            { raw: "capitan", sRaw: ["ca", "pi", "tan"], final: "capitán", sFinal: ["ca", "pi", "tán"], t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «tán») y acaba en «n»: lleva tilde." },
+            { raw: "sillon", sRaw: ["si", "llon"], final: "sillón", sFinal: ["si", "llón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «llón») y termina en «n»: lleva tilde." },
+            { raw: "cajon", sRaw: ["ca", "jon"], final: "cajón", sFinal: ["ca", "jón"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «jón») y termina en «n»: lleva tilde." },
+            { raw: "jamon", sRaw: ["ja", "mon"], final: "jamón", sFinal: ["ja", "món"], t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «món») y termina en «n»: lleva tilde." },
+            { raw: "anfibio", sRaw: ["an", "fi", "bio"], final: "anfibio", sFinal: ["an", "fi", "bio"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Mixtas y directas", r: "Es llana (tónica en «fi») y termina en vocal: no lleva tilde." },
+            { raw: "verdad", sRaw: ["ver", "dad"], final: "verdad", sFinal: ["ver", "dad"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «dad») y termina en «d», por lo que no lleva tilde." },
+            { raw: "feliz", sRaw: ["fe", "liz"], final: "feliz", sFinal: ["fe", "liz"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «liz») y acaba en «z»: no lleva tilde." },
+            { raw: "nariz", sRaw: ["na", "riz"], final: "nariz", sFinal: ["na", "riz"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «riz») y termina en «z»: no lleva tilde." },
+            { raw: "avestruz", sRaw: ["a", "ves", "truz"], final: "avestruz", sFinal: ["a", "ves", "truz"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «truz») y termina en «z», así que no lleva tilde." },
+            { raw: "hospital", sRaw: ["hos", "pi", "tal"], final: "hospital", sFinal: ["hos", "pi", "tal"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es aguda (tónica en «tal») y acaba en «l»: no lleva tilde." },
+            { raw: "animal", sRaw: ["a", "ni", "mal"], final: "animal", sFinal: ["a", "ni", "mal"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «mal») y acaba en «l»: no lleva tilde." },
+            { raw: "comedor", sRaw: ["co", "me", "dor"], final: "comedor", sFinal: ["co", "me", "dor"], t: 2, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «dor») y termina en «r»: no lleva tilde." },
+            { raw: "tambor", sRaw: ["tam", "bor"], final: "tambor", sFinal: ["tam", "bor"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «bor») y termina en «r»: no lleva tilde." },
+            { raw: "angel", sRaw: ["an", "gel"], final: "ángel", sFinal: ["án", "gel"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «án») y acaba en «l» (distinta de n o s): lleva tilde." },
+            { raw: "futbol", sRaw: ["fut", "bol"], final: "fútbol", sFinal: ["fút", "bol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «fút») y termina en «l»: lleva tilde." },
+            { raw: "condor", sRaw: ["con", "dor"], final: "cóndor", sFinal: ["cón", "dor"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «cón») y termina en «r»: lleva tilde." },
+            { raw: "dolar", sRaw: ["do", "lar"], final: "dólar", sFinal: ["dó", "lar"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «dó») y acaba en «r»: lleva tilde." },
+            { raw: "tactil", sRaw: ["tac", "til"], final: "táctil", sFinal: ["tác", "til"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «tác») y acaba en «l»: lleva tilde." },
+            { raw: "util", sRaw: ["u", "til"], final: "útil", sFinal: ["ú", "til"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «ú») y acaba en «l»: lleva tilde." },
+            { raw: "debil", sRaw: ["de", "bil"], final: "débil", sFinal: ["dé", "bil"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «dé») y acaba en «l»: lleva tilde." },
+            { raw: "fertil", sRaw: ["fer", "til"], final: "fértil", sFinal: ["fér", "til"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «fér») y acaba en «l»: lleva tilde." },
+            { raw: "almibar", sRaw: ["al", "mi", "bar"], final: "almíbar", sFinal: ["al", "mí", "bar"], t: 1, tipo: "llana", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «mí») y termina en «r»: lleva tilde." },
+            { raw: "marmol", sRaw: ["mar", "mol"], final: "mármol", sFinal: ["már", "mol"], t: 0, tipo: "llana", tilde: true, l: 1, cat: "Mixtas", r: "Es llana (tónica en «már») y termina en «l»: lleva tilde." },
+            { raw: "libro", sRaw: ["li", "bro"], final: "libro", sFinal: ["li", "bro"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «li») y termina en vocal: no lleva tilde." },
+            { raw: "escuela", sRaw: ["es", "cue", "la"], final: "escuela", sFinal: ["es", "cue", "la"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Inversas y directas", r: "Es llana (tónica en «cue») y termina en vocal: no lleva tilde." },
+            { raw: "mochila", sRaw: ["mo", "chi", "la"], final: "mochila", sFinal: ["mo", "chi", "la"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «chi») y acaba en vocal: no lleva tilde." },
+            { raw: "zapato", sRaw: ["za", "pa", "to"], final: "zapato", sFinal: ["za", "pa", "to"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «pa») y acaba en vocal: no lleva tilde." },
+            { raw: "joven", sRaw: ["jo", "ven"], final: "joven", sFinal: ["jo", "ven"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «jo») y termina en «n»: no lleva tilde." },
+            { raw: "origen", sRaw: ["o", "ri", "gen"], final: "origen", sFinal: ["o", "ri", "gen"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «ri») y termina en «n»: no lleva tilde." },
+            { raw: "lunes", sRaw: ["lu", "nes"], final: "lunes", sFinal: ["lu", "nes"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lu») y termina en «s»: no lleva tilde." },
+            { raw: "crisis", sRaw: ["cri", "sis"], final: "crisis", sFinal: ["cri", "sis"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «cri») y termina en «s»: no lleva tilde." },
+            { raw: "boligrafo", sRaw: ["bo", "li", "gra", "fo"], final: "bolígrafo", sFinal: ["bo", "lí", "gra", "fo"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí») y todas las esdrújulas llevan tilde." },
+            { raw: "pagina", sRaw: ["pa", "gi", "na"], final: "página", sFinal: ["pá", "gi", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «pá»): lleva tilde siempre." },
+            { raw: "piramide", sRaw: ["pi", "ra", "mi", "de"], final: "pirámide", sFinal: ["pi", "rá", "mi", "de"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «rá»), por lo que lleva tilde." },
+            { raw: "espatula", sRaw: ["es", "pa", "tu", "la"], final: "espátula", sFinal: ["es", "pá", "tu", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Inversas y directas", r: "Es esdrújula (tónica en «pá»): lleva tilde obligatoria." },
+            { raw: "cascara", sRaw: ["cas", "ca", "ra"], final: "cáscara", sFinal: ["cás", "ca", "ra"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «cás»): lleva tilde siempre." },
+            { raw: "sotano", sRaw: ["so", "ta", "no"], final: "sótano", sFinal: ["só", "ta", "no"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «só»): lleva tilde siempre." },
+            { raw: "camara", sRaw: ["ca", "ma", "ra"], final: "cámara", sFinal: ["cá", "ma", "ra"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «cá»): lleva tilde siempre." },
+            { raw: "tunica", sRaw: ["tu", "ni", "ca"], final: "túnica", sFinal: ["tú", "ni", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «tú»): lleva tilde siempre." },
+            { raw: "fabula", sRaw: ["fa", "bu", "la"], final: "fábula", sFinal: ["fá", "bu", "la"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «fá»): lleva tilde siempre." },
+            { raw: "trofeo", sRaw: ["tro", "fe", "o"], final: "trofeo", sFinal: ["tro", "fe", "o"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» inseparable; es llana terminada en vocal sin tilde." },
+            { raw: "blusa", sRaw: ["blu", "sa"], final: "blusa", sFinal: ["blu", "sa"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (bl)", r: "Grupo «bl» en «blu»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "clarinete", sRaw: ["cla", "ri", "ne", "te"], final: "clarinete", sFinal: ["cla", "ri", "ne", "te"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Grupo «cl» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "cromo", sRaw: ["cro", "mo"], final: "cromo", sFinal: ["cro", "mo"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Grupo «cr» en «cro»; es llana acabada en vocal sin tilde." },
+            { raw: "dromedario", sRaw: ["dro", "me", "da", "rio"], final: "dromedario", sFinal: ["dro", "me", "da", "rio"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «dro»; es llana acabada en vocal sin tilde." },
+            { raw: "flauta", sRaw: ["flau", "ta"], final: "flauta", sFinal: ["flau", "ta"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (fl)", r: "Grupo «fl» inseparable; es llana terminada en vocal sin tilde." },
+            { raw: "granada", sRaw: ["gra", "na", "da"], final: "granada", sFinal: ["gra", "na", "da"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gra»; es llana acabada en vocal sin tilde." },
+            { raw: "pluma", sRaw: ["plu", "ma"], final: "pluma", sFinal: ["plu", "ma"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «plu»; es llana acabada en vocal sin tilde." },
+            { raw: "problema", sRaw: ["pro", "ble", "ma"], final: "problema", sFinal: ["pro", "ble", "ma"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr y bl)", r: "Grupos «pr» y «bl» inseparables; es llana acabada en vocal sin tilde." },
+            { raw: "profesor", sRaw: ["pro", "fe", "sor"], final: "profesor", sFinal: ["pro", "fe", "sor"], t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Es aguda (tónica en «sor») acabada en «r»: no lleva tilde." },
+            { raw: "atlas", sRaw: ["a", "tlas"], final: "atlas", sFinal: ["a", "tlas"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Grupo tl", r: "Es llana (tónica en «at») acabada en «s»: no lleva tilde." },
+            { raw: "charco", sRaw: ["char", "co"], final: "charco", sFinal: ["char", "co"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "llave", sRaw: ["lla", "ve"], final: "llave", sFinal: ["lla", "ve"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "carretera", sRaw: ["ca", "rre", "te", "ra"], final: "carretera", sFinal: ["ca", "rre", "te", "ra"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo rr", r: "Dígrafo «rr» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "raqueta", sRaw: ["ra", "que", "ta"], final: "raqueta", sFinal: ["ra", "que", "ta"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "guerrero", sRaw: ["gue", "rre", "ro"], final: "guerrero", sFinal: ["gue", "rre", "ro"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafos gu / rr", r: "Dígrafos «gu» y «rr» inseparables; es llana acabada en vocal sin tilde." },
+            { raw: "esquimal", sRaw: ["es", "qui", "mal"], final: "esquimal", sFinal: ["es", "qui", "mal"], t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Dígrafo qu", r: "Es aguda (tónica en «mal») acabada en «l»: no lleva tilde." },
+            { raw: "capitanes", sRaw: ["ca", "pi", "ta", "nes"], final: "capitanes", sFinal: ["ca", "pi", "ta", "nes"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Directas y mixtas", r: "Es llana (tónica en «ta») acabada en «s»: no lleva tilde." },
+            { raw: "catedral", sRaw: ["ca", "te", "dral"], final: "catedral", sFinal: ["ca", "te", "dral"], t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Es aguda (tónica en «dral») acabada en «l»: no lleva tilde." },
+            { raw: "pueblo", sRaw: ["pue", "blo"], final: "pueblo", sFinal: ["pue", "blo"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (bl)", r: "Grupo «bl» inseparable; es llana acabada en vocal sin tilde." },
+            { raw: "bruja", sRaw: ["bru", "ja"], final: "bruja", sFinal: ["bru", "ja"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bru»; es llana acabada en vocal sin tilde." },
+            { raw: "triangulo", sRaw: ["trian", "gu", "lo"], final: "triángulo", sFinal: ["trián", "gu", "lo"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (tr) y diptongo", r: "Es esdrújula con diptongo «ia» (tónica en «trián»): lleva tilde siempre." },
             { raw: "cronometro", sRaw: ["cro", "no", "me", "tro"], final: "cronómetro", sFinal: ["cro", "nó", "me", "tro"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (cr y tr)", r: "Es esdrújula (tónica en «nó»): lleva tilde obligatoria." },
             { raw: "gramatica", sRaw: ["gra", "ma", "ti", "ca"], final: "gramática", sFinal: ["gra", "má", "ti", "ca"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)", r: "Es esdrújula (tónica en «má»): siempre lleva tilde." },
+            { raw: "fuego", sRaw: ["fue", "go"], final: "fuego", sFinal: ["fue", "go"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «fue»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "hielo", sRaw: ["hie", "lo"], final: "hielo", sFinal: ["hie", "lo"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «hie»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "cuaderno", sRaw: ["cua", "der", "no"], final: "cuaderno", sFinal: ["cua", "der", "no"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ua)", r: "Diptongo «ua» en «cua»; es llana acabada en vocal sin tilde." },
+            { raw: "piano", sRaw: ["pia", "no"], final: "piano", sFinal: ["pia", "no"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ia)", r: "Diptongo «ia» en «pia»; es llana acabada en vocal sin tilde." },
+            { raw: "radio", sRaw: ["ra", "dio"], final: "radio", sFinal: ["ra", "dio"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (io)", r: "Diptongo átono «io» al final; es llana acabada en vocal sin tilde." },
+            { raw: "novio", sRaw: ["no", "vio"], final: "novio", sFinal: ["no", "vio"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (io)", r: "Diptongo átono «io»; es llana acabada en vocal y no lleva tilde." },
+            { raw: "pasion", sRaw: ["pa", "sion"], final: "pasión", sFinal: ["pa", "sión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «sión»; es aguda acabada en «n» y lleva tilde en la «o»." },
+            { raw: "cautela", sRaw: ["cau", "te", "la"], final: "cautela", sFinal: ["cau", "te", "la"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en «cau»; es llana acabada en vocal sin tilde." },
+            { raw: "europeo", sRaw: ["eu", "ro", "pe", "o"], final: "europeo", sFinal: ["eu", "ro", "pe", "o"], t: 2, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (eu) e hiato (e-o)", r: "«eu» es diptongo y «e-o» es hiato; es llana terminada en vocal sin tilde." },
+            { raw: "cuestion", sRaw: ["cues", "tion"], final: "cuestión", sFinal: ["cues", "tión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en la última sílaba; aguda acabada en «n» con tilde en la «o»." },
+            { raw: "religion", sRaw: ["re", "li", "gion"], final: "religión", sFinal: ["re", "li", "gión"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «gión»; aguda acabada en «n» lleva tilde en la «o»." },
+            { raw: "estacion", sRaw: ["es", "ta", "cion"], final: "estación", sFinal: ["es", "ta", "ción"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «ción»; aguda acabada en «n» lleva tilde en la «o»." },
+            { raw: "comunion", sRaw: ["co", "mu", "nion"], final: "comunión", sFinal: ["co", "mu", "nión"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «nión»; aguda acabada en «n» lleva tilde en la «o»." },
+            { raw: "higiene", sRaw: ["hi", "gie", "ne"], final: "higiene", sFinal: ["hi", "gie", "ne"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «gie»; es llana acabada en vocal sin tilde." },
+            { raw: "idioma", sRaw: ["i", "dio", "ma"], final: "idioma", sFinal: ["i", "dio", "ma"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «dio»; es llana acabada en vocal sin tilde." },
+            { raw: "triunfo", sRaw: ["triun", "fo"], final: "triunfo", sFinal: ["triun", "fo"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (iu)", r: "Diptongo «iu» en «triun»; es llana acabada en vocal sin tilde." },
+            { raw: "suerte", sRaw: ["suer", "te"], final: "suerte", sFinal: ["suer", "te"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «suer»; es llana acabada en vocal sin tilde." },
+            { raw: "miedo", sRaw: ["mie", "do"], final: "miedo", sFinal: ["mie", "do"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «mie»; es llana acabada en vocal sin tilde." },
+            { raw: "cuerpo", sRaw: ["cuer", "po"], final: "cuerpo", sFinal: ["cuer", "po"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «cuer»; es llana acabada en vocal sin tilde." },
+            { raw: "suave", sRaw: ["sua", "ve"], final: "suave", sFinal: ["sua", "ve"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ua)", r: "Diptongo «ua» en «sua»; es llana acabada en vocal sin tilde." },
+            { raw: "aire", sRaw: ["ai", "re"], final: "aire", sFinal: ["ai", "re"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en «ai»; es llana acabada en vocal sin tilde." },
+            { raw: "peine", sRaw: ["pei", "ne"], final: "peine", sFinal: ["pei", "ne"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «pei»; es llana acabada en vocal sin tilde." },
+            { raw: "anunciais", sRaw: ["a", "nun", "ciais"], final: "anunciáis", sFinal: ["a", "nun", "ciáis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai» en la última sílaba; aguda acabada en «s» con tilde en la «a»." },
+            { raw: "cambiais", sRaw: ["cam", "biais"], final: "cambiáis", sFinal: ["cam", "biáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai» en la tónica; aguda acabada en «s» con tilde en la «a»." },
+            { raw: "duda", sRaw: ["du", "da"], final: "duda", sFinal: ["du", "da"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Llana sin hiato", r: "Es llana (tónica en «du») acabada en vocal: no lleva tilde." },
+            { raw: "bateria", sRaw: ["ba", "te", "ri", "a"], final: "batería", sFinal: ["ba", "te", "rí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde obligatoria en la «í»." },
+            { raw: "carpinteria", sRaw: ["car", "pin", "te", "ri", "a"], final: "carpintería", sFinal: ["car", "pin", "te", "rí", "a"], t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»." },
+            { raw: "biologia", sRaw: ["bio", "lo", "gi", "a"], final: "biología", sFinal: ["bio", "lo", "gí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Diptongo y hiato", r: "«bio» es diptongo y «gí-a» es hiato con tilde obligatoria en la «í»." },
+            { raw: "ortografia", sRaw: ["or", "to", "gra", "fi", "a"], final: "ortografía", sFinal: ["or", "to", "gra", "fí", "a"], t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "bahia", sRaw: ["ba", "hi", "a"], final: "bahía", sFinal: ["ba", "hí", "a"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada", r: "Hiato de vocal abierta + cerrada tónica con «h» intercalada: lleva tilde." },
+            { raw: "ahorro", sRaw: ["a", "ho", "rro"], final: "ahorro", sFinal: ["a", "ho", "rro"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h (dos abiertas)", r: "«a-ho» es hiato de dos vocales abiertas; es llana acabada en vocal sin tilde." },
+            { raw: "cohete", sRaw: ["co", "he", "te"], final: "cohete", sFinal: ["co", "he", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h (dos abiertas)", r: "«o-he» es hiato de dos abiertas; es llana terminada en vocal y no lleva tilde." },
+            { raw: "mareo", sRaw: ["ma", "re", "o"], final: "mareo", sFinal: ["ma", "re", "o"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "feo", sRaw: ["fe", "o"], final: "feo", sFinal: ["fe", "o"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "faraon", sRaw: ["fa", "ra", "on"], final: "faraón", sFinal: ["fa", "ra", "ón"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + o) se separan; es aguda acabada en «n» y lleva tilde." },
+            { raw: "campeon", sRaw: ["cam", "pe", "on"], final: "campeón", sFinal: ["cam", "pe", "ón"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde." },
+            { raw: "peon", sRaw: ["pe", "on"], final: "peón", sFinal: ["pe", "ón"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde." },
+            { raw: "teoria", sRaw: ["te", "o", "ri", "a"], final: "teoría", sFinal: ["te", "o", "rí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (e-o / í-a)", r: "«e-o» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta." },
+            { raw: "energia", sRaw: ["e", "ner", "gi", "a"], final: "energía", sFinal: ["e", "ner", "gí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato en «gí-a»; la cerrada tónica «í» lleva tilde obligatoria." },
+            { raw: "policia", sRaw: ["po", "li", "ci", "a"], final: "policía", sFinal: ["po", "li", "cí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "leia", sRaw: ["le", "i", "a"], final: "leía", sFinal: ["le", "í", "a"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "traia", sRaw: ["tra", "i", "a"], final: "traía", sFinal: ["tra", "í", "a"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "baules", sRaw: ["ba", "u", "les"], final: "baúles", sFinal: ["ba", "ú", "les"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (u): lleva tilde en la «ú»." },
+            { raw: "paises", sRaw: ["pa", "i", "ses"], final: "países", sFinal: ["pa", "í", "ses"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "raices", sRaw: ["ra", "i", "ces"], final: "raíces", sFinal: ["ra", "í", "ces"], t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "cafeina", sRaw: ["ca", "fe", "i", "na"], final: "cafeína", sFinal: ["ca", "fe", "í", "na"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "proteina", sRaw: ["pro", "te", "i", "na"], final: "proteína", sFinal: ["pro", "te", "í", "na"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»." },
+            { raw: "pato", sRaw: ["pa", "to"], final: "pato", sFinal: ["pa", "to"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «pa») y termina en vocal: no lleva tilde." },
+            { raw: "gato", sRaw: ["ga", "to"], final: "gato", sFinal: ["ga", "to"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ga») y acaba en vocal: no lleva tilde." },
+            { raw: "peral", sRaw: ["pe", "ral"], final: "peral", sFinal: ["pe", "ral"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «ral») y acaba en «l»: no lleva tilde." },
+            { raw: "manzana", sRaw: ["man", "za", "na"], final: "manzana", sFinal: ["man", "za", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «za») y termina en vocal: no lleva tilde." },
+            { raw: "naranja", sRaw: ["na", "ran", "ja"], final: "naranja", sFinal: ["na", "ran", "ja"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «ran») y termina en vocal: no lleva tilde." },
+            { raw: "limonada", sRaw: ["li", "mo", "na", "da"], final: "limonada", sFinal: ["li", "mo", "na", "da"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «na») y termina en vocal: no lleva tilde." },
+            { raw: "cantar", sRaw: ["can", "tar"], final: "cantar", sFinal: ["can", "tar"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas", r: "Es aguda (tónica en «tar») y termina en «r»: no lleva tilde." },
+            { raw: "cantaro", sRaw: ["can", "ta", "ro"], final: "cántaro", sFinal: ["cán", "ta", "ro"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «cán»): lleva tilde siempre." },
+            { raw: "lapices", sRaw: ["la", "pi", "ces"], final: "lápices", sFinal: ["lá", "pi", "ces"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas", r: "Al pasar a plural es esdrújula (tónica en «lá»): lleva tilde." },
+            { raw: "arboles", sRaw: ["ar", "bo", "les"], final: "árboles", sFinal: ["ár", "bo", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Inversas y directas", r: "Es esdrújula (tónica en «ár»): todas las esdrújulas llevan tilde." },
+            { raw: "melones", sRaw: ["me", "lo", "nes"], final: "melones", sFinal: ["me", "lo", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lo») y acaba en «s»: no lleva tilde." },
+            { raw: "ratones", sRaw: ["ra", "to", "nes"], final: "ratones", sFinal: ["ra", "to", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «to») y termina en «s»: no lleva tilde." },
+            { raw: "compases", sRaw: ["com", "pa", "ses"], final: "compases", sFinal: ["com", "pa", "ses"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «pa») y acaba en «s»: no lleva tilde." },
+            { raw: "jardines", sRaw: ["jar", "di", "nes"], final: "jardines", sFinal: ["jar", "di", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «di») y acaba en «s»: no lleva tilde." },
+            { raw: "balcones", sRaw: ["bal", "co", "nes"], final: "balcones", sFinal: ["bal", "co", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «co») y termina en «s»: no lleva tilde." },
+            { raw: "limones", sRaw: ["li", "mo", "nes"], final: "limones", sFinal: ["li", "mo", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «mo») y acaba en «s»: no lleva tilde." },
+            { raw: "botones", sRaw: ["bo", "to", "nes"], final: "botones", sFinal: ["bo", "to", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «to») y acaba en «s»: no lleva tilde." },
+            { raw: "sartenes", sRaw: ["sar", "te", "nes"], final: "sartenes", sFinal: ["sar", "te", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «te») y termina en «s»: no lleva tilde." },
+            { raw: "corazones", sRaw: ["co", "ra", "zo", "nes"], final: "corazones", sFinal: ["co", "ra", "zo", "nes"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «zo») y termina en «s»: no lleva tilde." },
+            { raw: "volcanes", sRaw: ["vol", "ca", "nes"], final: "volcanes", sFinal: ["vol", "ca", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ca») y acaba en «s»: no lleva tilde." },
+            { raw: "caimanes", sRaw: ["cai", "ma", "nes"], final: "caimanes", sFinal: ["cai", "ma", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ma») y termina en «s»: no lleva tilde." },
+            { raw: "sillones", sRaw: ["si", "llo", "nes"], final: "sillones", sFinal: ["si", "llo", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «llo») y termina en «s»: no lleva tilde." },
+            { raw: "cajones", sRaw: ["ca", "jo", "nes"], final: "cajones", sFinal: ["ca", "jo", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «jo») y termina en «s»: no lleva tilde." },
+            { raw: "jamones", sRaw: ["ja", "mo", "nes"], final: "jamones", sFinal: ["ja", "mo", "nes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «mo») y acaba en «s»: no lleva tilde." },
+            { raw: "angeles", sRaw: ["an", "ge", "les"], final: "ángeles", sFinal: ["án", "ge", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «án»): lleva tilde siempre." },
+            { raw: "tuneles", sRaw: ["tu", "ne", "les"], final: "túneles", sFinal: ["tú", "ne", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «tú»): lleva tilde siempre." },
+            { raw: "caracteres", sRaw: ["ca", "rac", "te", "res"], final: "caracteres", sFinal: ["ca", "rac", "te", "res"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «te») y termina en «s»: no lleva tilde." },
+            { raw: "corta", sRaw: ["cor", "ta"], final: "corta", sFinal: ["cor", "ta"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «cor») y acaba en vocal: no lleva tilde." },
+            { raw: "salir", sRaw: ["sa", "lir"], final: "salir", sFinal: ["sa", "lir"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «lir») y acaba en «r»: no lleva tilde." },
+            { raw: "salio", sRaw: ["sa", "lio"], final: "salió", sFinal: ["sa", "lió"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo", r: "Es aguda (tónica en «lió») y acaba en vocal: lleva tilde." },
+            { raw: "comer", sRaw: ["co", "mer"], final: "comer", sFinal: ["co", "mer"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «mer») y acaba en «r»: no lleva tilde." },
+            { raw: "comio", sRaw: ["co", "mio"], final: "comió", sFinal: ["co", "mió"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo", r: "Es aguda (tónica en «mió») y acaba en vocal: lleva tilde." },
+            { raw: "vivir", sRaw: ["vi", "vir"], final: "vivir", sFinal: ["vi", "vir"], t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es aguda (tónica en «vir») y acaba en «r»: no lleva tilde." },
+            { raw: "vivio", sRaw: ["vi", "vio"], final: "vivió", sFinal: ["vi", "vió"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo", r: "Es aguda (tónica en «vió») y acaba en vocal: lleva tilde." },
+            { raw: "amarillo", sRaw: ["a", "ma", "ri", "llo"], final: "amarillo", sFinal: ["a", "ma", "ri", "llo"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ri») y acaba en vocal: no lleva tilde." },
+            { raw: "morado", sRaw: ["mo", "ra", "do"], final: "morado", sFinal: ["mo", "ra", "do"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ra») y acaba en vocal: no lleva tilde." },
+            { raw: "rosado", sRaw: ["ro", "sa", "do"], final: "rosado", sFinal: ["ro", "sa", "do"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «sa») y acaba en vocal: no lleva tilde." },
+            { raw: "oscuro", sRaw: ["os", "cu", "ro"], final: "oscuro", sFinal: ["os", "cu", "ro"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana (tónica en «cu») y acaba en vocal: no lleva tilde." },
+            { raw: "abierto", sRaw: ["a", "bier", "to"], final: "abierto", sFinal: ["a", "bier", "to"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Directas y mixtas", r: "Es llana (tónica en «bier») y acaba en vocal: no lleva tilde." },
+            { raw: "cerrado", sRaw: ["ce", "rra", "do"], final: "cerrado", sFinal: ["ce", "rra", "do"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «rra») y acaba en vocal: no lleva tilde." },
+            { raw: "valiente", sRaw: ["va", "lien", "te"], final: "valiente", sFinal: ["va", "lien", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Directas y mixtas", r: "Es llana (tónica en «lien») y acaba en vocal: no lleva tilde." },
+            { raw: "amable", sRaw: ["a", "ma", "ble"], final: "amable", sFinal: ["a", "ma", "ble"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas", r: "Es llana (tónica en «ma») y acaba en vocal: no lleva tilde." },
+            { raw: "timido", sRaw: ["ti", "mi", "do"], final: "tímido", sFinal: ["tí", "mi", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «tí»): lleva tilde siempre." },
+            { raw: "epoca", sRaw: ["e", "po", "ca"], final: "época", sFinal: ["é", "po", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «é»): lleva tilde siempre." },
+            { raw: "etica", sRaw: ["e", "ti", "ca"], final: "ética", sFinal: ["é", "ti", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «é»): lleva tilde siempre." },
+            { raw: "logica", sRaw: ["lo", "gi", "ca"], final: "lógica", sFinal: ["ló", "gi", "ca"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «ló»): lleva tilde siempre." },
+            { raw: "lamina", sRaw: ["la", "mi", "na"], final: "lámina", sFinal: ["lá", "mi", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lá»): lleva tilde siempre." },
+            { raw: "banana", sRaw: ["ba", "na", "na"], final: "banana", sFinal: ["ba", "na", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «na») y acaba en vocal: no lleva tilde." },
+            { raw: "canasta", sRaw: ["ca", "nas", "ta"], final: "canasta", sFinal: ["ca", "nas", "ta"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «nas») y acaba en vocal: no lleva tilde." },
+            { raw: "maleta", sRaw: ["ma", "le", "ta"], final: "maleta", sFinal: ["ma", "le", "ta"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «le») y acaba en vocal: no lleva tilde." },
+            { raw: "botella", sRaw: ["bo", "te", "lla"], final: "botella", sFinal: ["bo", "te", "lla"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas", r: "Es llana (tónica en «te») y acaba en vocal: no lleva tilde." },
+            { raw: "cortina", sRaw: ["cor", "ti", "na"], final: "cortina", sFinal: ["cor", "ti", "na"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ti») y acaba en vocal: no lleva tilde." },
+            { raw: "alfabeto", sRaw: ["al", "fa", "be", "to"], final: "alfabeto", sFinal: ["al", "fa", "be", "to"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana (tónica en «be») y acaba en vocal: no lleva tilde." },
+            { raw: "abecedario", sRaw: ["a", "be", "ce", "da", "rio"], final: "abecedario", sFinal: ["a", "be", "ce", "da", "rio"], t: 3, tipo: "llana", tilde: false, l: 3, cat: "Directas y diptongo", r: "Es llana (tónica en «da») y acaba en vocal: no lleva tilde." },
+            { raw: "palmera", sRaw: ["pal", "me", "ra"], final: "palmera", sFinal: ["pal", "me", "ra"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «me») y acaba en vocal: no lleva tilde." },
+            { raw: "olivo", sRaw: ["o", "li", "vo"], final: "olivo", sFinal: ["o", "li", "vo"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «li») y acaba en vocal: no lleva tilde." },
+            { raw: "pino", sRaw: ["pi", "no"], final: "pino", sFinal: ["pi", "no"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «pi») y acaba en vocal: no lleva tilde." },
+            { raw: "roble", sRaw: ["ro", "ble"], final: "roble", sFinal: ["ro", "ble"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Directas", r: "Es llana (tónica en «ro») y acaba en vocal: no lleva tilde." },
+            { raw: "sauce", sRaw: ["sau", "ce"], final: "sauce", sFinal: ["sau", "ce"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y directa", r: "Es llana (tónica en «sau») y acaba en vocal: no lleva tilde." },
+            { raw: "alamo", sRaw: ["a", "la", "mo"], final: "álamo", sFinal: ["á", "la", "mo"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «á»): lleva tilde siempre." },
+            { raw: "eucalipto", sRaw: ["eu", "ca", "lip", "to"], final: "eucalipto", sFinal: ["eu", "ca", "lip", "to"], t: 2, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y mixtas", r: "Es llana (tónica en «lip») y acaba en vocal: no lleva tilde." },
+            { raw: "amapola", sRaw: ["a", "ma", "po", "la"], final: "amapola", sFinal: ["a", "ma", "po", "la"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «po») y acaba en vocal: no lleva tilde." },
+            { raw: "margarita", sRaw: ["mar", "ga", "ri", "ta"], final: "margarita", sFinal: ["mar", "ga", "ri", "ta"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ri») y acaba en vocal: no lleva tilde." },
+            { raw: "claveles", sRaw: ["cla", "ve", "les"], final: "claveles", sFinal: ["cla", "ve", "les"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «ve») y acaba en «s»: no lleva tilde." },
+            { raw: "relojes", sRaw: ["re", "lo", "jes"], final: "relojes", sFinal: ["re", "lo", "jes"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «lo») y acaba en «s»: no lleva tilde." },
+            { raw: "paredes", sRaw: ["pa", "re", "des"], final: "paredes", sFinal: ["pa", "re", "des"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «re») y acaba en «s»: no lleva tilde." },
+            { raw: "verdades", sRaw: ["ver", "da", "des"], final: "verdades", sFinal: ["ver", "da", "des"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «da») y acaba en «s»: no lleva tilde." },
+            { raw: "ciudades", sRaw: ["ciu", "da", "des"], final: "ciudades", sFinal: ["ciu", "da", "des"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y directas", r: "Es llana (tónica en «da») y acaba en «s»: no lleva tilde." },
+            { raw: "animales", sRaw: ["a", "ni", "ma", "les"], final: "animales", sFinal: ["a", "ni", "ma", "les"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «ma») y acaba en «s»: no lleva tilde." },
+            { raw: "hospitales", sRaw: ["hos", "pi", "ta", "les"], final: "hospitales", sFinal: ["hos", "pi", "ta", "les"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ta») y acaba en «s»: no lleva tilde." },
+            { raw: "comedores", sRaw: ["co", "me", "do", "res"], final: "comedores", sFinal: ["co", "me", "do", "res"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «do») y acaba en «s»: no lleva tilde." },
+            { raw: "tambores", sRaw: ["tam", "bo", "res"], final: "tambores", sFinal: ["tam", "bo", "res"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «bo») y acaba en «s»: no lleva tilde." },
+            { raw: "tenedores", sRaw: ["te", "ne", "do", "res"], final: "tenedores", sFinal: ["te", "ne", "do", "res"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «do») y acaba en «s»: no lleva tilde." },
+            { raw: "caracoles", sRaw: ["ca", "ra", "co", "les"], final: "caracoles", sFinal: ["ca", "ra", "co", "les"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «co») y acaba en «s»: no lleva tilde." },
+            { raw: "papeles", sRaw: ["pa", "pe", "les"], final: "papeles", sFinal: ["pa", "pe", "les"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «pe») y acaba en «s»: no lleva tilde." },
+            { raw: "carteles", sRaw: ["car", "te", "les"], final: "carteles", sFinal: ["car", "te", "les"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «te») y acaba en «s»: no lleva tilde." },
+            { raw: "alegres", sRaw: ["a", "le", "gres"], final: "alegres", sFinal: ["a", "le", "gres"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas y trabada", r: "Es llana (tónica en «le») y acaba en «s»: no lleva tilde." },
+            { raw: "triste", sRaw: ["tris", "te"], final: "triste", sFinal: ["tris", "te"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «tris») y acaba en vocal: no lleva tilde." },
+            { raw: "felices", sRaw: ["fe", "li", "ces"], final: "felices", sFinal: ["fe", "li", "ces"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas", r: "Es llana (tónica en «li») y acaba en «s»: no lleva tilde." },
+            { raw: "lento", sRaw: ["len", "to"], final: "lento", sFinal: ["len", "to"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «len») y acaba en vocal: no lleva tilde." },
+            { raw: "alto", sRaw: ["al", "to"], final: "alto", sFinal: ["al", "to"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana (tónica en «al») y acaba en vocal: no lleva tilde." },
+            { raw: "bajo", sRaw: ["ba", "jo"], final: "bajo", sFinal: ["ba", "jo"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ba») y acaba en vocal: no lleva tilde." },
+            { raw: "ancho", sRaw: ["an", "cho"], final: "ancho", sFinal: ["an", "cho"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Mixtas y dígrafo", r: "Es llana (tónica en «an») y acaba en vocal: no lleva tilde." },
+            { raw: "estrecho", sRaw: ["es", "tre", "cho"], final: "estrecho", sFinal: ["es", "tre", "cho"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Inversas, trabada y dígrafo", r: "Es llana (tónica en «tre») y acaba en vocal: no lleva tilde." },
+            { raw: "profundo", sRaw: ["pro", "fun", "do"], final: "profundo", sFinal: ["pro", "fun", "do"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabada y mixtas", r: "Es llana (tónica en «fun») y acaba en vocal: no lleva tilde." },
+            { raw: "delgado", sRaw: ["del", "ga", "do"], final: "delgado", sFinal: ["del", "ga", "do"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ga») y acaba en vocal: no lleva tilde." },
+            { raw: "grueso", sRaw: ["grue", "so"], final: "grueso", sFinal: ["grue", "so"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Trabada, diptongo y directa", r: "Es llana (tónica en «grue») y acaba en vocal: no lleva tilde." },
+            { raw: "calido", sRaw: ["ca", "li", "do"], final: "cálido", sFinal: ["cá", "li", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «cá»): lleva tilde siempre." },
+            { raw: "humedo", sRaw: ["hu", "me", "do"], final: "húmedo", sFinal: ["hú", "me", "do"], t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «hú»): lleva tilde siempre." },
+            { raw: "seco", sRaw: ["se", "co"], final: "seco", sFinal: ["se", "co"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «se») y acaba en vocal: no lleva tilde." },
+            { raw: "ensalada", sRaw: ["en", "sa", "la", "da"], final: "ensalada", sFinal: ["en", "sa", "la", "da"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas", r: "Es llana (tónica en «la») y acaba en vocal: no lleva tilde." },
+            { raw: "sopa", sRaw: ["so", "pa"], final: "sopa", sFinal: ["so", "pa"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «so») y acaba en vocal: no lleva tilde." },
+            { raw: "taza", sRaw: ["ta", "za"], final: "taza", sFinal: ["ta", "za"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «ta») y acaba en vocal: no lleva tilde." },
+            { raw: "vaso", sRaw: ["va", "so"], final: "vaso", sFinal: ["va", "so"], t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «va») y acaba en vocal: no lleva tilde." },
+            { raw: "plato", sRaw: ["pla", "to"], final: "plato", sFinal: ["pla", "to"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabada y directa", r: "Es llana (tónica en «pla») y acaba en vocal: no lleva tilde." },
+            { raw: "cuchillo", sRaw: ["cu", "chi", "llo"], final: "cuchillo", sFinal: ["cu", "chi", "llo"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas y dígrafo ll", r: "Es llana (tónica en «chi») y acaba en vocal: no lleva tilde." },
+            { raw: "servilleta", sRaw: ["ser", "vi", "lle", "ta"], final: "servilleta", sFinal: ["ser", "vi", "lle", "ta"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Mixtas, dígrafo ll y directa", r: "Es llana (tónica en «lle») y acaba en vocal: no lleva tilde." },
+            { raw: "bravo", sRaw: ["bra", "vo"], final: "bravo", sFinal: ["bra", "vo"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bra»; es llana acabada en vocal sin tilde." },
+            { raw: "brocha", sRaw: ["bro", "cha"], final: "brocha", sFinal: ["bro", "cha"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br) y dígrafo ch", r: "Grupo «br» y dígrafo «ch» inseparables; es llana acabada en vocal sin tilde." },
+            { raw: "cabra", sRaw: ["ca", "bra"], final: "cabra", sFinal: ["ca", "bra"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bra»; es llana acabada en vocal sin tilde." },
+            { raw: "sobre", sRaw: ["so", "bre"], final: "sobre", sFinal: ["so", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "libre", sRaw: ["li", "bre"], final: "libre", sFinal: ["li", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "hambre", sRaw: ["ham", "bre"], final: "hambre", sFinal: ["ham", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "nombre", sRaw: ["nom", "bre"], final: "nombre", sFinal: ["nom", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "hombre", sRaw: ["hom", "bre"], final: "hombre", sFinal: ["hom", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "cumbre", sRaw: ["cum", "bre"], final: "cumbre", sFinal: ["cum", "bre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bre»; es llana acabada en vocal sin tilde." },
+            { raw: "brisa", sRaw: ["bri", "sa"], final: "brisa", sFinal: ["bri", "sa"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br)", r: "Grupo «br» en «bri»; es llana acabada en vocal sin tilde." },
+            { raw: "broche", sRaw: ["bro", "che"], final: "broche", sFinal: ["bro", "che"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (br) y dígrafo ch", r: "Grupo «br» y dígrafo «ch»; es llana acabada en vocal sin tilde." },
+            { raw: "clase", sRaw: ["cla", "se"], final: "clase", sFinal: ["cla", "se"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Grupo «cl» en «cla»; es llana acabada en vocal sin tilde." },
+            { raw: "clima", sRaw: ["cli", "ma"], final: "clima", sFinal: ["cli", "ma"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Grupo «cl» en «cli»; es llana acabada en vocal sin tilde." },
+            { raw: "bicicleta", sRaw: ["bi", "ci", "cle", "ta"], final: "bicicleta", sFinal: ["bi", "ci", "cle", "ta"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cl)", r: "Grupo «cl» en «cle»; es llana acabada en vocal sin tilde." },
+            { raw: "chicle", sRaw: ["chi", "cle"], final: "chicle", sFinal: ["chi", "cle"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch y trabada cl", r: "Dígrafo «ch» y grupo «cl»; es llana acabada en vocal sin tilde." },
+            { raw: "crema", sRaw: ["cre", "ma"], final: "crema", sFinal: ["cre", "ma"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Grupo «cr» en «cre»; es llana acabada en vocal sin tilde." },
+            { raw: "crecer", sRaw: ["cre", "cer"], final: "crecer", sFinal: ["cre", "cer"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Grupo «cr» en «cre»; es aguda acabada en «r» sin tilde." },
+            { raw: "cruzar", sRaw: ["cru", "zar"], final: "cruzar", sFinal: ["cru", "zar"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Grupo «cr» en «cru»; es aguda acabada en «r» sin tilde." },
+            { raw: "secretario", sRaw: ["se", "cre", "ta", "rio"], final: "secretario", sFinal: ["se", "cre", "ta", "rio"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cr)", r: "Grupo «cr» en «cre»; es llana acabada en vocal sin tilde." },
+            { raw: "microfono", sRaw: ["mi", "cro", "fo", "no"], final: "micrófono", sFinal: ["mi", "cró", "fo", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (cr)", r: "Es esdrújula (tónica en «cró»): lleva tilde siempre." },
+            { raw: "cuadro", sRaw: ["cua", "dro"], final: "cuadro", sFinal: ["cua", "dro"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «dro»; es llana acabada en vocal sin tilde." },
+            { raw: "piedra", sRaw: ["pie", "dra"], final: "piedra", sFinal: ["pie", "dra"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «dra»; es llana acabada en vocal sin tilde." },
+            { raw: "madera", sRaw: ["ma", "de", "ra"], final: "madera", sFinal: ["ma", "de", "ra"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas", r: "Es llana (tónica en «de») y acaba en vocal: no lleva tilde." },
+            { raw: "ladron", sRaw: ["la", "dron"], final: "ladrón", sFinal: ["la", "drón"], t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)", r: "Grupo «dr» en «drón»; es aguda acabada en «n» y lleva tilde." },
+            { raw: "flaco", sRaw: ["fla", "co"], final: "flaco", sFinal: ["fla", "co"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (fl)", r: "Grupo «fl» en «fla»; es llana acabada en vocal sin tilde." },
+            { raw: "flores", sRaw: ["flo", "res"], final: "flores", sFinal: ["flo", "res"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (fl)", r: "Grupo «fl» en «flo»; es llana acabada en «s» sin tilde." },
+            { raw: "flotador", sRaw: ["flo", "ta", "dor"], final: "flotador", sFinal: ["flo", "ta", "dor"], t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (fl)", r: "Es aguda (tónica en «dor») acabada en «r»: no lleva tilde." },
+            { raw: "granja", sRaw: ["gran", "ja"], final: "granja", sFinal: ["gran", "ja"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gran»; es llana acabada en vocal sin tilde." },
+            { raw: "grande", sRaw: ["gran", "de"], final: "grande", sFinal: ["gran", "de"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gran»; es llana acabada en vocal sin tilde." },
+            { raw: "tigre", sRaw: ["ti", "gre"], final: "tigre", sFinal: ["ti", "gre"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gre»; es llana acabada en vocal sin tilde." },
+            { raw: "negro", sRaw: ["ne", "gro"], final: "negro", sFinal: ["ne", "gro"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gro»; es llana acabada en vocal sin tilde." },
+            { raw: "alegre", sRaw: ["a", "le", "gre"], final: "alegre", sFinal: ["a", "le", "gre"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (gr)", r: "Grupo «gr» en «gre»; es llana acabada en vocal sin tilde." },
+            { raw: "planeta", sRaw: ["pla", "ne", "ta"], final: "planeta", sFinal: ["pla", "ne", "ta"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «pla»; es llana acabada en vocal sin tilde." },
+            { raw: "playa", sRaw: ["pla", "ya"], final: "playa", sFinal: ["pla", "ya"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «pla»; es llana acabada en vocal sin tilde." },
+            { raw: "plaza", sRaw: ["pla", "za"], final: "plaza", sFinal: ["pla", "za"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «pla»; es llana acabada en vocal sin tilde." },
+            { raw: "soplar", sRaw: ["so", "plar"], final: "soplar", sFinal: ["so", "plar"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «plar»; es aguda acabada en «r» sin tilde." },
+            { raw: "ejemplo", sRaw: ["e", "jem", "plo"], final: "ejemplo", sFinal: ["e", "jem", "plo"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «plo»; es llana acabada en vocal sin tilde." },
+            { raw: "templo", sRaw: ["tem", "plo"], final: "templo", sFinal: ["tem", "plo"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «plo»; es llana acabada en vocal sin tilde." },
+            { raw: "prado", sRaw: ["pra", "do"], final: "prado", sFinal: ["pra", "do"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Grupo «pr» en «pra»; es llana acabada en vocal sin tilde." },
+            { raw: "premio", sRaw: ["pre", "mio"], final: "premio", sFinal: ["pre", "mio"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr) y diptongo", r: "Grupo «pr» en «pre»; es llana acabada en vocal sin tilde." },
+            { raw: "precio", sRaw: ["pre", "cio"], final: "precio", sFinal: ["pre", "cio"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr) y diptongo", r: "Grupo «pr» en «pre»; es llana acabada en vocal sin tilde." },
+            { raw: "primavera", sRaw: ["pri", "ma", "ve", "ra"], final: "primavera", sFinal: ["pri", "ma", "ve", "ra"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Grupo «pr» en «pri»; es llana acabada en vocal sin tilde." },
+            { raw: "sorpresa", sRaw: ["sor", "pre", "sa"], final: "sorpresa", sFinal: ["sor", "pre", "sa"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Grupo «pr» en «pre»; es llana acabada en vocal sin tilde." },
+            { raw: "empresa", sRaw: ["em", "pre", "sa"], final: "empresa", sFinal: ["em", "pre", "sa"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Grupo «pr» en «pre»; es llana acabada en vocal sin tilde." },
+            { raw: "comprador", sRaw: ["com", "pra", "dor"], final: "comprador", sFinal: ["com", "pra", "dor"], t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (pr)", r: "Grupo «pr» en «pra»; es aguda acabada en «r» sin tilde." },
+            { raw: "tristeza", sRaw: ["tris", "te", "za"], final: "tristeza", sFinal: ["tris", "te", "za"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» en «tris»; es llana acabada en vocal sin tilde." },
+            { raw: "travesia", sRaw: ["tra", "ve", "si", "a"], final: "travesía", sFinal: ["tra", "ve", "sí", "a"], t: 2, tipo: "llana", tilde: true, l: 2, cat: "Trabadas (tr) e hiato", r: "Grupo «tr» en «tra» y lleva tilde por el hiato en «sí-a»." },
+            { raw: "chaleco", sRaw: ["cha", "le", "co"], final: "chaleco", sFinal: ["cha", "le", "co"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» en «cha»; es llana acabada en vocal sin tilde." },
+            { raw: "chimenea", sRaw: ["chi", "me", "ne", "a"], final: "chimenea", sFinal: ["chi", "me", "ne", "a"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch e hiato", r: "Dígrafo «ch» en «chi»; es llana acabada en vocal sin tilde." },
+            { raw: "leche", sRaw: ["le", "che"], final: "leche", sFinal: ["le", "che"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» en «che»; es llana acabada en vocal sin tilde." },
+            { raw: "noche", sRaw: ["no", "che"], final: "noche", sFinal: ["no", "che"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» en «che»; es llana acabada en vocal sin tilde." },
+            { raw: "ocho", sRaw: ["o", "cho"], final: "ocho", sFinal: ["o", "cho"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ch", r: "Dígrafo «ch» en «cho»; es llana acabada en vocal sin tilde." },
+            { raw: "gallina", sRaw: ["ga", "lli", "na"], final: "gallina", sFinal: ["ga", "lli", "na"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» en «lli»; es llana acabada en vocal sin tilde." },
+            { raw: "ballena", sRaw: ["ba", "lle", "na"], final: "ballena", sFinal: ["ba", "lle", "na"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» en «lle»; es llana acabada en vocal sin tilde." },
+            { raw: "camello", sRaw: ["ca", "me", "llo"], final: "camello", sFinal: ["ca", "me", "llo"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» en «llo»; es llana acabada en vocal sin tilde." },
+            { raw: "cebolla", sRaw: ["ce", "bo", "lla"], final: "cebolla", sFinal: ["ce", "bo", "lla"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» en «lla»; es llana acabada en vocal sin tilde." },
+            { raw: "arroz", sRaw: ["a", "rroz"], final: "arroz", sFinal: ["a", "rroz"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Dígrafo rr", r: "Dígrafo «rr» en «rroz»; es aguda acabada en «z» sin tilde." },
+            { raw: "gorra", sRaw: ["go", "rra"], final: "gorra", sFinal: ["go", "rra"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo rr", r: "Dígrafo «rr» en «rra»; es llana acabada en vocal sin tilde." },
+            { raw: "barco", sRaw: ["bar", "co"], final: "barco", sFinal: ["bar", "co"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Mixtas", r: "Es llana (tónica en «bar») y acaba en vocal: no lleva tilde." },
+            { raw: "barril", sRaw: ["ba", "rril"], final: "barril", sFinal: ["ba", "rril"], t: 1, tipo: "aguda", tilde: false, l: 2, cat: "Dígrafo rr", r: "Dígrafo «rr» en «rril»; es aguda acabada en «l» sin tilde." },
+            { raw: "bosque", sRaw: ["bos", "que"], final: "bosque", sFinal: ["bos", "que"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» en «que»; es llana acabada en vocal sin tilde." },
+            { raw: "parque", sRaw: ["par", "que"], final: "parque", sFinal: ["par", "que"], t: 0, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» en «que»; es llana acabada en vocal sin tilde." },
+            { raw: "esquina", sRaw: ["es", "qui", "na"], final: "esquina", sFinal: ["es", "qui", "na"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» en «qui»; es llana acabada en vocal sin tilde." },
             { raw: "maquina", sRaw: ["ma", "qui", "na"], final: "máquina", sFinal: ["má", "qui", "na"], t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Dígrafo qu", r: "Dígrafo «qu» en «qui»; es esdrújula (tónica en «má») y lleva tilde." },
-
-            /* NIVEL 3: DIPTONGOS Y TRIPTONGOS */
-            { raw: "cancion", sRaw: ["can", "cion"], final: "canción", sFinal: ["can", "ción"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "«ción» forma diptongo; es aguda acabada en «n» y la tilde va en la abierta «o»." },
-            { raw: "murcielago", sRaw: ["mur", "cie", "la", "go"], final: "murciélago", sFinal: ["mur", "cié", "la", "go"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie»: lleva tilde sobre la vocal abierta «e»." },
-            { raw: "ciudad", sRaw: ["ciu", "dad"], final: "ciudad", sFinal: ["ciu", "dad"], t: 1, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo (iu)", r: "Dos vocales cerradas distintas (i+u) forman diptongo; aguda acabada en «d» sin tilde." },
-            { raw: "puerta", sRaw: ["puer", "ta"], final: "puerta", sFinal: ["puer", "ta"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «puer»; es llana terminada en vocal sin tilde." },
-            { raw: "aceite", sRaw: ["a", "cei", "te"], final: "aceite", sFinal: ["a", "cei", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «cei»; es llana acabada en vocal sin tilde." },
-            { raw: "despues", sRaw: ["des", "pues"], final: "después", sFinal: ["des", "pués"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es aguda (tónica en «pués») acabada en «s»: lleva tilde en la abierta «e»." },
-            { raw: "huesped", sRaw: ["hues", "ped"], final: "huésped", sFinal: ["hués", "ped"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Es llana (tónica en «hués») acabada en «d»: lleva tilde en la «e»." },
-            { raw: "estudiais", sRaw: ["es", "tu", "diais"], final: "estudiáis", sFinal: ["es", "tu", "diáis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» lleva tilde en la abierta «a»." },
-            { raw: "limpiais", sRaw: ["lim", "piais"], final: "limpiáis", sFinal: ["lim", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» con tilde en la «a»." },
-            { raw: "camion", sRaw: ["ca", "mion"], final: "camión", sFinal: ["ca", "mión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «mión»; aguda acabada en «n» lleva tilde en la «o»." },
-            { raw: "cuidado", sRaw: ["cui", "da", "do"], final: "cuidado", sFinal: ["cui", "da", "do"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ui)", r: "«ui» forma diptongo; es llana acabada en vocal sin tilde." },
-            { raw: "acuatico", sRaw: ["a", "cua", "ti", "co"], final: "acuático", sFinal: ["a", "cuá", "ti", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ua)", r: "Es esdrújula con diptongo «ua»: lleva tilde sobre la abierta «a»." },
-            { raw: "Paraguay", sRaw: ["Pa", "ra", "guay"], final: "Paraguay", sFinal: ["Pa", "ra", "guay"], t: 2, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo (uay)", r: "Triptongo «uay» acabado en «y» (consonante ortográfica): no lleva tilde." },
-            { raw: "avion", sRaw: ["a", "vion"], final: "avión", sFinal: ["a", "vión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «vión»; aguda acabada en «n» lleva tilde en la «o»." },
-            { raw: "miercoles", sRaw: ["mier", "co", "les"], final: "miércoles", sFinal: ["miér", "co", "les"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Es esdrújula con diptongo «ie»: lleva tilde en la vocal abierta «e»." },
-            { raw: "periodico", sRaw: ["pe", "rio", "di", "co"], final: "periódico", sFinal: ["pe", "rió", "di", "co"], t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (io)", r: "Es esdrújula con diptongo «io» en la tónica: lleva tilde en la «o»." },
-            { raw: "nautico", sRaw: ["nau", "ti", "co"], final: "náutico", sFinal: ["náu", "ti", "co"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en la sílaba tónica; al ser esdrújula lleva tilde en la «a»." },
-            { raw: "cuidate", sRaw: ["cui", "da", "te"], final: "cuídate", sFinal: ["cuí", "da", "te"], t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Diptongo (ui)", r: "En diptongos de dos cerradas (ui), la tilde va en la segunda vocal («í»); es esdrújula." },
-            { raw: "dieciseis", sRaw: ["die", "ci", "seis"], final: "dieciséis", sFinal: ["die", "ci", "séis"], t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ei)", r: "Diptongo «ei» en «séis»; aguda acabada en «s» lleva tilde en la «e»." },
-            { raw: "tambien", sRaw: ["tam", "bien"], final: "también", sFinal: ["tam", "bién"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en la última sílaba; aguda acabada en «n» lleva tilde en la «e»." },
-            { raw: "adios", sRaw: ["a", "dios"], final: "adiós", sFinal: ["a", "diós"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (io)", r: "Diptongo «io» en «diós»; aguda acabada en «s» lleva tilde en la «o»." },
-            { raw: "copiais", sRaw: ["co", "piais"], final: "copiáis", sFinal: ["co", "piáis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (iai)", r: "Triptongo «iai»; aguda acabada en «s» lleva tilde en la abierta «a»." },
-            { raw: "averiguais", sRaw: ["a", "ve", "ri", "guais"], final: "averiguáis", sFinal: ["a", "ve", "ri", "guáis"], t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Triptongo (uai)", r: "Triptongo «uai»; aguda acabada en «s» lleva tilde en la «a»." },
-            { raw: "sueter", sRaw: ["sue", "ter"], final: "suéter", sFinal: ["sué", "ter"], t: 0, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «sué»; es llana acabada en «r» y lleva tilde en la «e»." },
-            { raw: "bonsai", sRaw: ["bon", "sai"], final: "bonsái", sFinal: ["bon", "sái"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en la última sílaba; aguda acabada en vocal lleva tilde en la «a»." },
-            { raw: "reunion", sRaw: ["reu", "nion"], final: "reunión", sFinal: ["reu", "nión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (eu y io)", r: "Aguda acabada en «n» con tilde en la vocal abierta «o» de «nión»." },
-
-            /* NIVEL 4: HIATOS */
-            { raw: "pais", sRaw: ["pa", "is"], final: "país", sFinal: ["pa", "ís"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de vocal abierta (a) + cerrada tónica (i): siempre lleva tilde en la cerrada." },
-            { raw: "baul", sRaw: ["ba", "ul"], final: "baúl", sFinal: ["ba", "úl"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La vocal cerrada «u» es tónica junto a «a»: forma hiato y lleva tilde obligatoria." },
-            { raw: "dia", sRaw: ["di", "a"], final: "día", sFinal: ["dí", "a"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque sea llana acabada en vocal." },
-            { raw: "poesia", sRaw: ["po", "e", "si", "a"], final: "poesía", sFinal: ["po", "e", "sí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Doble hiato", r: "«o-e» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta." },
-            { raw: "teatro", sRaw: ["te", "a", "tro"], final: "teatro", sFinal: ["te", "a", "tro"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + a) forman hiato; es llana acabada en vocal sin tilde." },
-            { raw: "leon", sRaw: ["le", "on"], final: "león", sFinal: ["le", "ón"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde." },
-            { raw: "raiz", sRaw: ["ra", "iz"], final: "raíz", sFinal: ["ra", "íz"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La vocal cerrada tónica «i» se separa de «a» y lleva tilde obligatoria." },
-            { raw: "buho", sRaw: ["bu", "ho"], final: "búho", sFinal: ["bú", "ho"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "La h intercalada no impide el hiato entre «u» tónica y «o»: lleva tilde." },
-            { raw: "heroe", sRaw: ["he", "ro", "e"], final: "héroe", sFinal: ["hé", "ro", "e"], t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "«o-e» forman hiato y convierten la palabra en esdrújula: lleva tilde." },
-            { raw: "sandia", sRaw: ["san", "di", "a"], final: "sandía", sFinal: ["san", "dí", "a"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
-            { raw: "oceano", sRaw: ["o", "ce", "a", "no"], final: "océano", sFinal: ["o", "cé", "a", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Las vocales abiertas (e + a) se separan; es esdrújula y lleva tilde en «cé»." },
-            { raw: "toalla", sRaw: ["to", "a", "lla"], final: "toalla", sFinal: ["to", "a", "lla"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en vocal sin tilde." },
-            { raw: "sonreir", sRaw: ["son", "re", "ir"], final: "sonreír", sFinal: ["son", "re", "ír"], t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
-            { raw: "aereo", sRaw: ["a", "e", "re", "o"], final: "aéreo", sFinal: ["a", "é", "re", "o"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Doble hiato", r: "Todas sus vocales son abiertas y forman hiato; es esdrújula y lleva tilde en «é»." },
-            { raw: "grua", sRaw: ["gru", "a"], final: "grúa", sFinal: ["grú", "a"], t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (u) + abierta (a): lleva tilde obligatoria en la «ú»." },
-            { raw: "maiz", sRaw: ["ma", "iz"], final: "maíz", sFinal: ["ma", "íz"], t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "La cerrada tónica «i» se separa de «a» y lleva tilde obligatoria." },
-            { raw: "ataud", sRaw: ["a", "ta", "ud"], final: "ataúd", sFinal: ["a", "ta", "úd"], t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (u): lleva tilde aunque acabe en «d»." },
-            { raw: "oido", sRaw: ["o", "i", "do"], final: "oído", sFinal: ["o", "í", "do"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde en la «í»." },
-            { raw: "alegria", sRaw: ["a", "le", "gri", "a"], final: "alegría", sFinal: ["a", "le", "grí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
-            { raw: "vehiculo", sRaw: ["ve", "hi", "cu", "lo"], final: "vehículo", sFinal: ["ve", "hí", "cu", "lo"], t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "La «h» no impide el hiato entre «e» e «í» tónica: lleva tilde." },
-            { raw: "prohibe", sRaw: ["pro", "hi", "be"], final: "prohíbe", sFinal: ["pro", "hí", "be"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada", r: "Hiato entre «o» abierta e «i» cerrada tónica con «h» intercalada: lleva tilde." },
-            { raw: "camaleon", sRaw: ["ca", "ma", "le", "on"], final: "camaleón", sFinal: ["ca", "ma", "le", "ón"], t: 3, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "Hiato de dos vocales abiertas (e + o); es aguda terminada en «n» y lleva tilde." },
-            { raw: "linea", sRaw: ["li", "ne", "a"], final: "línea", sFinal: ["lí", "ne", "a"], t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)", r: "«e-a» forman hiato, por lo que la palabra es esdrújula y lleva tilde en «lí»." },
-            { raw: "egoista", sRaw: ["e", "go", "is", "ta"], final: "egoísta", sFinal: ["e", "go", "ís", "ta"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»." },
-            { raw: "energia", sRaw: ["e", "ner", "gi", "a"], final: "energía", sFinal: ["e", "ner", "gí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato en «gí-a»; la cerrada tónica «í» lleva tilde obligatoria." },
-            { raw: "policia", sRaw: ["po", "li", "ci", "a"], final: "policía", sFinal: ["po", "li", "cí", "a"], t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
-            { raw: "paises", sRaw: ["pa", "i", "ses"], final: "países", sFinal: ["pa", "í", "ses"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
-            { raw: "raices", sRaw: ["ra", "i", "ces"], final: "raíces", sFinal: ["ra", "í", "ces"], t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (cerrada tónica)", r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»." },
-            { raw: "maestro", sRaw: ["ma", "es", "tro"], final: "maestro", sFinal: ["ma", "es", "tro"], t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + e) forman hiato; es llana acabada en vocal sin tilde." },
-            { raw: "oasis", sRaw: ["o", "a", "sis"], final: "oasis", sFinal: ["o", "a", "sis"], t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en «s» sin tilde." }
+            { raw: "rueda", sRaw: ["rue", "da"], final: "rueda", sFinal: ["rue", "da"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «rue»; es llana acabada en vocal sin tilde." },
+            { raw: "cielo", sRaw: ["cie", "lo"], final: "cielo", sFinal: ["cie", "lo"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «cie»; es llana acabada en vocal sin tilde." },
+            { raw: "viento", sRaw: ["vien", "to"], final: "viento", sFinal: ["vien", "to"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ie)", r: "Diptongo «ie» en «vien»; es llana acabada en vocal sin tilde." },
+            { raw: "puente", sRaw: ["puen", "te"], final: "puente", sFinal: ["puen", "te"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ue)", r: "Diptongo «ue» en «puen»; es llana acabada en vocal sin tilde." },
+            { raw: "viaje", sRaw: ["via", "je"], final: "viaje", sFinal: ["via", "je"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ia)", r: "Diptongo «ia» en «via»; es llana acabada en vocal sin tilde." },
+            { raw: "pausa", sRaw: ["pau", "sa"], final: "pausa", sFinal: ["pau", "sa"], t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (au)", r: "Diptongo «au» en «pau»; es llana acabada en vocal sin tilde." },
+            { raw: "reunion", sRaw: ["reu", "nion"], final: "reunión", sFinal: ["reu", "nión"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (eu y io)", r: "Es aguda acabada en «n» y lleva tilde en la vocal abierta «o» de «nión»." },
+            { raw: "hablais", sRaw: ["ha", "blais"], final: "habláis", sFinal: ["ha", "bláis"], t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Diptongo (ai)", r: "Diptongo «ai» en «bláis»; aguda acabada en «s» lleva tilde en la «a»." },
+            { raw: "relojeria", sRaw: ["re", "lo", "je", "ri", "a"], final: "relojería", sFinal: ["re", "lo", "je", "rí", "a"], t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»." },
+            { raw: "libreria", sRaw: ["li", "bre", "ri", "a"], final: "librería", sFinal: ["li", "bre", "rí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)", r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»." },
+            { raw: "joyeria", sRaw: ["jo", "ye", "ri", "a"], final: "joyería", sFinal: ["jo", "ye", "rí", "a"], t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato en «rí-a»", r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»." },
+            { raw: "maestro", sRaw: ["ma", "es", "tro"], final: "maestro", sFinal: ["ma", "es", "tro"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + e) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "aorta", sRaw: ["a", "or", "ta"], final: "aorta", sFinal: ["a", "or", "ta"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en vocal sin tilde." },
+            { raw: "sainete", sRaw: ["sai", "ne", "te"], final: "sainete", sFinal: ["sai", "ne", "te"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ai)", r: "«ai» es diptongo; es llana acabada en vocal sin tilde." },
+            { raw: "oasis", sRaw: ["o", "a", "sis"], final: "oasis", sFinal: ["o", "a", "sis"], t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)", r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en «s» sin tilde." },
+            { raw: "cantimplora", sRaw: ["can", "tim", "plo", "ra"], final: "cantimplora", sFinal: ["can", "tim", "plo", "ra"], t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)", r: "Grupo «pl» en «plo»; es llana acabada en vocal sin tilde." },
+            { raw: "espectaculo", sRaw: ["es", "pec", "ta", "cu", "lo"], final: "espectáculo", sFinal: ["es", "pec", "tá", "cu", "lo"], t: 2, tipo: "esdrujula", tilde: true, l: 1, cat: "Inversas y directas", r: "Es esdrújula (tónica en «tá»): lleva tilde siempre." },
+            { raw: "obstaculo", sRaw: ["obs", "ta", "cu", "lo"], final: "obstáculo", sFinal: ["obs", "tá", "cu", "lo"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «tá»): lleva tilde siempre." },
+            { raw: "piramides", sRaw: ["pi", "ra", "mi", "des"], final: "pirámides", sFinal: ["pi", "rá", "mi", "des"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas", r: "Es esdrújula (tónica en «rá»): lleva tilde siempre." },
+            { raw: "mariposa", sRaw: ["ma", "ri", "po", "sa"], final: "mariposa", sFinal: ["ma", "ri", "po", "sa"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «po») y acaba en vocal: no lleva tilde." },
+            { raw: "relampago", sRaw: ["re", "lam", "pa", "go"], final: "relámpago", sFinal: ["re", "lám", "pa", "go"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas", r: "Es esdrújula (tónica en «lám»): lleva tilde siempre." },
+            { raw: "muralla", sRaw: ["mu", "ra", "lla"], final: "muralla", sFinal: ["mu", "ra", "lla"], t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll", r: "Dígrafo «ll» en «lla»; es llana acabada en vocal sin tilde." },
+            { raw: "esmeralda", sRaw: ["es", "me", "ral", "da"], final: "esmeralda", sFinal: ["es", "me", "ral", "da"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Inversas y mixtas", r: "Es llana (tónica en «ral») y acaba en vocal: no lleva tilde." },
+            { raw: "termometro", sRaw: ["ter", "mo", "me", "tro"], final: "termómetro", sFinal: ["ter", "mó", "me", "tro"], t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (tr)", r: "Grupo «tr» en «tro»; es esdrújula (tónica en «mó») y lleva tilde." },
+            { raw: "caramelo", sRaw: ["ca", "ra", "me", "lo"], final: "caramelo", sFinal: ["ca", "ra", "me", "lo"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas", r: "Es llana (tónica en «me») y acaba en vocal: no lleva tilde." },
+            { raw: "mandarina", sRaw: ["man", "da", "ri", "na"], final: "mandarina", sFinal: ["man", "da", "ri", "na"], t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «ri») y acaba en vocal: no lleva tilde." },
+            { raw: "tortuga", sRaw: ["tor", "tu", "ga"], final: "tortuga", sFinal: ["tor", "tu", "ga"], t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas", r: "Es llana (tónica en «tu») y acaba en vocal: no lleva tilde." },
+            { raw: "pelicano", sRaw: ["pe", "li", "ca", "no"], final: "pelícano", sFinal: ["pe", "lí", "ca", "no"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «lí»): lleva tilde siempre." },
+            { raw: "hipopotamo", sRaw: ["hi", "po", "po", "ta", "mo"], final: "hipopótamo", sFinal: ["hi", "po", "pó", "ta", "mo"], t: 2, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «pó»): lleva tilde siempre." },
+            { raw: "libelula", sRaw: ["li", "be", "lu", "la"], final: "libélula", sFinal: ["li", "bé", "lu", "la"], t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas", r: "Es esdrújula (tónica en «bé»): lleva tilde siempre." }
         ];
 
         /* Validación automática del diccionario al cargar */
@@ -1199,9 +1509,8 @@
         const LEVEL_NAMES = {
             1: "Nivel 1 · Directas e inversas",
             2: "Nivel 2 · Trabadas y dígrafos",
-            3: "Nivel 3 · Diptongos y triptongos",
-            4: "Nivel 4 · Hiatos",
-            5: "Nivel 5 · Todos los tipos mezclados"
+            3: "Nivel 3 · Diptongos, triptongos e hiatos",
+            4: "Todos los niveles mezclados"
         };
 
         const TIPO_LABELS = {
@@ -1670,7 +1979,7 @@
         }
 
         function pickClientWord() {
-            const pool = selectedLevel === 5
+            const pool = selectedLevel === 4
                 ? WORDS
                 : WORDS.filter(item => item.l === selectedLevel);
 
@@ -2108,114 +2417,112 @@
 
         /* MINIJUEGO 2: CARRERA DE AVES */
         function drawBirdsMinigame(ctx, w, h) {
-            const skyGradient = ctx.createLinearGradient(0, 0, 0, h);
-            skyGradient.addColorStop(0, "#0c102b");
-            skyGradient.addColorStop(1, "#1e1b4b");
-            ctx.fillStyle = skyGradient;
+            ctx.fillStyle = "#0a1024";
             ctx.fillRect(0, 0, w, h);
 
-            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-            for (let i = 0; i < 25; i++) {
-                ctx.fillRect((i * 37) % w, (i * 19) % h, 2, 2);
-            }
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+            ctx.lineWidth = 2;
+            const list = Object.values(players);
+            const count = Math.max(list.length, 1);
+            const laneH = (h - 20) / count;
+            const maxGoal = Math.max(4, Math.ceil(dynamicJarTarget / 2));
 
-            const sortedPlayers = Object.values(players)
-                .sort((a, b) => b.wordsSolved - a.wordsSolved || b.score - a.score)
-                .slice(0, 8);
-            if (sortedPlayers.length === 0) return;
+            ctx.strokeStyle = "#f9d423";
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath(); ctx.moveTo(w - 75, 10); ctx.lineTo(w - 75, h - 10); ctx.stroke();
+            ctx.setLineDash([]);
 
-            const rowHeight = h / sortedPlayers.length;
+            ctx.fillStyle = "#f9d423";
+            ctx.font = "bold 14px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("META", w - 75, 24);
 
-            sortedPlayers.forEach((p, index) => {
-                const y = (index * rowHeight) + (rowHeight / 2);
-                // Avance proporcional (cada palabra completa avanza 65px)
-                const progressX = Math.min(w - 60, 75 + (p.wordsSolved * 65));
+            list.forEach((p, idx) => {
+                const y = 10 + idx * laneH + laneH / 2;
+                ctx.beginPath(); ctx.moveTo(0, 10 + idx * laneH); ctx.lineTo(w, 10 + idx * laneH); ctx.stroke();
 
-                ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
-                ctx.fillRect(40, y - rowHeight / 2 + 4, w - 80, rowHeight - 8);
+                const pct = Math.min(p.wordsSolved / maxGoal, 1);
+                const birdX = 120 + pct * (w - 210);
 
-                ctx.strokeStyle = "rgba(0, 210, 255, 0.3)";
-                ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w - 40, y); ctx.stroke();
-
-                ctx.fillStyle = "#f9d423";
-                ctx.font = "bold 15px sans-serif";
-                ctx.textAlign = "left";
-                ctx.fillText(`${index + 1}º. ${p.name} (${p.wordsSolved} pal.)`, 12, y - 10);
-
-                ctx.fillStyle = "#ec4899";
-                ctx.beginPath();
-                ctx.arc(progressX, y, 20, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.font = "20px sans-serif";
+                ctx.font = "28px sans-serif";
                 ctx.textAlign = "center";
-                ctx.fillText("🐦", progressX, y + 7);
+                ctx.fillText("🐦", birdX, y + 10);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 14px sans-serif";
+                ctx.textAlign = "left";
+                ctx.fillText(`${p.name} (${p.wordsSolved})`, 15, y + 5);
             });
         }
 
         /* MINIJUEGO 3: LLENAR LA JARRA */
         function drawJarMinigame(ctx, w, h) {
-            ctx.fillStyle = "#0a0e1a";
+            ctx.fillStyle = "#080e1f";
             ctx.fillRect(0, 0, w, h);
 
-            const jarW = 165, jarH = 245;
-            const jarX = (w / 2) - (jarW / 2), jarY = h - jarH - 35;
+            const jarW = 200;
+            const jarH = 260;
+            const jarX = w / 2 - jarW / 2;
+            const jarY = h / 2 - jarH / 2 + 12;
 
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 7;
+            ctx.strokeStyle = "#a0aec0";
+            ctx.lineWidth = 6;
             ctx.strokeRect(jarX, jarY, jarW, jarH);
 
-            const fillH = Math.min(1, jarWaterLevel / dynamicJarTarget) * jarH;
+            const ratio = Math.min(jarWaterLevel / Math.max(dynamicJarTarget, 1), 1);
+            const fillH = jarH * ratio;
+            if (fillH > 0) {
+                ctx.fillStyle = "rgba(0, 210, 255, 0.72)";
+                ctx.fillRect(jarX + 3, jarY + jarH - fillH, jarW - 6, fillH - 3);
+            }
 
-            const waterGradient = ctx.createLinearGradient(0, jarY + jarH - fillH, 0, jarY + jarH);
-            waterGradient.addColorStop(0, "#00d2ff");
-            waterGradient.addColorStop(1, "#3b82f6");
-
-            ctx.fillStyle = waterGradient;
-            ctx.fillRect(jarX + 4, jarY + jarH - fillH, jarW - 8, fillH);
-
-            ctx.fillStyle = "#f9d423";
-            ctx.font = "900 23px sans-serif";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 24px sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(`🫙 PALABRAS EN LA JARRA: ${jarWaterLevel} / ${dynamicJarTarget}`, w / 2, 42);
-
-            ctx.fillStyle = "#a0aec0";
-            ctx.font = "600 15px sans-serif";
-            ctx.fillText(`(Meta cooperativa: ${jarTargetPerUser} palabras de 4 pasos por alumno)`, w / 2, 70);
+            ctx.fillText(`META DE LA CLASE: ${jarWaterLevel} / ${dynamicJarTarget} PALABRAS`, w / 2, 42);
         }
 
         /* MINIJUEGO 4: MODO MARATÓN */
         function drawMarathonMinigame(ctx, w, h) {
-            ctx.fillStyle = "#0a0e1a";
+            ctx.fillStyle = "#0a1024";
             ctx.fillRect(0, 0, w, h);
 
-            const sorted = Object.values(players)
-                .sort((a, b) => b.wordsSolved - a.wordsSolved || b.score - a.score)
-                .slice(0, 8);
+            ctx.fillStyle = "#f9d423";
+            ctx.font = "bold 22px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("🏃 CLASIFICACIÓN EN VIVO · MARATÓN DE 4 PASOS", w / 2, 38);
 
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 21px sans-serif";
-            ctx.textAlign = "left";
-            ctx.fillText("🏃 CLASIFICACIÓN MODO MARATÓN (Top 8):", 40, 42);
+            const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+            const maxPts = Math.max(sorted[0]?.score || 20, 20);
 
-            sorted.forEach((p, i) => {
-                ctx.fillStyle = (i === 0) ? "#f9d423" : (i === 1 ? "#e2e8f0" : (i === 2 ? "#f97316" : "#a0aec0"));
-                ctx.font = "bold 18px sans-serif";
-                ctx.fillText(
-                    `${i + 1}º. ${p.name} — ${p.wordsSolved} Palabras (${p.perfectWords} perfectas · ${p.score} pts)`,
-                    40,
-                    90 + (i * 38)
-                );
+            sorted.slice(0, 6).forEach((p, idx) => {
+                const y = 72 + idx * 54;
+                const barW = Math.max((p.score / maxPts) * (w - 310), 12);
+
+                ctx.fillStyle = "#e2e8f0";
+                ctx.font = "bold 16px sans-serif";
+                ctx.textAlign = "left";
+                ctx.fillText(`${idx + 1}. ${p.name}`, 24, y + 20);
+
+                ctx.fillStyle = "#16203c";
+                ctx.fillRect(195, y, w - 315, 30);
+
+                ctx.fillStyle = idx === 0 ? "#f9d423" : "#00d2ff";
+                ctx.fillRect(195, y, barW, 30);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 15px sans-serif";
+                ctx.textAlign = "right";
+                ctx.fillText(`${p.score} pts (${p.wordsSolved} pal.)`, w - 20, y + 20);
             });
         }
 
         /* =========================================================================
-           8. FINALIZACIÓN, PODIO E INFORME PDF
+           8. CIERRE DE PARTIDA, PODIO Y EXPORTACIÓN A PDF
            ========================================================================= */
         function endGame() {
-            clearInterval(timerInterval);
             gameStarted = false;
+            clearInterval(timerInterval);
 
             Object.keys(connections).forEach(id => {
                 if (connections[id].open) {
@@ -2225,99 +2532,98 @@
 
             showScreen('screen-winner');
 
-            const podiumContainer = document.getElementById('podium-display');
-            podiumContainer.innerHTML = '';
+            const podium = document.getElementById('podium-display');
+            podium.innerHTML = '';
+            const subtitle = document.getElementById('winner-subtitle');
 
             const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
-            const top3 = sorted.slice(0, 3);
-
-            const podiumData = [];
-            if (top3[1]) podiumData.push({ p: top3[1], className: 'podium-2', medal: '🥈 2º' });
-            if (top3[0]) podiumData.push({ p: top3[0], className: 'podium-1', medal: '🥇 1º' });
-            if (top3[2]) podiumData.push({ p: top3[2], className: 'podium-3', medal: '🥉 3º' });
-
-            podiumData.forEach(item => {
-                const step = document.createElement('div');
-                step.className = `podium-step ${item.className}`;
-                step.innerHTML = `
-                    <div style="font-size: 1.1rem; margin-bottom: 4px;">${item.p.name}</div>
-                    <div style="font-size: 0.85rem;">${item.p.wordsSolved} pal. (${item.p.score} pts)</div>
-                    <div style="margin-top: 8px;">${item.medal}</div>
-                `;
-                podiumContainer.appendChild(step);
-            });
 
             if (selectedMinigame === 'rope') {
-                const redScore = Object.values(players).filter(p => p.team === 'red').reduce((s, p) => s + p.score, 0);
-                const blueScore = Object.values(players).filter(p => p.team === 'blue').reduce((s, p) => s + p.score, 0);
-                const winnerTeamText = redScore > blueScore
-                    ? "🔴 ¡Victoria del EQUIPO ROJO!"
-                    : (blueScore > redScore ? "🔵 ¡Victoria del EQUIPO AZUL!" : "🤝 ¡Empate técnico entre equipos!");
-                document.getElementById('winner-subtitle').innerText = winnerTeamText;
+                if (ropePosition < -5) {
+                    subtitle.innerText = "🔴 ¡VICTORIA DEL EQUIPO ROJO!";
+                    subtitle.style.color = "#ff3f34";
+                } else if (ropePosition > 5) {
+                    subtitle.innerText = "🔵 ¡VICTORIA DEL EQUIPO AZUL!";
+                    subtitle.style.color = "#00d2ff";
+                } else {
+                    subtitle.innerText = "🤝 ¡EMPATE TÉCNICO EN LA CUERDA!";
+                    subtitle.style.color = "#f9d423";
+                }
+            } else if (selectedMinigame === 'jar') {
+                if (jarWaterLevel >= dynamicJarTarget) {
+                    subtitle.innerText = `🌟 ¡OBJETIVO COOPERATIVO CUMPLIDO (${jarWaterLevel} / ${dynamicJarTarget} palabras)!`;
+                    subtitle.style.color = "#4ade80";
+                } else {
+                    subtitle.innerText = `🫙 Se completaron ${jarWaterLevel} de ${dynamicJarTarget} palabras objetivo.`;
+                    subtitle.style.color = "#00d2ff";
+                }
             } else {
-                document.getElementById('winner-subtitle').innerText = top3[0]
-                    ? `¡Felicidades a ${top3[0].name} por liderar el taller de acentuación!`
-                    : "¡Partida finalizada con éxito!";
+                subtitle.innerText = `🥇 Campeón/a: ${sorted[0]?.name || '—'} (${sorted[0]?.score || 0} pts)`;
+                subtitle.style.color = "#f9d423";
+            }
+
+            if (sorted.length > 0) {
+                const order = [1, 0, 2];
+                const labels = ["2º", "1º", "3º"];
+                const classes = ["podium-2", "podium-1", "podium-3"];
+
+                order.forEach((pIdx, posIdx) => {
+                    if (sorted[pIdx]) {
+                        const p = sorted[pIdx];
+                        const step = document.createElement('div');
+                        step.className = `podium-step ${classes[posIdx]}`;
+                        step.innerHTML = `
+                            <div style="font-size: 1.5rem;">${labels[posIdx]}</div>
+                            <div style="font-size: 0.95rem; margin: 4px 0;">${p.name}</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">${p.score} pts</div>
+                        `;
+                        podium.appendChild(step);
+                    }
+                });
             }
         }
 
         function downloadPDFReport() {
-            try {
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF();
-
-                const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
-
-                doc.setFillColor(15, 23, 42);
-                doc.rect(0, 0, 210, 38, 'F');
-
-                doc.setTextColor(255, 255, 255);
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(18);
-                doc.text("INFORME DE ACENTUACION - ACENTO RUSH OW", 105, 16, { align: "center" });
-
-                doc.setFontSize(10);
-                doc.setFont("helvetica", "normal");
-                doc.text(
-                    `Sala PIN: ${roomPin}  |  Minijuego: ${selectedMinigame.toUpperCase()}  |  ${LEVEL_NAMES[selectedLevel]}`,
-                    105,
-                    27,
-                    { align: "center" }
-                );
-
-                const tableBody = sorted.map((p, index) => {
-                    const totalSteps = (p.wordsSolved * 4) + p.stepErrors;
-                    const precision = totalSteps > 0
-                        ? (((p.wordsSolved * 4) / totalSteps) * 100).toFixed(1) + "%"
-                        : "0%";
-                    return [
-                        `#${index + 1}`,
-                        p.name,
-                        p.wordsSolved,
-                        p.perfectWords,
-                        p.stepErrors,
-                        precision,
-                        `${p.score} pts`
-                    ];
-                });
-
-                doc.autoTable({
-                    startY: 46,
-                    head: [['Pos.', 'Alumno', 'Palabras (4 pasos)', 'Sin fallos', 'Errores en pasos', 'Precisión', 'Puntos']],
-                    body: tableBody,
-                    theme: 'striped',
-                    headStyles: { fillColor: [79, 70, 229], textColor: 255, fontStyle: 'bold' },
-                    styles: { fontSize: 9.5, halign: 'center' },
-                    columnStyles: {
-                        1: { halign: 'left' }
-                    }
-                });
-
-                doc.save(`Informe_AcentoRushOW_PIN_${roomPin}.pdf`);
-            } catch (error) {
-                console.error("Error generando PDF:", error);
-                alert("Ocurrió un error generando el PDF. Asegúrate de tener conexión a internet.");
+            if (!window.jspdf) {
+                alert("Error cargando librería PDF.");
+                return;
             }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(18);
+            doc.setTextColor(40, 40, 120);
+            doc.text("INFORME DE EVALUACIÓN - ACENTO RUSH OW", 14, 20);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(11);
+            doc.setTextColor(60, 60, 60);
+            doc.text(`Fecha: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`, 14, 28);
+            doc.text(`Minijuego: ${getMinigameName(selectedMinigame)}`, 14, 34);
+            doc.text(`Nivel ortográfico: ${LEVEL_NAMES[selectedLevel]}`, 14, 40);
+            doc.text(`Total de palabras resueltas en clase: ${totalClassWords}`, 14, 46);
+
+            const sortedPlayers = Object.values(players).sort((a, b) => b.score - a.score);
+            const tableData = sortedPlayers.map((p, i) => [
+                i + 1,
+                p.name,
+                selectedMinigame === 'rope' ? (p.team === 'red' ? 'Rojo' : 'Azul') : 'Individual',
+                p.wordsSolved,
+                p.perfectWords,
+                p.stepErrors,
+                p.score
+            ]);
+
+            doc.autoTable({
+                startY: 54,
+                head: [['#', 'Alumno/a', 'Bando/Modo', 'Palabras', 'Sin fallos', 'Errores paso', 'Puntos']],
+                body: tableData,
+                theme: 'grid',
+                headStyles: { fillColor: [99, 102, 241] }
+            });
+
+            doc.save(`Informe_AcentoRush_${roomPin || 'Aula'}.pdf`);
         }
     </script>
 </body>
