@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El fantasma del profesor de matemáticas - Lectura y Evaluación Interactiva</title>
+    <style>
+        /* PALETA DE COLORES INSPIRADA EN EL MISTERIO DEL INTERNADO Y LAS MATEMÁTICAS */
+        :root {
+            --morado-principal: #6d28d9;
+            --morado-oscuro: #4c1d95;
+            --lila: #7c3aed;
+            --naranja: #d97706;
+            --verde: #10b981;
+            --verde-oscuro: #059669;
+            --rojo: #ef4444;
+            --amarillo: #facc15;
+            --fondo: #1e1b4b;
+            --texto: #1e293b;
+            --sombra: 0 10px 25px rgba(109, 40, 217, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #312e81 0%, #6d28d9 45%, #f5f3ff 100%);
+            color: var(--texto);
+            padding: 20px 10px 50px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* CABECERA ILUSTRADA */
+        header {
+            background: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #0d9488 100%);
+            color: white;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 24px;
+            box-shadow: var(--sombra);
+            width: 100%;
+            max-width: 960px;
+            margin-bottom: 22px;
+            border: 4px solid rgba(250, 204, 21, 0.85);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.08rem;
+            margin-top: 6px;
+            opacity: 0.96;
+            font-weight: 500;
+        }
+
+        /* BARRA DE PESTAÑAS */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 22px;
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--texto);
+            border: 2px solid #cbd5e1;
+            padding: 11px 15px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--morado-principal);
+            color: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--morado-principal);
+            color: white;
+            border-color: var(--morado-oscuro);
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.35);
+        }
+
+        .tab-btn.btn-eval {
+            background: #fef9c3;
+            border-color: var(--amarillo);
+            color: #92400e;
+        }
+
+        .tab-btn.btn-eval.active {
+            background: var(--naranja);
+            color: white;
+            border-color: #b45309;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            background: white;
+            border-radius: 26px;
+            box-shadow: var(--sombra);
+            padding: clamp(20px, 4vw, 38px);
+            width: 100%;
+            max-width: 960px;
+            border-top: 10px solid var(--morado-principal);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.28s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--morado-oscuro);
+            font-size: 1.55rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-desc {
+            margin-bottom: 20px;
+            color: #475569;
+            line-height: 1.55;
+            font-size: 1rem;
+        }
+
+        /* SECCIÓN 1: LECTURA Y RECORDATORIO */
+        .resumen-card {
+            background: #f5f3ff;
+            border-left: 6px solid var(--morado-principal);
+            padding: 22px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 24px;
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+
+        .resumen-card h3 {
+            color: var(--morado-oscuro);
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        .resumen-card p + p {
+            margin-top: 12px;
+        }
+
+        .puntos-clave {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 700px) {
+            .puntos-clave {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .puntos-clave li {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .puntos-clave strong {
+            color: var(--morado-principal);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.08rem;
+        }
+
+        /* SECCIÓN 2: TEST */
+        .cat-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .cat-badge.inf {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .cat-badge.ref {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .q-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--texto);
+        }
+
+        .opts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .opt-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 13px 16px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: var(--texto);
+        }
+
+        .opt-btn:hover {
+            background: #f5f3ff;
+            border-color: var(--morado-principal);
+        }
+
+        .opt-btn.selected {
+            background: #ede9fe;
+            border-color: var(--morado-principal);
+            color: #4c1d95;
+            font-weight: 700;
+        }
+
+        /* SECCIÓN 3: SOPA DE LETRAS */
+        .sopa-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            max-width: 430px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .celda {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.18s;
+        }
+
+        .celda:hover {
+            border-color: var(--morado-principal);
+            background: #f5f3ff;
+        }
+
+        .celda.marcada {
+            background: var(--amarillo);
+            color: #713f12;
+            border-color: #eab308;
+            transform: scale(1.05);
+        }
+
+        .celda.encontrada {
+            background: var(--verde);
+            color: white;
+            border-color: var(--verde-oscuro);
+        }
+
+        .palabras-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-tag {
+            background: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #475569;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s;
+        }
+
+        .word-tag.found {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+            text-decoration: line-through;
+        }
+
+        /* SECCIÓN 4: CRUCIGRAMA (12x12 TOTALMENTE CONECTADO Y LIMPIO) */
+        .crossword-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (min-width: 860px) {
+            .crossword-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+        }
+
+        .cw-board-wrap {
+            width: 100%;
+            max-width: 470px;
+            margin: 0 auto;
+        }
+
+        #cw-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3px;
+            background: #1e293b;
+            padding: 8px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+        }
+
+        .cw-cell-empty {
+            aspect-ratio: 1;
+            background: #0f172a;
+            border-radius: 5px;
+        }
+
+        .cw-cell-box {
+            position: relative;
+            aspect-ratio: 1;
+            background: #ffffff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .cw-num {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            color: var(--morado-oscuro);
+            line-height: 1;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cw-input {
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            text-align: center;
+            font-size: clamp(0.85rem, 2.1vw, 1.12rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--texto);
+            background: transparent;
+            outline: none;
+            padding-top: 4px;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .cw-input:focus {
+            border-color: var(--morado-principal);
+            background: #f5f3ff;
+        }
+
+        .cw-input.cw-active-word {
+            background: #ede9fe;
+        }
+
+        .cw-input.cw-ok {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #22c55e;
+        }
+
+        .cw-input.cw-err {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #ef4444;
+        }
+
+        .cw-clues {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cw-clue-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .cw-clue-card h3 {
+            font-size: 1.05rem;
+            color: var(--morado-principal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cw-clue-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.94rem;
+            line-height: 1.45;
+        }
+
+        .cw-clue-list li {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cw-clue-list li:hover,
+        .cw-clue-list li.active-clue {
+            border-color: var(--morado-principal);
+            background: #f5f3ff;
+        }
+
+        .cw-dir-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--morado-oscuro);
+            background: #ede9fe;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .cw-status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* SECCIÓN 5: GRAMÁTICA */
+        .gram-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .gram-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .gram-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .gram-word-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--morado-principal);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .gram-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gram-choice-btn {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gram-choice-btn:hover {
+            border-color: #94a3b8;
+        }
+
+        .gram-choice-btn.selected-sustantivo {
+            background: #6d28d9;
+            color: white;
+            border-color: #4c1d95;
+        }
+
+        .gram-choice-btn.selected-verbo {
+            background: #d97706;
+            color: white;
+            border-color: #b45309;
+        }
+
+        .gram-choice-btn.selected-adjetivo {
+            background: #0ea5e9;
+            color: white;
+            border-color: #0284c7;
+        }
+
+        /* SECCIÓN 6: ORDENAR ORACIONES */
+        .box-oracion {
+            min-height: 82px;
+            border: 3px dashed var(--morado-principal);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            background: #f5f3ff;
+        }
+
+        .palabras-oracion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .chip-palabra {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #cbd5e1;
+            font-size: 1.05rem;
+            transition: all 0.18s;
+            color: var(--texto);
+        }
+
+        .chip-palabra:hover {
+            border-color: var(--morado-principal);
+            background: #f5f3ff;
+        }
+
+        .chip-palabra.usada {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* SECCIÓN 7: TALLER DE ESCRITURA */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--texto);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            line-height: 1.5;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--morado-principal);
+        }
+
+        /* BOTONES GLOBALES */
+        .btn-action {
+            background: var(--morado-principal);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);
+        }
+
+        .btn-action:hover {
+            background: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-center-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        /* SECCIÓN 8: RESULTADOS Y PDF */
+        .eval-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .eval-score {
+            text-align: center;
+            margin: 18px 0;
+            padding: 22px;
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+        }
+
+        .eval-score .score-val {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--verde-oscuro);
+        }
+
+        .feedback-details {
+            margin-top: 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feedback-item {
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-item.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .feedback-item.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-retry-item {
+            background: white;
+            border: 1.5px solid #991b1b;
+            color: #991b1b;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-retry-item:hover {
+            background: #991b1b;
+            color: white;
+        }
+
+        /* IMPRESIÓN / PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            header, .tabs, .btn-action, .btn-retry-item, .no-print {
+                display: none !important;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .section {
+                display: none !important;
+            }
+            #sec-eval {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>👻 El fantasma del profesor de matemáticas</h1>
+        <p>Brian Bones · Colección Club de Empollones (Loqueleo) · Lectura y Evaluación Interactiva</p>
+    </header>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS -->
+    <nav class="tabs" aria-label="Actividades educativas">
+        <button class="tab-btn active" onclick="showTab('sec-lectura', this)">📖 Lectura</button>
+        <button class="tab-btn" onclick="showTab('sec-test', this)">📝 Test (15 Preguntas)</button>
+        <button class="tab-btn" onclick="showTab('sec-sopa', this)">🔍 Sopa de Letras</button>
+        <button class="tab-btn" onclick="showTab('sec-crucigrama', this)">✏️ Crucigrama (8 Palabras)</button>
+        <button class="tab-btn" onclick="showTab('sec-gramatica', this)">🅰️ Tipos de Palabras</button>
+        <button class="tab-btn" onclick="showTab('sec-ordenar', this)">🧩 Ordena Oraciones</button>
+        <button class="tab-btn" onclick="showTab('sec-escritura', this)">✍️ Taller de Escritura</button>
+        <button class="tab-btn btn-eval" onclick="showTab('sec-eval', this)">📊 Resultados y PDF</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- 1. LECTURA -->
+        <section id="sec-lectura" class="section active">
+            <h2>👻 El fantasma del profesor de matemáticas</h2>
+            <p class="subtitle-desc">Repasa el argumento completo de esta aventura del <strong>Club de Empollones</strong> antes de resolver el cuestionario y los juegos de palabras.</p>
+
+            <div class="resumen-card">
+                <p><strong>Ulises Fax</strong> es ingresado en el internado <strong>Wallaby</strong> porque sus padres tienen que viajar a China por trabajo. Nada más llegar a su nueva escuela, se entera de dos cosas inquietantes: hay un profesor de matemáticas muy malo y estricto llamado <strong>G17-A22</strong> (un curioso juego de palabras con las letras del abecedario que significa <strong>GUAY</strong>)y, además, se dice que un <strong>fantasma</strong> ronda por los pasillos.</p>
+
+                <h3>Un plan oscuro en el internado</h3>
+                <p>El director de Wallaby es un hombre <strong>ingenuo y enamoradizo</strong>, algo que aprovecha <strong>Malkovic</strong>, la directora de una escuela rival. Mientras tanto, el profesor G17-A22 se dedica a <strong>golpear las puertas por la noche</strong> para sembrar el miedo entre la comunidad escolar y lograr que los alumnos abandonen Wallaby. Poco después, <strong>María Mendoza</strong> muestra a los chicos un periódico con un anuncio en el que Malkovic intenta captar a los exalumnos que se marchan del internado.</p>
+
+                <h3>La investigación del Club de los Empollones</h3>
+                <p>Ante esta situación crítica, entra en acción el <strong>Club de los Empollones</strong>, un grupo de niños muy inteligentes. <strong>Ulises Fax</strong> es aceptado en el club porque demuestra ser un chico <strong>valiente y sensato</strong>, aportando mucho al trabajo en equipo. Juntos investigan si el supuesto espectro corresponde al antiguo profesor de matemáticas, <strong>Fiódor Stokowsky</strong>.</p>
+
+                <h3>La verdad tras el misterio</h3>
+                <p>Tras una importante investigación, los empollones descubren la verdad: <strong>el fantasma no existía realmente</strong>. La directora Malkovic y el profesor G17-A22 eran dos <strong>corruptos confabulados</strong> para dejar sin alumnos a la escuela de Wallaby. Gracias a su ingenio y trabajo en equipo, los miembros del Club de los Empollones resuelven el enigma y <strong>se convierten en héroes</strong> al final de la historia.</p>
+            </div>
+
+            <ul class="puntos-clave">
+                <li>
+                    <strong>🎒 Ulises Fax:</strong>
+                    Llega internado a Wallaby porque sus padres viajan a China por trabajo. Es valiente, sensato y entra en el Club de los Empollones.
+                </li>
+                <li>
+                    <strong>🔢 G17-A22 (GUAY):</strong>
+                    El temido profesor de matemáticas que golpea las puertas por la noche para asustar a los alumnos.
+                </li>
+                <li>
+                    <strong>👻 El falso fantasma:</strong>
+                    Todos creían que era el espíritu del antiguo profesor Fiódor Stokowsky, pero en realidad era Malkovic disfrazada.
+                </li>
+                <li>
+                    <strong>🏆 El Club de los Empollones:</strong>
+                    Grupo de niños muy inteligentes que trabaja en equipo, destapa la estafa y salva la escuela Wallaby.
+                </li>
+            </ul>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-test', 1)">¡Comenzar las Actividades! 🚀</button>
+            </div>
+        </section>
+
+        <!-- 2. TEST (15 PREGUNTAS EXACTAS DEL CUESTIONARIO DEL LIBRO) -->
+        <section id="sec-test" class="section">
+            <h2>📝 Comprensión Lectora: Test del Libro (15 Preguntas)</h2>
+            <p class="subtitle-desc">Responde a las 15 preguntas sobre <em>El fantasma del profesor de matemáticas</em>. Lee bien cada opción antes de elegir:</p>
+            <div id="quiz-container"></div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-sopa', 2)">Siguiente: Sopa de Letras 🔍</button>
+            </div>
+        </section>
+
+        <!-- 3. SOPA DE LETRAS INTERACTIVA -->
+        <section id="sec-sopa" class="section">
+            <h2>🔍 Sopa de Letras de Wallaby</h2>
+            <p class="subtitle-desc">Haz clic en las letras para encontrar las 6 palabras clave de la novela. Si te equivocas, vuelve a pulsar la casilla para desmarcarla:</p>
+            <div class="sopa-wrapper">
+                <div class="palabras-lista">
+                    <span class="word-tag" id="p-ULISES">ULISES</span>
+                    <span class="word-tag" id="p-WALLABY">WALLABY</span>
+                    <span class="word-tag" id="p-FANTASMA">FANTASMA</span>
+                    <span class="word-tag" id="p-MALKOVIC">MALKOVIC</span>
+                    <span class="word-tag" id="p-HEROES">HEROES</span>
+                    <span class="word-tag" id="p-ENIGMA">ENIGMA</span>
+                </div>
+                <div id="sopa-grid"></div>
+            </div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-crucigrama', 3)">Siguiente: Crucigrama ✏️</button>
+            </div>
+        </section>
+
+        <!-- 4. CRUCIGRAMA INTERACTIVO (12x12) - 8 PALABRAS DEL LIBRO -->
+        <section id="sec-crucigrama" class="section">
+            <h2>✏️ Crucigrama del Club de Empollones (8 Palabras)</h2>
+            <p class="subtitle-desc">Escribe una letra en cada casilla siguiendo las pistas del libro. Si haces clic dos veces en una casilla de cruce, cambiarás entre horizontal y vertical:</p>
+
+            <div class="crossword-layout">
+                <div class="cw-board-wrap">
+                    <div id="cw-grid" aria-label="Cuadrícula del crucigrama"></div>
+                    <div style="text-align: center;">
+                        <span id="cw-dir-indicator" class="cw-dir-badge">Dirección activa: ➡️ Horizontal</span>
+                    </div>
+                    <div id="cw-status" class="cw-status-msg"></div>
+                    <div class="btn-center-wrap" style="margin-top: 16px;">
+                        <button class="btn-action" style="background: var(--verde); padding: 11px 20px; font-size: 0.95rem;" onclick="comprobarCrucigrama()">✅ Comprobar Crucigrama</button>
+                        <button class="btn-action" style="background: #64748b; padding: 11px 20px; font-size: 0.95rem;" onclick="limpiarCrucigrama()">🗑️ Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="cw-clues">
+                    <div class="cw-clue-card">
+                        <h3>➡️ Horizontales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-3-H" onclick="focusWord(3, 'H')"><strong>3.</strong> Nombre real que se esconde tras el código G17-A22 (4 letras).</li>
+                            <li id="clue-7-H" onclick="focusWord(7, 'H')"><strong>7.</strong> País al que viajan los padres de Ulises por trabajo (5 letras).</li>
+                            <li id="clue-8-H" onclick="focusWord(8, 'H')"><strong>8.</strong> Directora de la escuela rival que se disfrazaba de fantasma (8 letras).</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-clue-card">
+                        <h3>⬇️ Verticales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-1-V" onclick="focusWord(1, 'V')"><strong>1.</strong> Apellido del protagonista, Ulises ... (3 letras).</li>
+                            <li id="clue-2-V" onclick="focusWord(2, 'V')"><strong>2.</strong> Nombre de pila del antiguo profesor de matemáticas Stokowsky (6 letras).</li>
+                            <li id="clue-4-V" onclick="focusWord(4, 'V')"><strong>4.</strong> Lo que golpeaba G17-A22 por la noche para asustar a los alumnos (7 letras).</li>
+                            <li id="clue-5-V" onclick="focusWord(5, 'V')"><strong>5.</strong> Nombre de la escuela internado donde estudia Ulises (7 letras).</li>
+                            <li id="clue-6-V" onclick="focusWord(6, 'V')"><strong>6.</strong> Emoción que intentan sembrar en la comunidad escolar de Wallaby (5 letras).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-gramatica', 4)">Siguiente: Tipos de Palabras 🅰️</button>
+            </div>
+        </section>
+
+        <!-- 5. GRAMÁTICA -->
+        <section id="sec-gramatica" class="section">
+            <h2>🅰️ Clasifica cada Palabra</h2>
+            <p class="subtitle-desc">Selecciona si cada palabra extraída de la historia es un <strong>Sustantivo</strong>, un <strong>Verbo</strong> o un <strong>Adjetivo</strong>:</p>
+
+            <div class="gram-list" id="gram-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-ordenar', 5)">Siguiente: Ordena Oraciones 🧩</button>
+            </div>
+        </section>
+
+        <!-- 6. ORDENAR ORACIONES -->
+        <section id="sec-ordenar" class="section">
+            <h2>🧩 Ordena la Oración</h2>
+            <p class="subtitle-desc">Construye frases clave de la historia pulsando sobre las fichas desordenadas en el orden correcto:</p>
+
+            <div style="text-align: center; font-weight: 800; color: var(--morado-oscuro); margin-bottom: 14px; font-size: 1.1rem;">
+                Frase <span id="ord-current-idx">1</span> de 6
+            </div>
+
+            <div class="box-oracion" id="drop-oracion"></div>
+            <div class="palabras-oracion" id="words-oracion"></div>
+
+            <div class="btn-center-wrap" style="margin-top: 18px;">
+                <button class="btn-action" style="background: var(--rojo);" onclick="clearOracion()">🗑️ Borrar y rehacer</button>
+                <button class="btn-action" style="background: var(--verde);" id="btn-next-ord" onclick="nextOracion()">Siguiente Frase ⏭️</button>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-escritura', 6)">Siguiente: Taller de Escritura ✍️</button>
+            </div>
+        </section>
+
+        <!-- 7. TALLER DE ESCRITURA -->
+        <section id="sec-escritura" class="section">
+            <h2>✍️ Taller de Escritura y Opinión Lectora</h2>
+            <p class="subtitle-desc">Completa tus datos y escribe tus respuestas sobre <em>El fantasma del profesor de matemáticas</em>:</p>
+
+            <div class="form-group">
+                <label for="alumno-nombre">👤 Nombre y Apellidos:</label>
+                <input type="text" id="alumno-nombre" class="form-control" placeholder="Escribe tu nombre y apellidos aquí...">
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-historia">📖 1. Resumen del misterio de Wallaby:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    Explica con tus propias palabras por qué había un supuesto fantasma en la escuela Wallaby, quién estaba detrás del plan y cómo lograron descubrirlo los empollones.
+                </p>
+                <textarea id="alumno-texto-historia" class="form-control" rows="5" placeholder="Escribe aquí tu resumen de la historia..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-ods">🌟 2. El valor del trabajo en equipo y la valentía:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    ¿Por qué crees que Ulises Fax y el Club de los Empollones tuvieron éxito frente a G17-A22 y Malkovic? Explica qué cualidades demostraron y cuál es tu personaje favorito.
+                </p>
+                <textarea id="alumno-texto-ods" class="form-control" rows="5" placeholder="Escribe aquí tu reflexión sobre los personajes..."></textarea>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--naranja);">🏆 Finalizar y Ver Resultados</button>
+            </div>
+        </section>
+
+        <!-- 8. RESULTADOS Y PDF -->
+        <section id="sec-eval" class="section">
+            <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--verde);">🔄 Actualizar Evaluación</button>
+            </div>
+
+            <h2>📊 Ficha de Autoevaluación Global</h2>
+            <p class="subtitle-desc">Comprueba tus aciertos y usa los botones rojos si necesitas volver atrás para corregir:</p>
+
+            <div class="eval-card" id="eval-print-area">
+                <div style="text-align: center; margin-bottom: 14px;">
+                    <h3 style="color: var(--morado-oscuro); font-size: 1.3rem;">Informe de Lectura: El fantasma del profesor de matemáticas</h3>
+                    <p style="margin-top: 6px;"><strong>Estudiante:</strong> <span id="rep-nombre">(No especificado)</span></p>
+                </div>
+
+                <div class="eval-score">
+                    <div style="font-weight: 700; color: #166534;">Puntuación Total Consolidada</div>
+                    <div class="score-val"><span id="rep-nota">0.0</span> <small style="font-size: 1.25rem; color: #64748b;">/ 10</small></div>
+                    <div id="rep-insignia" style="margin-top: 6px; font-weight: 800; color: var(--morado-principal);"></div>
+                </div>
+
+                <div class="feedback-details" id="feedback-container">
+                    <p style="text-align: center; color: #64748b;">Pulsa el botón superior para generar tu informe de corrección.</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <strong>📖 1. Resumen del misterio de Wallaby:</strong>
+                    <div id="rep-redaccion-historia" style="margin-top: 8px; margin-bottom: 16px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+
+                    <strong>🌟 2. Reflexión sobre el trabajo en equipo y los personajes:</strong>
+                    <div id="rep-redaccion-ods" style="margin-top: 8px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap no-print">
+                <button class="btn-action" onclick="window.print();" style="background: var(--naranja);">🖨️ Descargar e Imprimir Evaluación en PDF</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           NAVEGACIÓN ENTRE PESTAÑAS
+           ========================================================= */
+        function showTab(id, btnEl) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const btns = document.querySelectorAll('.tab-btn');
+                const tabsMap = {
+                    'sec-lectura': 0,
+                    'sec-test': 1,
+                    'sec-sopa': 2,
+                    'sec-crucigrama': 3,
+                    'sec-gramatica': 4,
+                    'sec-ordenar': 5,
+                    'sec-escritura': 6,
+                    'sec-eval': 7
+                };
+                if (tabsMap[id] !== undefined && btns[tabsMap[id]]) {
+                    btns[tabsMap[id]].classList.add('active');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToTab(id, idx) {
+            const btns = document.querySelectorAll('.tab-btn');
+            showTab(id, btns[idx]);
+        }
+
+        /* =========================================================
+           1. TEST DE COMPRENSIÓN LECTORA (15 PREGUNTAS DEL LIBRO)
+           ========================================================= */
+        const preguntas = [
+            {
+                cat: "Inicio de la historia", cls: "",
+                q: "1. ¿Por qué Ulises es internado en Wallaby?",
+                opts: [
+                    "a) Porque sus padres se van de vacaciones.",
+                    "b) Porque sus padres se van a China por trabajo.",
+                    "c) Porque sus padres no quieren que viva con ellos.",
+                    "d) Porque ganó una beca para estudiar en Wallaby."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Inicio de la historia", cls: "",
+                q: "2. ¿De qué se entera Ulises en cuanto llega a Wallaby?",
+                opts: [
+                    "a) De que el señor Wallaby está enamorado de Malkovic.",
+                    "b) De que hay un profesor de matemáticas muy malo.",
+                    "c) De que hay un profesor de matemáticas muy malo y, además, un fantasma.",
+                    "d) De que la escuela de Malkovic está buscando alumnos talentosos."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Personajes", cls: "",
+                q: "3. ¿Quiénes son los empollones?",
+                opts: [
+                    "a) Un grupo de alumnos con mala conducta.",
+                    "b) Un grupo de niños muy inteligentes.",
+                    "c) Un grupo de niños que juegan muy bien al fútbol.",
+                    "d) Un grupo de estudiantes que practican magia."
+                ],
+                ans: 1
+            },
+            {
+                cat: "El misterio", cls: "inf",
+                q: "4. ¿Cómo asusta G17-A22 a los alumnos para que se vayan de Wallaby?",
+                opts: [
+                    "a) Los suspende en los exámenes.",
+                    "b) Les golpea las puertas por la noche.",
+                    "c) Les cuenta historias de terror.",
+                    "d) Organiza una serie de pruebas deportivas."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Personajes", cls: "",
+                q: "5. ¿Qué características tenía el director de Wallaby?",
+                opts: [
+                    "a) Era estafador y corrupto.",
+                    "b) Era antipático y malhumorado.",
+                    "c) Era ingenuo y enamoradizo.",
+                    "d) Era ingenioso y altruista."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Pistas", cls: "inf",
+                q: "6. ¿Qué les muestra María Mendoza a los empollones?",
+                opts: [
+                    "a) Una torta sabrosísima que había cocinado.",
+                    "b) Un periódico con un anuncio de Malkovic para captar exalumnos de Wallaby.",
+                    "c) Una foto vieja del exprofesor de matemáticas.",
+                    "d) Un mapa secreto de la escuela de Malkovic."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Personajes", cls: "",
+                q: "7. ¿Quién era Fiódor Stokowsky?",
+                opts: [
+                    "a) El antiguo profesor de matemáticas.",
+                    "b) Un integrante del Club de los Empollones.",
+                    "c) El antiguo director de Wallaby.",
+                    "d) Un famoso detective."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Resolución", cls: "inf",
+                q: "8. ¿Qué descubrieron los empollones después de una importante investigación?",
+                opts: [
+                    "a) Que G17 estaba confabulado con el espíritu del anterior profesor de matemáticas.",
+                    "b) Que G17 estaba confabulado con Malkovic y que ambos eran corruptos.",
+                    "c) Que G17 se disfrazaba de fantasma todas las noches.",
+                    "d) Que G17 planeaba mejorar la calidad de la enseñanza en Wallaby."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Resolución", cls: "inf",
+                q: "9. ¿Existía realmente el fantasma del profesor de matemáticas?",
+                opts: [
+                    "a) No, era Malkovic disfrazada.",
+                    "b) Sí, era un espíritu vengativo.",
+                    "c) No, era un efecto óptico.",
+                    "d) Sí, era una ilusión creada por los empollones."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Personajes", cls: "ref",
+                q: "10. ¿Por qué Ulises Fax es aceptado en el Club de los Empollones?",
+                opts: [
+                    "a) Porque es valiente y sensato.",
+                    "b) Porque es un empollón como todos ellos.",
+                    "c) Porque logró sacar una nota digna en su última evaluación.",
+                    "d) Porque demostró ser un gran líder durante la investigación."
+                ],
+                ans: 0
+            },
+            {
+                cat: "El misterio", cls: "inf",
+                q: "11. ¿Cuál es el plan del profesor G17-A22 y la directora de Malkovic para dejar sin alumnos a la escuela de Wallaby?",
+                opts: [
+                    "a) Organizar una fiesta de Halloween.",
+                    "b) Sembrar el miedo entre la comunidad escolar de Wallaby.",
+                    "c) Ofrecer becas para los estudiantes de Wallaby.",
+                    "d) Invitar a los alumnos de Wallaby a visitar Malkovic."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Personajes", cls: "ref",
+                q: "12. ¿Cuál es el papel de Ulises Fax en la resolución del misterio del fantasma?",
+                opts: [
+                    "a) Es el principal sospechoso.",
+                    "b) Contribuye con su valentía y sensatez al trabajo en equipo.",
+                    "c) No participa en la investigación.",
+                    "d) Es el responsable de crear el fantasma."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Trabajo en equipo", cls: "ref",
+                q: "13. ¿Qué función cumple el Club de los Empollones durante la situación crítica en Wallaby?",
+                opts: [
+                    "a) Organizan una protesta.",
+                    "b) Realizan un trabajo en equipo para resolver el enigma del fantasma.",
+                    "c) Se esconden y esperan a que el problema se resuelva solo.",
+                    "d) No tienen ninguna función específica."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Desenlace", cls: "ref",
+                q: "14. ¿Qué sucede con el Club de los Empollones al final de la historia?",
+                opts: [
+                    "a) Se disuelve debido a diferencias irreconciliables entre sus miembros.",
+                    "b) Son expulsados de la escuela por causar problemas.",
+                    "c) Se convierten en héroes al resolver el misterio del fantasma.",
+                    "d) Deciden abandonar la investigación y dedicarse a otras actividades."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Curiosidades", cls: "inf",
+                q: "15. ¿Por qué se hacía llamar G22-A26?",
+                opts: [
+                    "a) Porque le gustaba llamarse así.",
+                    "b) Porque era un juego de palabras y su nombre era GUAY.",
+                    "c) Porque se llamaba realmente así.",
+                    "d) Porque desde pequeño sus amigos le llamaban así."
+                ],
+                ans: 1
+            }
+        ];
+
+        let userAnswersTest = Array(15).fill(null);
+
+        function renderTest() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+            preguntas.forEach((p, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "q-card";
+                card.innerHTML = `
+                    <span class="cat-badge ${p.cls}">${p.cat}</span>
+                    <div class="q-title">${p.q}</div>
+                `;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "opts-grid";
+
+                p.opts.forEach((o, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `opt-btn ${userAnswersTest[qIdx] === oIdx ? 'selected' : ''}`;
+                    btn.innerText = o;
+                    btn.onclick = () => {
+                        if (userAnswersTest[qIdx] === oIdx) {
+                            userAnswersTest[qIdx] = null;
+                            btn.classList.remove('selected');
+                        } else {
+                            userAnswersTest[qIdx] = oIdx;
+                            Array.from(optsDiv.children).forEach(c => c.classList.remove('selected'));
+                            btn.classList.add('selected');
+                        }
+                    };
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(optsDiv);
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           2. SOPA DE LETRAS INTERACTIVA (SIN COLISIONES ENTRE PALABRAS)
+           ========================================================= */
+        const palabrasSopa = ["ULISES", "WALLABY", "FANTASMA", "MALKOVIC", "HEROES", "ENIGMA"];
+        const filasSopa = 10, colsSopa = 10;
+        let tableroSopa = Array(filasSopa).fill().map(() => Array(colsSopa).fill(''));
+        let coordenadasPalabras = {};
+        let palabrasEncontradasSopa = new Set();
+
+        function generarSopa() {
+            const posiciones = [
+                { word: "ULISES",   r: 0, c: 1, vert: false },
+                { word: "WALLABY",  r: 2, c: 0, vert: false },
+                { word: "FANTASMA", r: 4, c: 1, vert: false },
+                { word: "MALKOVIC", r: 6, c: 0, vert: false },
+                { word: "HEROES",   r: 1, c: 9, vert: true  },
+                { word: "ENIGMA",   r: 9, c: 2, vert: false }
+            ];
+
+            posiciones.forEach(p => {
+                coordenadasPalabras[p.word] = [];
+                for (let i = 0; i < p.word.length; i++) {
+                    const rr = p.r + (p.vert ? i : 0);
+                    const cc = p.c + (p.vert ? 0 : i);
+                    tableroSopa[rr][cc] = p.word[i];
+                    coordenadasPalabras[p.word].push(`${rr}-${cc}`);
+                }
+            });
+
+            const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+            const sopaGrid = document.getElementById('sopa-grid');
+            sopaGrid.innerHTML = "";
+
+            for (let r = 0; r < filasSopa; r++) {
+                for (let c = 0; c < colsSopa; c++) {
+                    if (tableroSopa[r][c] === '') {
+                        tableroSopa[r][c] = letras[Math.floor(Math.random() * letras.length)];
+                    }
+                    const celda = document.createElement('div');
+                    celda.className = 'celda';
+                    celda.dataset.coord = `${r}-${c}`;
+                    celda.innerText = tableroSopa[r][c];
+                    celda.onclick = function () {
+                        if (this.classList.contains('encontrada')) return;
+                        this.classList.toggle('marcada');
+                        chequearSopa();
+                    };
+                    sopaGrid.appendChild(celda);
+                }
+            }
+        }
+
+        function chequearSopa() {
+            const marcadasSet = new Set();
+            document.querySelectorAll('.celda.marcada').forEach(m => {
+                marcadasSet.add(m.dataset.coord);
+            });
+
+            palabrasSopa.forEach(pal => {
+                if (palabrasEncontradasSopa.has(pal)) return;
+                const coords = coordenadasPalabras[pal];
+                const todasMarcadas = coords.every(coord => marcadasSet.has(coord));
+                if (todasMarcadas) {
+                    palabrasEncontradasSopa.add(pal);
+                    const tagEl = document.getElementById("p-" + pal);
+                    if (tagEl) tagEl.classList.add('found');
+
+                    coords.forEach(coord => {
+                        const cellEl = document.querySelector(`.celda[data-coord="${coord}"]`);
+                        if (cellEl) {
+                            cellEl.classList.remove('marcada');
+                            cellEl.classList.add('encontrada');
+                        }
+                    });
+                }
+            });
+        }
+
+        /* =========================================================
+           3. CRUCIGRAMA INTERACTIVO (12x12) - 100% CONECTADO Y LIMPIO
+           ========================================================= */
+        const crosswordWords = [
+            { num: 1, dir: 'V', word: 'FAX',      r: 0,  c: 4 },
+            { num: 2, dir: 'V', word: 'FIODOR',   r: 1,  c: 2 },
+            { num: 3, dir: 'H', word: 'GUAY',     r: 2,  c: 1 },
+            { num: 4, dir: 'V', word: 'PUERTAS',  r: 3,  c: 6 },
+            { num: 5, dir: 'V', word: 'WALLABY',  r: 3,  c: 8 },
+            { num: 6, dir: 'V', word: 'MIEDO',    r: 6,  c: 3 },
+            { num: 7, dir: 'H', word: 'CHINA',    r: 6,  c: 5 },
+            { num: 8, dir: 'H', word: 'MALKOVIC', r: 10, c: 0 }
+        ];
+
+        const cwRows = 12;
+        const cwCols = 12;
+        let cwSolutionMap = {};
+        let cwCurrentDir = 'H';
+        let cwLastClickedKey = null;
+
+        function updateCwDirectionUI(r, c) {
+            const indicator = document.getElementById('cw-dir-indicator');
+            if (indicator) {
+                indicator.textContent = cwCurrentDir === 'H'
+                    ? 'Dirección activa: ➡️ Horizontal'
+                    : 'Dirección activa: ⬇️ Vertical';
+            }
+
+            document.querySelectorAll('.cw-input').forEach(el => el.classList.remove('cw-active-word'));
+            document.querySelectorAll('.cw-clue-list li').forEach(li => li.classList.remove('active-clue'));
+
+            const cellData = cwSolutionMap[`${r}-${c}`];
+            if (!cellData) return;
+
+            const activeWordObj = cellData.words.find(w => w.dir === cwCurrentDir) || cellData.words[0];
+            if (!activeWordObj) return;
+
+            const clueEl = document.getElementById(`clue-${activeWordObj.num}-${activeWordObj.dir}`);
+            if (clueEl) clueEl.classList.add('active-clue');
+
+            for (let i = 0; i < activeWordObj.word.length; i++) {
+                const rr = activeWordObj.r + (activeWordObj.dir === 'V' ? i : 0);
+                const cc = activeWordObj.c + (activeWordObj.dir === 'H' ? i : 0);
+                const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                if (inp) inp.classList.add('cw-active-word');
+            }
+        }
+
+        function buildCrossword() {
+            cwSolutionMap = {};
+
+            crosswordWords.forEach(item => {
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const key = `${rr}-${cc}`;
+                    if (!cwSolutionMap[key]) {
+                        cwSolutionMap[key] = { letter: item.word[i], nums: [], words: [] };
+                    }
+                    cwSolutionMap[key].words.push(item);
+                    if (i === 0 && !cwSolutionMap[key].nums.includes(item.num)) {
+                        cwSolutionMap[key].nums.push(item.num);
+                    }
+                }
+            });
+
+            const gridEl = document.getElementById('cw-grid');
+            gridEl.innerHTML = '';
+
+            for (let r = 0; r < cwRows; r++) {
+                for (let c = 0; c < cwCols; c++) {
+                    const key = `${r}-${c}`;
+                    const cellData = cwSolutionMap[key];
+
+                    if (!cellData) {
+                        const emptyDiv = document.createElement('div');
+                        emptyDiv.className = 'cw-cell-empty';
+                        gridEl.appendChild(emptyDiv);
+                    } else {
+                        const box = document.createElement('div');
+                        box.className = 'cw-cell-box';
+
+                        if (cellData.nums.length > 0) {
+                            const numSpan = document.createElement('span');
+                            numSpan.className = 'cw-num';
+                            numSpan.textContent = cellData.nums.join('/');
+                            box.appendChild(numSpan);
+                        }
+
+                        const inp = document.createElement('input');
+                        inp.type = 'text';
+                        inp.maxLength = 1;
+                        inp.className = 'cw-input';
+                        inp.dataset.r = r;
+                        inp.dataset.c = c;
+                        inp.setAttribute('aria-label', `Fila ${r + 1}, Columna ${c + 1}`);
+
+                        inp.addEventListener('click', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (cwLastClickedKey === key && hasH && hasV) {
+                                cwCurrentDir = cwCurrentDir === 'H' ? 'V' : 'H';
+                            } else if (hasH && !hasV) {
+                                cwCurrentDir = 'H';
+                            } else if (hasV && !hasH) {
+                                cwCurrentDir = 'V';
+                            }
+                            cwLastClickedKey = key;
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('focus', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (hasH && !hasV) cwCurrentDir = 'H';
+                            else if (hasV && !hasH) cwCurrentDir = 'V';
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('input', (e) => {
+                            inp.classList.remove('cw-ok', 'cw-err');
+                            document.getElementById('cw-status').style.display = 'none';
+                            const val = e.target.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ]/g, '').toUpperCase();
+                            e.target.value = val.slice(-1);
+
+                            if (e.target.value) {
+                                moveFocusCw(r, c, 1);
+                            }
+                        });
+
+                        inp.addEventListener('keydown', (e) => {
+                            if (e.key === 'Backspace' && !inp.value) {
+                                e.preventDefault();
+                                moveFocusCw(r, c, -1);
+                            } else if (e.key === 'ArrowRight') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c + 1);
+                            } else if (e.key === 'ArrowLeft') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c - 1);
+                            } else if (e.key === 'ArrowDown') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r + 1, c);
+                            } else if (e.key === 'ArrowUp') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r - 1, c);
+                            }
+                        });
+
+                        box.appendChild(inp);
+                        gridEl.appendChild(box);
+                    }
+                }
+            }
+        }
+
+        function focusCell(r, c) {
+            const target = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+            if (target) target.focus();
+        }
+
+        function moveFocusCw(r, c, step) {
+            const nr = r + (cwCurrentDir === 'V' ? step : 0);
+            const nc = c + (cwCurrentDir === 'H' ? step : 0);
+            focusCell(nr, nc);
+        }
+
+        function focusWord(num, dir) {
+            const item = crosswordWords.find(w => w.num === num && (!dir || w.dir === dir));
+            if (!item) return;
+            cwCurrentDir = item.dir;
+            cwLastClickedKey = `${item.r}-${item.c}`;
+            focusCell(item.r, item.c);
+            updateCwDirectionUI(item.r, item.c);
+        }
+
+        function normalizeLetter(ch) {
+            return (ch || '')
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function contarPalabrasCrucigramaCorrectas() {
+            let correctas = 0;
+            crosswordWords.forEach(item => {
+                let palabraUsuario = '';
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                    palabraUsuario += normalizeLetter(inp ? inp.value : '');
+                }
+                if (palabraUsuario === item.word) {
+                    correctas++;
+                }
+            });
+            return correctas;
+        }
+
+        function comprobarCrucigrama() {
+            Object.keys(cwSolutionMap).forEach(key => {
+                const [r, c] = key.split('-');
+                const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+                if (!inp) return;
+                const val = normalizeLetter(inp.value);
+                inp.classList.remove('cw-ok', 'cw-err');
+                if (val === cwSolutionMap[key].letter) {
+                    inp.classList.add('cw-ok');
+                } else if (val !== '') {
+                    inp.classList.add('cw-err');
+                }
+            });
+
+            const aciertos = contarPalabrasCrucigramaCorrectas();
+            const statusEl = document.getElementById('cw-status');
+            statusEl.style.display = 'block';
+            if (aciertos === 8) {
+                statusEl.style.background = '#dcfce7';
+                statusEl.style.color = '#166534';
+                statusEl.textContent = '🎉 ¡Fantástico! Has completado las 8 palabras del crucigrama correctamente.';
+            } else {
+                statusEl.style.background = '#fef9c3';
+                statusEl.style.color = '#854d0e';
+                statusEl.textContent = `⭐ Llevas ${aciertos} de 8 palabras correctas. ¡Sigue completando!`;
+            }
+        }
+
+        function limpiarCrucigrama() {
+            document.querySelectorAll('.cw-input').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('cw-ok', 'cw-err');
+            });
+            document.getElementById('cw-status').style.display = 'none';
+        }
+
+        /* =========================================================
+           4. GRAMÁTICA (PALABRAS EXTRAÍDAS DE LA HISTORIA)
+           ========================================================= */
+        const palabrasGram = [
+            { p: "Asustar",      t: "verbo" },
+            { p: "Fantasma",     t: "sustantivo" },
+            { p: "Valiente",     t: "adjetivo" },
+            { p: "Sensato",      t: "adjetivo" },
+            { p: "Investigar",   t: "verbo" },
+            { p: "Escuela",      t: "sustantivo" },
+            { p: "Periódico",    t: "sustantivo" },
+            { p: "Corrupto",     t: "adjetivo" },
+            { p: "Resolver",     t: "verbo" },
+            { p: "Misterio",     t: "sustantivo" },
+            { p: "Golpear",      t: "verbo" },
+            { p: "Enamoradizo",  t: "adjetivo" }
+        ];
+
+        let userGramAnswers = Array(12).fill(null);
+
+        function renderGrammar() {
+            const container = document.getElementById('gram-container');
+            container.innerHTML = "";
+
+            palabrasGram.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = "gram-item";
+
+                const wordLabel = document.createElement('div');
+                wordLabel.className = "gram-word-title";
+                wordLabel.innerText = item.p;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = "gram-btn-group";
+
+                const cats = [
+                    { id: "sustantivo", label: "SUSTANTIVO" },
+                    { id: "verbo",      label: "VERBO" },
+                    { id: "adjetivo",   label: "ADJETIVO" }
+                ];
+
+                cats.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = "gram-choice-btn";
+                    if (userGramAnswers[idx] === cat.id) {
+                        btn.classList.add("selected-" + cat.id);
+                    }
+                    btn.innerText = cat.label;
+                    btn.onclick = () => {
+                        if (userGramAnswers[idx] === cat.id) {
+                            userGramAnswers[idx] = null;
+                        } else {
+                            userGramAnswers[idx] = cat.id;
+                        }
+                        renderGrammar();
+                    };
+                    btnGroup.appendChild(btn);
+                });
+
+                row.appendChild(wordLabel);
+                row.appendChild(btnGroup);
+                container.appendChild(row);
+            });
+        }
+
+        /* =========================================================
+           5. ORDENAR ORACIONES (6 FRASES SOBRE EL LIBRO)
+           ========================================================= */
+        const datosOraciones = [
+            {
+                s: "Ulises es internado en Wallaby.",
+                words: ["Ulises", "es", "internado", "en", "Wallaby."]
+            },
+            {
+                s: "Los empollones son niños muy inteligentes.",
+                words: ["Los", "empollones", "son", "niños", "muy", "inteligentes."]
+            },
+            {
+                s: "Fiódor Stokowsky era el antiguo profesor de matemáticas.",
+                words: ["Fiódor", "Stokowsky", "era", "el", "antiguo", "profesor", "de", "matemáticas."]
+            },
+            {
+                s: "Ulises Fax es valiente y sensato.",
+                words: ["Ulises", "Fax", "es", "valiente", "y", "sensato."]
+            },
+            {
+                s: "El fantasma no existía porque era Malkovic disfrazada.",
+                words: ["El", "fantasma", "no", "existía", "porque", "era", "Malkovic", "disfrazada."]
+            },
+            {
+                s: "Los empollones se convierten en héroes al resolver el misterio.",
+                words: ["Los", "empollones", "se", "convierten", "en", "héroes", "al", "resolver", "el", "misterio."]
+            }
+        ];
+
+        let ordIdx = 0;
+        let ordUserWords = Array(6).fill().map(() => []);
+        let ordShuffledWords = datosOraciones.map(item => [...item.words].sort(() => Math.random() - 0.5));
+
+        function loadOracion() {
+            document.getElementById('ord-current-idx').innerText = ordIdx + 1;
+            const dropZone = document.getElementById('drop-oracion');
+            const wordsZone = document.getElementById('words-oracion');
+
+            dropZone.innerHTML = "";
+            wordsZone.innerHTML = "";
+
+            ordUserWords[ordIdx].forEach((w, wIdx) => {
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                chip.onclick = () => deselectWord(wIdx);
+                dropZone.appendChild(chip);
+            });
+
+            ordShuffledWords[ordIdx].forEach((w) => {
+                const countInUser = ordUserWords[ordIdx].filter(item => item === w).length;
+                const countInOriginal = ordShuffledWords[ordIdx].filter(item => item === w).length;
+
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                if (countInUser >= countInOriginal) {
+                    chip.classList.add('usada');
+                } else {
+                    chip.onclick = () => selectWord(w);
+                }
+                wordsZone.appendChild(chip);
+            });
+        }
+
+        function selectWord(w) {
+            ordUserWords[ordIdx].push(w);
+            loadOracion();
+        }
+
+        function deselectWord(wIdx) {
+            ordUserWords[ordIdx].splice(wIdx, 1);
+            loadOracion();
+        }
+
+        function clearOracion() {
+            ordUserWords[ordIdx] = [];
+            loadOracion();
+        }
+
+        function nextOracion() {
+            ordIdx = (ordIdx + 1) % datosOraciones.length;
+            loadOracion();
+        }
+
+        /* =========================================================
+           6. EVALUACIÓN GLOBAL E INFORME DETALLADO
+           ========================================================= */
+        function evaluarYVerResultados() {
+            let totalAciertosTest = 0;
+            let feedbackHtml = "";
+
+            preguntas.forEach((p, idx) => {
+                if (userAnswersTest[idx] === p.ans) {
+                    totalAciertosTest++;
+                    feedbackHtml += `<div class="feedback-item correct"><span>✓ Test - Pregunta ${idx + 1}: Correcta</span></div>`;
+                } else {
+                    feedbackHtml += `<div class="feedback-item incorrect">
+                        <span>✗ Test - Pregunta ${idx + 1}: Incorrecta o sin responder</span>
+                        <button class="btn-retry-item" onclick="goToTab('sec-test', 1)">Corregir en Test 📝</button>
+                    </div>`;
+                }
+            });
+
+            const totalSopa = palabrasEncontradasSopa.size;
+            if (totalSopa === 6) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Sopa de Letras: ¡6 / 6 palabras encontradas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Sopa de Letras: ${totalSopa} / 6 palabras encontradas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-sopa', 2)">Buscar palabras 🔍</button>
+                </div>`;
+            }
+
+            const totalCrucigrama = contarPalabrasCrucigramaCorrectas();
+            if (totalCrucigrama === 8) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Crucigrama: ¡8 / 8 palabras completadas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Crucigrama: ${totalCrucigrama} / 8 palabras correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-crucigrama', 3)">Completar crucigrama ✏️</button>
+                </div>`;
+            }
+
+            let totalGram = 0;
+            palabrasGram.forEach((item, idx) => {
+                if (userGramAnswers[idx] === item.t) totalGram++;
+            });
+
+            if (totalGram === 12) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Tipos de Palabras: ¡12 / 12 correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Tipos de Palabras: ${totalGram} / 12 correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-gramatica', 4)">Revisar palabras 🅰️</button>
+                </div>`;
+            }
+
+            let totalOrd = 0;
+            datosOraciones.forEach((item, idx) => {
+                if (ordUserWords[idx].join(" ") === item.s) totalOrd++;
+            });
+
+            if (totalOrd === 6) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Ordenar Oraciones: ¡6 / 6 frases correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Ordenar Oraciones: ${totalOrd} / 6 frases correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-ordenar', 5)">Reordenar frases 🧩</button>
+                </div>`;
+            }
+
+            const notaNum = (
+                (totalAciertosTest / 15) * 4.0 +
+                (totalSopa / 6) * 1.5 +
+                (totalCrucigrama / 8) * 1.5 +
+                (totalGram / 12) * 1.5 +
+                (totalOrd / 6) * 1.5
+            );
+            const nota = notaNum.toFixed(1);
+
+            document.getElementById('rep-nota').innerText = nota;
+            document.getElementById('feedback-container').innerHTML = feedbackHtml;
+
+            const insigniaEl = document.getElementById('rep-insignia');
+            if (notaNum >= 8.5) {
+                insigniaEl.innerText = "🏆 ¡Miembro de Honor del Club de los Empollones!";
+            } else if (notaNum >= 6.0) {
+                insigniaEl.innerText = "🎖️ ¡Detective de Wallaby! ¡Muy buen trabajo!";
+            } else {
+                insigniaEl.innerText = "✨ ¡Aprendiz de Investigador/a! Revisa los fallos para mejorar.";
+            }
+
+            const nombre = document.getElementById('alumno-nombre').value.trim();
+            const textoHistoria = document.getElementById('alumno-texto-historia').value.trim();
+            const textoOds = document.getElementById('alumno-texto-ods').value.trim();
+            document.getElementById('rep-nombre').innerText = nombre !== "" ? nombre : "(No especificado)";
+            document.getElementById('rep-redaccion-historia').innerText = textoHistoria !== "" ? textoHistoria : "(Sin respuesta)";
+            document.getElementById('rep-redaccion-ods').innerText = textoOds !== "" ? textoOds : "(Sin respuesta)";
+
+            goToTab('sec-eval', 7);
+        }
+
+        /* =========================================================
+           INICIALIZACIÓN
+           ========================================================= */
+        window.onload = () => {
+            renderTest();
+            generarSopa();
+            buildCrossword();
+            renderGrammar();
+            loadOracion();
+        };
+    </script>
+</body>
+</html>
