@@ -25,9 +25,41 @@
             align-items: center;
         }
 
+        /* Barra superior con el icono de la casita */
+        .barra-superior {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px 20px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .icono-inicio {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--verde);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border-bottom: 4px solid #005a2a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .icono-inicio:hover {
+            background-color: #006b31;
+            transform: translateY(-1px);
+        }
+
         .lectura-container {
             max-width: 900px;
-            margin: 40px 20px;
+            margin: 18px 20px 40px 20px;
             background: white;
             padding: 50px;
             border-radius: 30px;
@@ -114,6 +146,7 @@
             text-align: center;
             margin-bottom: 60px;
             border: 3px solid var(--verde);
+            box-sizing: border-box;
         }
 
         .grid-botones {
@@ -144,10 +177,21 @@
                 margin: 10px 0;
             }
             .galeria-final img { width: 100%; height: auto; }
+            .lectura-container, .panel-actividades { padding: 25px 20px; }
         }
     </style>
 </head>
 <body>
+
+    <div class="barra-superior">
+        <a href="index.html" aria-label="Ir al inicio" class="icono-inicio">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span>Inicio</span>
+        </a>
+    </div>
 
     <div class="lectura-container clearfix">
         <h1>🌟 ¡Andalucía: una aventura alucinante! 🌟</h1>
@@ -203,7 +247,7 @@
     <div class="panel-actividades">
         <h2>🎯 ¿Estáis listos para demostrar que sois expertos?</h2>
         <div class="grid-botones">
-            <a href="main-index.html" class="btn" style="background:#444;">📖 Volver a menú</a>
+            <a href="index.html" class="btn" style="background:#444;">📖 Volver a menú</a>
             <a href="sopa.html" class="btn">🔍 Sopa 1</a>
             <a href="sopa1.html" class="btn">🔍 Sopa 2</a>
             <a href="test0.html" class="btn">❓ Test 1</a>
