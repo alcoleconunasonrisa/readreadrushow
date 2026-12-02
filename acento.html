@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taller de Acentuación — Suite Educativa Interactiva</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-family='sans-serif' font-weight='bold' font-size='48' fill='white' text-anchor='middle'>ÁÉ</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1185,9 +1186,8 @@
       <div class="level-tabs" id="levelTabs">
         <button class="level-tab" data-lvl="1" onclick="changeManualLevel(1)">Nivel 1 · Directas e inversas</button>
         <button class="level-tab" data-lvl="2" onclick="changeManualLevel(2)">Nivel 2 · Trabadas y dígrafos</button>
-        <button class="level-tab" data-lvl="3" onclick="changeManualLevel(3)">Nivel 3 · Diptongos y triptongos</button>
-        <button class="level-tab" data-lvl="4" onclick="changeManualLevel(4)">Nivel 4 · Hiatos</button>
-        <button class="level-tab" data-lvl="5" onclick="changeManualLevel(5)">Nivel 5 · Todos mezclados</button>
+        <button class="level-tab" data-lvl="3" onclick="changeManualLevel(3)">Nivel 3 · Diptongos, triptongos e hiatos</button>
+        <button class="level-tab" data-lvl="4" onclick="changeManualLevel(4)">Nivel 4 · Todos mezclados</button>
       </div>
 
       <button class="mode-badge guided" id="btnToggleMode" onclick="togglePlayMode()" title="Cambiar entre Modo Guiado y Nivel Manual">
@@ -1271,15 +1271,11 @@
               <span>plátano, dragón, trébol, brújula, cristal...</span>
             </button>
             <button type="button" class="level-pill-btn" data-lvl="3" onclick="selectSetupLevel(3)">
-              <strong>Nivel 3 · Diptongos y triptongos</strong>
-              <span>canción, murciélago, ciudad, huésped, estudiáis...</span>
+              <strong>Nivel 3 · Diptongos, triptongos e hiatos</strong>
+              <span>canción, murciélago, estudiáis, país, baúl, día, teatro...</span>
             </button>
             <button type="button" class="level-pill-btn" data-lvl="4" onclick="selectSetupLevel(4)">
-              <strong>Nivel 4 · Hiatos</strong>
-              <span>país, baúl, día, poesía, teatro, león, búho...</span>
-            </button>
-            <button type="button" class="level-pill-btn" data-lvl="5" onclick="selectSetupLevel(5)">
-              <strong>Nivel 5 · Todos los tipos mezclados</strong>
+              <strong>Nivel 4 · Todos los tipos mezclados</strong>
               <span>Reto completo combinando todos los niveles</span>
             </button>
           </div>
@@ -1297,7 +1293,7 @@
         <div class="stepper-header">
           <span class="level-tag-pill" id="currentLevelBadge">Nivel 1 · Directas e inversas</span>
           <div class="guided-progress" id="guidedProgressBox">
-            <span id="guidedLevelLabel">Progreso nivel 1/5</span>
+            <span id="guidedLevelLabel">Progreso nivel 1/4</span>
             <div class="guided-dots" id="guidedDots">
               <span class="g-dot"></span>
               <span class="g-dot"></span>
@@ -1807,18 +1803,6 @@
         r: "Es llana (tónica en «que») y termina en vocal: no lleva tilde."
       },
       {
-        raw: "pinguino", sRaw: ["pin", "gui", "no"],
-        final: "pingüino", sFinal: ["pin", "güi", "no"],
-        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Diéresis y diptongo",
-        r: "Es llana (tónica en «güi») y termina en vocal, por lo que no lleva tilde."
-      },
-      {
-        raw: "cigueña", sRaw: ["ci", "gue", "ña"],
-        final: "cigüeña", sFinal: ["ci", "güe", "ña"],
-        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Diéresis y diptongo",
-        r: "Es llana (tónica en «güe») y acaba en vocal, así que no lleva tilde."
-      },
-      {
         raw: "frigorifico", sRaw: ["fri", "go", "ri", "fi", "co"],
         final: "frigorífico", sFinal: ["fri", "go", "rí", "fi", "co"],
         t: 2, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (fr)",
@@ -1829,12 +1813,6 @@
         final: "biblioteca", sFinal: ["bi", "blio", "te", "ca"],
         t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (bl)",
         r: "El grupo «bl» no se separa; es llana terminada en vocal sin tilde."
-      },
-      {
-        raw: "publico", sRaw: ["pu", "bli", "co"],
-        final: "público", sFinal: ["pú", "bli", "co"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (bl)",
-        r: "Es esdrújula (tónica en «pú»): todas las esdrújulas llevan tilde."
       },
       {
         raw: "trampa", sRaw: ["tram", "pa"],
@@ -1885,9 +1863,9 @@
         r: "Es esdrújula (tónica en «drú»): lleva tilde siempre."
       },
       {
-        raw: "atletico", sRaw: ["at", "le", "ti", "co"],
-        final: "atlético", sFinal: ["at", "lé", "ti", "co"],
-        t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Grupo tl",
+        raw: "atletico", sRaw: ["a", "tle", "ti", "co"],
+        final: "atlético", sFinal: ["a", "tlé", "ti", "co"],
+        t: 2, tipo: "esdrujula", tilde: true, l: 2, cat: "Grupo tl",
         r: "Es esdrújula (tónica en «lé»), por lo que lleva tilde."
       },
       {
@@ -2113,18 +2091,6 @@
         r: "Triptongo «uay» acabado en «y» (consonante a efectos ortográficos): aguda sin tilde."
       },
       {
-        raw: "buey", sRaw: ["buey"],
-        final: "buey", sFinal: ["buey"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo monosílabo",
-        r: "Monosílabo con triptongo «uey»: los monosílabos no llevan tilde (salvo diacrítica)."
-      },
-      {
-        raw: "miau", sRaw: ["miau"],
-        final: "miau", sFinal: ["miau"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo monosílabo",
-        r: "Monosílabo con triptongo «iau»: no lleva tilde por regla general."
-      },
-      {
         raw: "estiercol", sRaw: ["es", "tier", "col"],
         final: "estiércol", sFinal: ["es", "tiér", "col"],
         t: 1, tipo: "llana", tilde: true, l: 3, cat: "Diptongo (ie)",
@@ -2145,241 +2111,235 @@
       {
         raw: "pais", sRaw: ["pa", "is"],
         final: "país", sFinal: ["pa", "ís"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de vocal abierta (a) + cerrada tónica (i): siempre lleva tilde en la cerrada para marcar la separación."
       },
       {
         raw: "baul", sRaw: ["ba", "ul"],
         final: "baúl", sFinal: ["ba", "úl"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La vocal cerrada «u» es tónica junto a una abierta «a»: forma hiato y lleva tilde obligatoria."
       },
       {
         raw: "dia", sRaw: ["di", "a"],
         final: "día", sFinal: ["dí", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque sea llana acabada en vocal."
       },
       {
         raw: "poesia", sRaw: ["po", "e", "si", "a"],
         final: "poesía", sFinal: ["po", "e", "sí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Doble hiato (o-e / í-a)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (o-e / í-a)",
         r: "«o-e» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta."
       },
       {
         raw: "teatro", sRaw: ["te", "a", "tro"],
         final: "teatro", sFinal: ["te", "a", "tro"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + a) forman hiato y siguen la regla general: llana acabada en vocal, sin tilde."
       },
       {
         raw: "leon", sRaw: ["le", "on"],
         final: "león", sFinal: ["le", "ón"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) se separan en sílabas; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "raiz", sRaw: ["ra", "iz"],
         final: "raíz", sFinal: ["ra", "íz"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La vocal cerrada tónica «i» se separa de la abierta «a» y lleva tilde obligatoria."
       },
       {
         raw: "buho", sRaw: ["bu", "ho"],
         final: "búho", sFinal: ["bú", "ho"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada",
+        t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada",
         r: "La h intercalada no impide el hiato entre «u» tónica y «o»: lleva tilde en la cerrada."
       },
       {
         raw: "heroe", sRaw: ["he", "ro", "e"],
         final: "héroe", sFinal: ["hé", "ro", "e"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "«o-e» forman hiato y convierten la palabra en esdrújula (tónica en «hé»), llevando tilde."
       },
       {
         raw: "sandia", sRaw: ["san", "di", "a"],
         final: "sandía", sFinal: ["san", "dí", "a"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í» aunque termine en vocal."
       },
       {
         raw: "oceano", sRaw: ["o", "ce", "a", "no"],
         final: "océano", sFinal: ["o", "cé", "a", "no"],
-        t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Las vocales abiertas (e + a) se separan; al ser esdrújula lleva tilde en «cé»."
       },
       {
         raw: "toalla", sRaw: ["to", "a", "lla"],
         final: "toalla", sFinal: ["to", "a", "lla"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (o + a) forman hiato; es llana terminada en vocal y no lleva tilde."
       },
       {
         raw: "sonreir", sRaw: ["son", "re", "ir"],
         final: "sonreír", sFinal: ["son", "re", "ír"],
-        t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de vocal abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»."
       },
       {
         raw: "aereo", sRaw: ["a", "e", "re", "o"],
         final: "aéreo", sFinal: ["a", "é", "re", "o"],
-        t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Doble hiato (a-e / e-o)",
+        t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Doble hiato (a-e / e-o)",
         r: "Todas sus vocales son abiertas y forman hiato; es esdrújula y lleva tilde en «é»."
-      },
-      {
-        raw: "rio", sRaw: ["ri", "o"],
-        final: "río", sFinal: ["rí", "o"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "La vocal cerrada «i» es tónica junto a la abierta «o»: hiato con tilde obligatoria."
       },
       {
         raw: "tio", sRaw: ["ti", "o"],
         final: "tío", sFinal: ["tí", "o"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (o): lleva tilde en la «í»."
       },
       {
         raw: "frio", sRaw: ["fri", "o"],
         final: "frío", sFinal: ["frí", "o"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La cerrada «i» lleva la fuerza de voz junto a «o»: forma hiato y lleva tilde."
       },
       {
         raw: "grua", sRaw: ["gru", "a"],
         final: "grúa", sFinal: ["grú", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 0, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (u) + abierta (a): lleva tilde obligatoria en la «ú»."
       },
       {
         raw: "maiz", sRaw: ["ma", "iz"],
         final: "maíz", sFinal: ["ma", "íz"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La cerrada tónica «i» se separa de la abierta «a» y lleva tilde obligatoria."
       },
       {
         raw: "ataud", sRaw: ["a", "ta", "ud"],
         final: "ataúd", sFinal: ["a", "ta", "úd"],
-        t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de vocal abierta (a) + cerrada tónica (u): lleva tilde aunque acabe en «d»."
       },
       {
         raw: "oido", sRaw: ["o", "i", "do"],
         final: "oído", sFinal: ["o", "í", "do"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»."
       },
       {
         raw: "caida", sRaw: ["ca", "i", "da"],
         final: "caída", sFinal: ["ca", "í", "da"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La vocal cerrada «i» es tónica junto a «a»: se separan y lleva tilde en la «í»."
       },
       {
         raw: "panaderia", sRaw: ["pa", "na", "de", "ri", "a"],
         final: "panadería", sFinal: ["pa", "na", "de", "rí", "a"],
-        t: 3, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato en «rí-a» (cerrada tónica + abierta): lleva tilde obligatoria en la «í»."
       },
       {
         raw: "alegria", sRaw: ["a", "le", "gri", "a"],
         final: "alegría", sFinal: ["a", "le", "grí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde aunque acabe en vocal."
       },
       {
         raw: "geografia", sRaw: ["ge", "o", "gra", "fi", "a"],
         final: "geografía", sFinal: ["ge", "o", "gra", "fí", "a"],
-        t: 3, tipo: "llana", tilde: true, l: 4, cat: "Doble hiato (e-o / í-a)",
+        t: 3, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (e-o / í-a)",
         r: "«e-o» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta."
       },
       {
         raw: "vehiculo", sRaw: ["ve", "hi", "cu", "lo"],
         final: "vehículo", sFinal: ["ve", "hí", "cu", "lo"],
-        t: 1, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato con h intercalada",
+        t: 1, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato con h intercalada",
         r: "La «h» intercalada no impide el hiato entre «e» e «í» tónica: lleva tilde."
       },
       {
         raw: "prohibe", sRaw: ["pro", "hi", "be"],
         final: "prohíbe", sFinal: ["pro", "hí", "be"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada",
         r: "Hiato entre «o» abierta e «i» cerrada tónica a pesar de la «h» intercalada: lleva tilde."
       },
       {
         raw: "zanahoria", sRaw: ["za", "na", "ho", "ria"],
         final: "zanahoria", sFinal: ["za", "na", "ho", "ria"],
-        t: 2, tipo: "llana", tilde: false, l: 4, cat: "Hiato con h y diptongo",
+        t: 2, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h y diptongo",
         r: "«a-ho» es hiato de dos abiertas y «ria» es diptongo; llana acabada en vocal sin tilde."
       },
       {
         raw: "almohada", sRaw: ["al", "mo", "ha", "da"],
         final: "almohada", sFinal: ["al", "mo", "ha", "da"],
-        t: 2, tipo: "llana", tilde: false, l: 4, cat: "Hiato con h intercalada",
+        t: 2, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h intercalada",
         r: "Dos vocales abiertas (o + a) con «h» intercalada forman hiato; llana acabada en vocal sin tilde."
       },
       {
         raw: "poeta", sRaw: ["po", "e", "ta"],
         final: "poeta", sFinal: ["po", "e", "ta"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (o + e) se separan; es llana terminada en vocal y no lleva tilde."
       },
       {
         raw: "caos", sRaw: ["ca", "os"],
         final: "caos", sFinal: ["ca", "os"],
-        t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 0, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en «s» y no lleva tilde."
       },
       {
         raw: "acordeon", sRaw: ["a", "cor", "de", "on"],
         final: "acordeón", sFinal: ["a", "cor", "de", "ón"],
-        t: 3, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "camaleon", sRaw: ["ca", "ma", "le", "on"],
         final: "camaleón", sFinal: ["ca", "ma", "le", "ón"],
-        t: 3, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 3, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Hiato de dos vocales abiertas (e + o); es aguda terminada en «n» y lleva tilde."
       },
       {
         raw: "linea", sRaw: ["li", "ne", "a"],
         final: "línea", sFinal: ["lí", "ne", "a"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 0, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "«e-a» forman hiato de dos abiertas, por lo que la palabra es esdrújula y lleva tilde en «lí»."
       },
       {
         raw: "mediterraneo", sRaw: ["me", "di", "te", "rra", "ne", "o"],
         final: "mediterráneo", sFinal: ["me", "di", "te", "rrá", "ne", "o"],
-        t: 3, tipo: "esdrujula", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 3, tipo: "esdrujula", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "El hiato «e-o» convierte la palabra en esdrújula (tónica en «rrá»): lleva tilde."
       },
       {
         raw: "caoba", sRaw: ["ca", "o", "ba"],
         final: "caoba", sFinal: ["ca", "o", "ba"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en vocal y no lleva tilde."
       },
       {
         raw: "freir", sRaw: ["fre", "ir"],
         final: "freír", sFinal: ["fre", "ír"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de vocal abierta (e) + cerrada tónica (i): lleva tilde obligatoria en la «í»."
       },
       {
         raw: "reir", sRaw: ["re", "ir"],
         final: "reír", sFinal: ["re", "ír"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "La cerrada «i» es tónica junto a la abierta «e»: forma hiato y lleva tilde obligatoria."
       },
       {
-        raw: "buhardilla", sRaw: ["bu", "har", "di", "lla"],
-        final: "buhardilla", sFinal: ["bu", "har", "di", "lla"],
-        t: 2, tipo: "llana", tilde: false, l: 4, cat: "Hiato con h (cerrada átona)",
-        r: "Aquí la tónica es «di»; es llana acabada en vocal y no lleva tilde."
+        raw: "buhardilla", sRaw: ["buhar", "di", "lla"],
+        final: "buhardilla", sFinal: ["buhar", "di", "lla"],
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo con h intercalada",
+        r: "La «h» intercalada no impide el diptongo «ua» en «buhar»; es llana acabada en vocal sin tilde."
       },
       {
         raw: "egoista", sRaw: ["e", "go", "is", "ta"],
         final: "egoísta", sFinal: ["e", "go", "ís", "ta"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (o) + cerrada tónica (i): lleva tilde obligatoria en la «í»."
       },
       {
@@ -2463,7 +2423,7 @@
       {
         raw: "anfibio", sRaw: ["an", "fi", "bio"],
         final: "anfibio", sFinal: ["an", "fi", "bio"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Mixtas y directas",
         r: "Es llana (tónica en «fi») y termina en vocal: no lleva tilde."
       },
       {
@@ -2583,7 +2543,7 @@
       {
         raw: "escuela", sRaw: ["es", "cue", "la"],
         final: "escuela", sFinal: ["es", "cue", "la"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas y directas",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Inversas y directas",
         r: "Es llana (tónica en «cue») y termina en vocal: no lleva tilde."
       },
       {
@@ -2737,26 +2697,8 @@
         r: "Es aguda (tónica en «sor») acabada en «r»: no lleva tilde."
       },
       {
-        raw: "cruz", sRaw: ["cruz"],
-        final: "cruz", sFinal: ["cruz"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cr)",
-        r: "Monosílabo agudo acabado en «z»: no lleva tilde."
-      },
-      {
-        raw: "flor", sRaw: ["flor"],
-        final: "flor", sFinal: ["flor"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (fl)",
-        r: "Monosílabo agudo acabado en «r»: no lleva tilde."
-      },
-      {
-        raw: "tren", sRaw: ["tren"],
-        final: "tren", sFinal: ["tren"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (tr)",
-        r: "Monosílabo agudo acabado en «n»: no lleva tilde."
-      },
-      {
-        raw: "atlas", sRaw: ["at", "las"],
-        final: "atlas", sFinal: ["at", "las"],
+        raw: "atlas", sRaw: ["a", "tlas"],
+        final: "atlas", sFinal: ["a", "tlas"],
         t: 0, tipo: "llana", tilde: false, l: 2, cat: "Grupo tl",
         r: "Es llana (tónica en «at») acabada en «s»: no lleva tilde."
       },
@@ -2823,8 +2765,8 @@
       {
         raw: "triangulo", sRaw: ["trian", "gu", "lo"],
         final: "triángulo", sFinal: ["trián", "gu", "lo"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (tr)",
-        r: "Es esdrújula (tónica en «trián»): lleva tilde siempre."
+        t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (tr) y diptongo",
+        r: "Es esdrújula con diptongo «ia» (tónica en «trián»): lleva tilde siempre."
       },
       {
         raw: "cronometro", sRaw: ["cro", "no", "me", "tro"],
@@ -2837,12 +2779,6 @@
         final: "gramática", sFinal: ["gra", "má", "ti", "ca"],
         t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (gr)",
         r: "Es esdrújula (tónica en «má»): siempre lleva tilde."
-      },
-      {
-        raw: "practica", sRaw: ["prac", "ti", "ca"],
-        final: "práctica", sFinal: ["prác", "ti", "ca"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (pr)",
-        r: "Es esdrújula (tónica en «prác»): lleva tilde siempre."
       },
       {
         raw: "fuego", sRaw: ["fue", "go"],
@@ -2879,24 +2815,6 @@
         final: "novio", sFinal: ["no", "vio"],
         t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (io)",
         r: "Diptongo átono «io»; es llana acabada en vocal y no lleva tilde."
-      },
-      {
-        raw: "diez", sRaw: ["diez"],
-        final: "diez", sFinal: ["diez"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo monosílabo",
-        r: "Monosílabo con diptongo «ie»: no lleva tilde."
-      },
-      {
-        raw: "seis", sRaw: ["seis"],
-        final: "seis", sFinal: ["seis"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo monosílabo",
-        r: "Monosílabo con diptongo «ei»: no lleva tilde."
-      },
-      {
-        raw: "cien", sRaw: ["cien"],
-        final: "cien", sFinal: ["cien"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Diptongo monosílabo",
-        r: "Monosílabo con diptongo «ie»: no lleva tilde."
       },
       {
         raw: "pasion", sRaw: ["pa", "sion"],
@@ -3007,183 +2925,141 @@
         r: "Triptongo «iai» en la tónica; aguda acabada en «s» con tilde en la «a»."
       },
       {
-        raw: "guau", sRaw: ["guau"],
-        final: "guau", sFinal: ["guau"],
-        t: 0, tipo: "aguda", tilde: false, l: 3, cat: "Triptongo monosílabo",
-        r: "Monosílabo con triptongo «uau»: no lleva tilde."
-      },
-      {
-        raw: "mia", sRaw: ["mi", "a"],
-        final: "mía", sFinal: ["mí", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
-      },
-      {
-        raw: "pia", sRaw: ["pi", "a"],
-        final: "pía", sFinal: ["pí", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
-      },
-      {
-        raw: "lia", sRaw: ["li", "a"],
-        final: "lía", sFinal: ["lí", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
-      },
-      {
-        raw: "via", sRaw: ["vi", "a"],
-        final: "vía", sFinal: ["ví", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
-      },
-      {
-        raw: "pua", sRaw: ["pu", "a"],
-        final: "púa", sFinal: ["pú", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (u) + abierta (a): lleva tilde en la «ú»."
-      },
-      {
         raw: "duda", sRaw: ["du", "da"],
         final: "duda", sFinal: ["du", "da"],
-        t: 0, tipo: "llana", tilde: false, l: 4, cat: "Llana sin hiato",
+        t: 0, tipo: "llana", tilde: false, l: 3, cat: "Llana sin hiato",
         r: "Es llana (tónica en «du») acabada en vocal: no lleva tilde."
       },
       {
         raw: "bateria", sRaw: ["ba", "te", "ri", "a"],
         final: "batería", sFinal: ["ba", "te", "rí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde obligatoria en la «í»."
       },
       {
         raw: "carpinteria", sRaw: ["car", "pin", "te", "ri", "a"],
         final: "carpintería", sFinal: ["car", "pin", "te", "rí", "a"],
-        t: 3, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»."
       },
       {
         raw: "biologia", sRaw: ["bio", "lo", "gi", "a"],
         final: "biología", sFinal: ["bio", "lo", "gí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Diptongo y hiato",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Diptongo y hiato",
         r: "«bio» es diptongo y «gí-a» es hiato con tilde obligatoria en la «í»."
       },
       {
         raw: "ortografia", sRaw: ["or", "to", "gra", "fi", "a"],
         final: "ortografía", sFinal: ["or", "to", "gra", "fí", "a"],
-        t: 3, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
-        r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
-      },
-      {
-        raw: "tia", sRaw: ["ti", "a"],
-        final: "tía", sFinal: ["tí", "a"],
-        t: 0, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
       },
       {
         raw: "bahia", sRaw: ["ba", "hi", "a"],
         final: "bahía", sFinal: ["ba", "hí", "a"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato con h intercalada",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato con h intercalada",
         r: "Hiato de vocal abierta + cerrada tónica con «h» intercalada: lleva tilde."
       },
       {
         raw: "ahorro", sRaw: ["a", "ho", "rro"],
         final: "ahorro", sFinal: ["a", "ho", "rro"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato con h (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h (dos abiertas)",
         r: "«a-ho» es hiato de dos vocales abiertas; es llana acabada en vocal sin tilde."
       },
       {
         raw: "cohete", sRaw: ["co", "he", "te"],
         final: "cohete", sFinal: ["co", "he", "te"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato con h (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato con h (dos abiertas)",
         r: "«o-he» es hiato de dos abiertas; es llana terminada en vocal y no lleva tilde."
       },
       {
         raw: "mareo", sRaw: ["ma", "re", "o"],
         final: "mareo", sFinal: ["ma", "re", "o"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) forman hiato; es llana acabada en vocal sin tilde."
       },
       {
         raw: "feo", sRaw: ["fe", "o"],
         final: "feo", sFinal: ["fe", "o"],
-        t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 0, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) forman hiato; es llana acabada en vocal sin tilde."
       },
       {
         raw: "faraon", sRaw: ["fa", "ra", "on"],
         final: "faraón", sFinal: ["fa", "ra", "ón"],
-        t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (a + o) se separan; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "campeon", sRaw: ["cam", "pe", "on"],
         final: "campeón", sFinal: ["cam", "pe", "ón"],
-        t: 2, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 2, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "peon", sRaw: ["pe", "on"],
         final: "peón", sFinal: ["pe", "ón"],
-        t: 1, tipo: "aguda", tilde: true, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (e + o) se separan; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "teoria", sRaw: ["te", "o", "ri", "a"],
         final: "teoría", sFinal: ["te", "o", "rí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Doble hiato (e-o / í-a)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Doble hiato (e-o / í-a)",
         r: "«e-o» son dos abiertas y «í-a» lleva tilde obligatoria por ser cerrada tónica + abierta."
       },
       {
         raw: "energia", sRaw: ["e", "ner", "gi", "a"],
         final: "energía", sFinal: ["e", "ner", "gí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato en «gí-a»; la cerrada tónica «í» lleva tilde obligatoria."
       },
       {
         raw: "policia", sRaw: ["po", "li", "ci", "a"],
         final: "policía", sFinal: ["po", "li", "cí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
       },
       {
         raw: "leia", sRaw: ["le", "i", "a"],
         final: "leía", sFinal: ["le", "í", "a"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
         raw: "traia", sRaw: ["tra", "i", "a"],
         final: "traía", sFinal: ["tra", "í", "a"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
         raw: "baules", sRaw: ["ba", "u", "les"],
         final: "baúles", sFinal: ["ba", "ú", "les"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (a) + cerrada tónica (u): lleva tilde en la «ú»."
       },
       {
         raw: "paises", sRaw: ["pa", "i", "ses"],
         final: "países", sFinal: ["pa", "í", "ses"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
         raw: "raices", sRaw: ["ra", "i", "ces"],
         final: "raíces", sFinal: ["ra", "í", "ces"],
-        t: 1, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 1, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (a) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
         raw: "cafeina", sRaw: ["ca", "fe", "i", "na"],
         final: "cafeína", sFinal: ["ca", "fe", "í", "na"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
         raw: "proteina", sRaw: ["pro", "te", "i", "na"],
         final: "proteína", sFinal: ["pro", "te", "í", "na"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato de abierta (e) + cerrada tónica (i): lleva tilde en la «í»."
       },
       {
@@ -3223,30 +3099,6 @@
         r: "Es llana (tónica en «na») y termina en vocal: no lleva tilde."
       },
       {
-        raw: "camino", sRaw: ["ca", "mi", "no"],
-        final: "camino", sFinal: ["ca", "mi", "no"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas",
-        r: "Es llana (tónica en «mi») y acaba en vocal: no lleva tilde."
-      },
-      {
-        raw: "camino", sRaw: ["ca", "mi", "no"],
-        final: "caminó", sFinal: ["ca", "mi", "nó"],
-        t: 2, tipo: "aguda", tilde: true, l: 1, cat: "Directas",
-        r: "Es aguda (tónica en «nó») y termina en vocal: lleva tilde."
-      },
-      {
-        raw: "salto", sRaw: ["sal", "to"],
-        final: "salto", sFinal: ["sal", "to"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
-        r: "Es llana (tónica en «sal») y acaba en vocal: no lleva tilde."
-      },
-      {
-        raw: "salto", sRaw: ["sal", "to"],
-        final: "saltó", sFinal: ["sal", "tó"],
-        t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas y directas",
-        r: "Es aguda (tónica en «tó») y acaba en vocal: lleva tilde."
-      },
-      {
         raw: "cantar", sRaw: ["can", "tar"],
         final: "cantar", sFinal: ["can", "tar"],
         t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Mixtas",
@@ -3275,12 +3127,6 @@
         final: "melones", sFinal: ["me", "lo", "nes"],
         t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
         r: "Es llana (tónica en «lo») y acaba en «s»: no lleva tilde."
-      },
-      {
-        raw: "sofases", sRaw: ["so", "fa", "ses"],
-        final: "sofases", sFinal: ["so", "fa", "ses"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
-        r: "Es llana (tónica en «fa») y termina en «s»: no lleva tilde."
       },
       {
         raw: "ratones", sRaw: ["ra", "to", "nes"],
@@ -3333,31 +3179,31 @@
       {
         raw: "volcanes", sRaw: ["vol", "ca", "nes"],
         final: "volcanes", sFinal: ["vol", "ca", "nes"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
         r: "Es llana (tónica en «ca») y acaba en «s»: no lleva tilde."
       },
       {
         raw: "caimanes", sRaw: ["cai", "ma", "nes"],
         final: "caimanes", sFinal: ["cai", "ma", "nes"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
         r: "Es llana (tónica en «ma») y termina en «s»: no lleva tilde."
       },
       {
         raw: "sillones", sRaw: ["si", "llo", "nes"],
         final: "sillones", sFinal: ["si", "llo", "nes"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
         r: "Es llana (tónica en «llo») y termina en «s»: no lleva tilde."
       },
       {
         raw: "cajones", sRaw: ["ca", "jo", "nes"],
         final: "cajones", sFinal: ["ca", "jo", "nes"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
         r: "Es llana (tónica en «jo») y termina en «s»: no lleva tilde."
       },
       {
         raw: "jamones", sRaw: ["ja", "mo", "nes"],
         final: "jamones", sFinal: ["ja", "mo", "nes"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
         r: "Es llana (tónica en «mo») y acaba en «s»: no lleva tilde."
       },
       {
@@ -3385,12 +3231,6 @@
         r: "Es llana (tónica en «cor») y acaba en vocal: no lleva tilde."
       },
       {
-        raw: "corto", sRaw: ["cor", "to"],
-        final: "cortó", sFinal: ["cor", "tó"],
-        t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Mixtas y directas",
-        r: "Es aguda (tónica en «tó») y acaba en vocal: lleva tilde."
-      },
-      {
         raw: "salir", sRaw: ["sa", "lir"],
         final: "salir", sFinal: ["sa", "lir"],
         t: 1, tipo: "aguda", tilde: false, l: 1, cat: "Directas y mixtas",
@@ -3399,7 +3239,7 @@
       {
         raw: "salio", sRaw: ["sa", "lio"],
         final: "salió", sFinal: ["sa", "lió"],
-        t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y diptongo",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo",
         r: "Es aguda (tónica en «lió») y acaba en vocal: lleva tilde."
       },
       {
@@ -3411,7 +3251,7 @@
       {
         raw: "comio", sRaw: ["co", "mio"],
         final: "comió", sFinal: ["co", "mió"],
-        t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y diptongo",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo",
         r: "Es aguda (tónica en «mió») y acaba en vocal: lleva tilde."
       },
       {
@@ -3423,7 +3263,7 @@
       {
         raw: "vivio", sRaw: ["vi", "vio"],
         final: "vivió", sFinal: ["vi", "vió"],
-        t: 1, tipo: "aguda", tilde: true, l: 1, cat: "Directas y diptongo",
+        t: 1, tipo: "aguda", tilde: true, l: 3, cat: "Directas y diptongo",
         r: "Es aguda (tónica en «vió») y acaba en vocal: lleva tilde."
       },
       {
@@ -3453,7 +3293,7 @@
       {
         raw: "abierto", sRaw: ["a", "bier", "to"],
         final: "abierto", sFinal: ["a", "bier", "to"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Directas y mixtas",
         r: "Es llana (tónica en «bier») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3465,13 +3305,13 @@
       {
         raw: "valiente", sRaw: ["va", "lien", "te"],
         final: "valiente", sFinal: ["va", "lien", "te"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Directas y mixtas",
         r: "Es llana (tónica en «lien») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "amable", sRaw: ["a", "ma", "ble"],
         final: "amable", sFinal: ["a", "ma", "ble"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas",
         r: "Es llana (tónica en «ma») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3479,24 +3319,6 @@
         final: "tímido", sFinal: ["tí", "mi", "do"],
         t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
         r: "Es esdrújula (tónica en «tí»): lleva tilde siempre."
-      },
-      {
-        raw: "valido", sRaw: ["va", "li", "do"],
-        final: "válido", sFinal: ["vá", "li", "do"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
-        r: "Es esdrújula (tónica en «vá»): lleva tilde siempre."
-      },
-      {
-        raw: "liquido", sRaw: ["li", "qui", "do"],
-        final: "líquido", sFinal: ["lí", "qui", "do"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
-        r: "Es esdrújula (tónica en «lí»): lleva tilde siempre."
-      },
-      {
-        raw: "solido", sRaw: ["so", "li", "do"],
-        final: "sólido", sFinal: ["só", "li", "do"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
-        r: "Es esdrújula (tónica en «só»): lleva tilde siempre."
       },
       {
         raw: "epoca", sRaw: ["e", "po", "ca"],
@@ -3517,22 +3339,10 @@
         r: "Es esdrújula (tónica en «ló»): lleva tilde siempre."
       },
       {
-        raw: "fabrica", sRaw: ["fa", "bri", "ca"],
-        final: "fábrica", sFinal: ["fá", "bri", "ca"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
-        r: "Es esdrújula (tónica en «fá»): lleva tilde siempre."
-      },
-      {
         raw: "lamina", sRaw: ["la", "mi", "na"],
         final: "lámina", sFinal: ["lá", "mi", "na"],
         t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
         r: "Es esdrújula (tónica en «lá»): lleva tilde siempre."
-      },
-      {
-        raw: "sabana", sRaw: ["sa", "ba", "na"],
-        final: "sábana", sFinal: ["sá", "ba", "na"],
-        t: 0, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
-        r: "Es esdrújula (tónica en «sá»): lleva tilde siempre."
       },
       {
         raw: "banana", sRaw: ["ba", "na", "na"],
@@ -3555,7 +3365,7 @@
       {
         raw: "botella", sRaw: ["bo", "te", "lla"],
         final: "botella", sFinal: ["bo", "te", "lla"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas",
         r: "Es llana (tónica en «te») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3573,7 +3383,7 @@
       {
         raw: "abecedario", sRaw: ["a", "be", "ce", "da", "rio"],
         final: "abecedario", sFinal: ["a", "be", "ce", "da", "rio"],
-        t: 3, tipo: "llana", tilde: false, l: 1, cat: "Directas y diptongo",
+        t: 3, tipo: "llana", tilde: false, l: 3, cat: "Directas y diptongo",
         r: "Es llana (tónica en «da») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3597,13 +3407,13 @@
       {
         raw: "roble", sRaw: ["ro", "ble"],
         final: "roble", sFinal: ["ro", "ble"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Directas",
+        t: 0, tipo: "llana", tilde: false, l: 2, cat: "Directas",
         r: "Es llana (tónica en «ro») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "sauce", sRaw: ["sau", "ce"],
         final: "sauce", sFinal: ["sau", "ce"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Diptongo y directa",
+        t: 0, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y directa",
         r: "Es llana (tónica en «sau») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3615,7 +3425,7 @@
       {
         raw: "eucalipto", sRaw: ["eu", "ca", "lip", "to"],
         final: "eucalipto", sFinal: ["eu", "ca", "lip", "to"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Diptongo y mixtas",
+        t: 2, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y mixtas",
         r: "Es llana (tónica en «lip») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3657,7 +3467,7 @@
       {
         raw: "ciudades", sRaw: ["ciu", "da", "des"],
         final: "ciudades", sFinal: ["ciu", "da", "des"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Diptongo y directas",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo y directas",
         r: "Es llana (tónica en «da») y acaba en «s»: no lleva tilde."
       },
       {
@@ -3711,7 +3521,7 @@
       {
         raw: "alegres", sRaw: ["a", "le", "gres"],
         final: "alegres", sFinal: ["a", "le", "gres"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y trabada",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas y trabada",
         r: "Es llana (tónica en «le») y acaba en «s»: no lleva tilde."
       },
       {
@@ -3747,19 +3557,19 @@
       {
         raw: "ancho", sRaw: ["an", "cho"],
         final: "ancho", sFinal: ["an", "cho"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y dígrafo",
+        t: 0, tipo: "llana", tilde: false, l: 2, cat: "Mixtas y dígrafo",
         r: "Es llana (tónica en «an») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "estrecho", sRaw: ["es", "tre", "cho"],
         final: "estrecho", sFinal: ["es", "tre", "cho"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Inversas, trabada y dígrafo",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Inversas, trabada y dígrafo",
         r: "Es llana (tónica en «tre») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "profundo", sRaw: ["pro", "fun", "do"],
         final: "profundo", sFinal: ["pro", "fun", "do"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Trabada y mixtas",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Trabada y mixtas",
         r: "Es llana (tónica en «fun») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3771,7 +3581,7 @@
       {
         raw: "grueso", sRaw: ["grue", "so"],
         final: "grueso", sFinal: ["grue", "so"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Trabada, diptongo y directa",
+        t: 0, tipo: "llana", tilde: false, l: 3, cat: "Trabada, diptongo y directa",
         r: "Es llana (tónica en «grue») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3819,19 +3629,19 @@
       {
         raw: "plato", sRaw: ["pla", "to"],
         final: "plato", sFinal: ["pla", "to"],
-        t: 0, tipo: "llana", tilde: false, l: 1, cat: "Trabada y directa",
+        t: 0, tipo: "llana", tilde: false, l: 2, cat: "Trabada y directa",
         r: "Es llana (tónica en «pla») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "cuchillo", sRaw: ["cu", "chi", "llo"],
         final: "cuchillo", sFinal: ["cu", "chi", "llo"],
-        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Directas y dígrafo ll",
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Directas y dígrafo ll",
         r: "Es llana (tónica en «chi») y acaba en vocal: no lleva tilde."
       },
       {
         raw: "servilleta", sRaw: ["ser", "vi", "lle", "ta"],
         final: "servilleta", sFinal: ["ser", "vi", "lle", "ta"],
-        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas, dígrafo ll y directa",
+        t: 2, tipo: "llana", tilde: false, l: 2, cat: "Mixtas, dígrafo ll y directa",
         r: "Es llana (tónica en «lle») y acaba en vocal: no lleva tilde."
       },
       {
@@ -3913,12 +3723,6 @@
         r: "Grupo «cl» en «cli»; es llana acabada en vocal sin tilde."
       },
       {
-        raw: "club", sRaw: ["club"],
-        final: "club", sFinal: ["club"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (cl)",
-        r: "Monosílabo agudo con grupo «cl» acabado en «b»: no lleva tilde."
-      },
-      {
         raw: "bicicleta", sRaw: ["bi", "ci", "cle", "ta"],
         final: "bicicleta", sFinal: ["bi", "ci", "cle", "ta"],
         t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (cl)",
@@ -3982,13 +3786,7 @@
         raw: "ladron", sRaw: ["la", "dron"],
         final: "ladrón", sFinal: ["la", "drón"],
         t: 1, tipo: "aguda", tilde: true, l: 2, cat: "Trabadas (dr)",
-        r: "Grupo «dr» en «dro»; es aguda acabada en «n» y lleva tilde."
-      },
-      {
-        raw: "flan", sRaw: ["flan"],
-        final: "flan", sFinal: ["flan"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (fl)",
-        r: "Monosílabo agudo con grupo «fl» acabado en «n»: no lleva tilde."
+        r: "Grupo «dr» en «drón»; es aguda acabada en «n» y lleva tilde."
       },
       {
         raw: "flaco", sRaw: ["fla", "co"],
@@ -4115,12 +3913,6 @@
         final: "comprador", sFinal: ["com", "pra", "dor"],
         t: 2, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (pr)",
         r: "Grupo «pr» en «pra»; es aguda acabada en «r» sin tilde."
-      },
-      {
-        raw: "tres", sRaw: ["tres"],
-        final: "tres", sFinal: ["tres"],
-        t: 0, tipo: "aguda", tilde: false, l: 2, cat: "Trabadas (tr)",
-        r: "Monosílabo agudo con grupo «tr» acabado en «s»: no lleva tilde."
       },
       {
         raw: "tristeza", sRaw: ["tris", "te", "za"],
@@ -4287,44 +4079,134 @@
       {
         raw: "relojeria", sRaw: ["re", "lo", "je", "ri", "a"],
         final: "relojería", sFinal: ["re", "lo", "je", "rí", "a"],
-        t: 3, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 3, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»."
       },
       {
         raw: "libreria", sRaw: ["li", "bre", "ri", "a"],
         final: "librería", sFinal: ["li", "bre", "rí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato (vocal cerrada tónica)",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato (vocal cerrada tónica)",
         r: "Hiato en «rí-a»; lleva tilde obligatoria en la «í»."
       },
       {
         raw: "joyeria", sRaw: ["jo", "ye", "ri", "a"],
         final: "joyería", sFinal: ["jo", "ye", "rí", "a"],
-        t: 2, tipo: "llana", tilde: true, l: 4, cat: "Hiato en «rí-a»",
+        t: 2, tipo: "llana", tilde: true, l: 3, cat: "Hiato en «rí-a»",
         r: "Hiato de cerrada tónica (i) + abierta (a): lleva tilde en la «í»."
       },
       {
         raw: "maestro", sRaw: ["ma", "es", "tro"],
         final: "maestro", sFinal: ["ma", "es", "tro"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (a + e) forman hiato; es llana acabada en vocal sin tilde."
       },
       {
         raw: "aorta", sRaw: ["a", "or", "ta"],
         final: "aorta", sFinal: ["a", "or", "ta"],
-        t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (a + o) forman hiato; es llana acabada en vocal sin tilde."
       },
       {
         raw: "sainete", sRaw: ["sai", "ne", "te"],
         final: "sainete", sFinal: ["sai", "ne", "te"],
-        t: 1, tipo: "llana", tilde: false, l: 4, cat: "Diptongo (ai)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Diptongo (ai)",
         r: "«ai» es diptongo; es llana acabada en vocal sin tilde."
       },
       {
         raw: "oasis", sRaw: ["o", "a", "sis"],
         final: "oasis", sFinal: ["o", "a", "sis"],
-        t: 0, tipo: "llana", tilde: false, l: 4, cat: "Hiato (dos abiertas)",
+        t: 1, tipo: "llana", tilde: false, l: 3, cat: "Hiato (dos abiertas)",
         r: "Dos vocales abiertas (o + a) forman hiato; es llana acabada en «s» sin tilde."
+      },
+      {
+        raw: "cantimplora", sRaw: ["can", "tim", "plo", "ra"],
+        final: "cantimplora", sFinal: ["can", "tim", "plo", "ra"],
+        t: 2, tipo: "llana", tilde: false, l: 2, cat: "Trabadas (pl)",
+        r: "Grupo «pl» en «plo»; es llana acabada en vocal sin tilde."
+      },
+      {
+        raw: "espectaculo", sRaw: ["es", "pec", "ta", "cu", "lo"],
+        final: "espectáculo", sFinal: ["es", "pec", "tá", "cu", "lo"],
+        t: 2, tipo: "esdrujula", tilde: true, l: 1, cat: "Inversas y directas",
+        r: "Es esdrújula (tónica en «tá»): lleva tilde siempre."
+      },
+      {
+        raw: "obstaculo", sRaw: ["obs", "ta", "cu", "lo"],
+        final: "obstáculo", sFinal: ["obs", "tá", "cu", "lo"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas",
+        r: "Es esdrújula (tónica en «tá»): lleva tilde siempre."
+      },
+      {
+        raw: "piramides", sRaw: ["pi", "ra", "mi", "des"],
+        final: "pirámides", sFinal: ["pi", "rá", "mi", "des"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas y mixtas",
+        r: "Es esdrújula (tónica en «rá»): lleva tilde siempre."
+      },
+      {
+        raw: "mariposa", sRaw: ["ma", "ri", "po", "sa"],
+        final: "mariposa", sFinal: ["ma", "ri", "po", "sa"],
+        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas",
+        r: "Es llana (tónica en «po») y acaba en vocal: no lleva tilde."
+      },
+      {
+        raw: "relampago", sRaw: ["re", "lam", "pa", "go"],
+        final: "relámpago", sFinal: ["re", "lám", "pa", "go"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Mixtas y directas",
+        r: "Es esdrújula (tónica en «lám»): lleva tilde siempre."
+      },
+      {
+        raw: "muralla", sRaw: ["mu", "ra", "lla"],
+        final: "muralla", sFinal: ["mu", "ra", "lla"],
+        t: 1, tipo: "llana", tilde: false, l: 2, cat: "Dígrafo ll",
+        r: "Dígrafo «ll» en «lla»; es llana acabada en vocal sin tilde."
+      },
+      {
+        raw: "esmeralda", sRaw: ["es", "me", "ral", "da"],
+        final: "esmeralda", sFinal: ["es", "me", "ral", "da"],
+        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Inversas y mixtas",
+        r: "Es llana (tónica en «ral») y acaba en vocal: no lleva tilde."
+      },
+      {
+        raw: "termometro", sRaw: ["ter", "mo", "me", "tro"],
+        final: "termómetro", sFinal: ["ter", "mó", "me", "tro"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 2, cat: "Trabadas (tr)",
+        r: "Grupo «tr» en «tro»; es esdrújula (tónica en «mó») y lleva tilde."
+      },
+      {
+        raw: "caramelo", sRaw: ["ca", "ra", "me", "lo"],
+        final: "caramelo", sFinal: ["ca", "ra", "me", "lo"],
+        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Directas",
+        r: "Es llana (tónica en «me») y acaba en vocal: no lleva tilde."
+      },
+      {
+        raw: "mandarina", sRaw: ["man", "da", "ri", "na"],
+        final: "mandarina", sFinal: ["man", "da", "ri", "na"],
+        t: 2, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
+        r: "Es llana (tónica en «ri») y acaba en vocal: no lleva tilde."
+      },
+      {
+        raw: "tortuga", sRaw: ["tor", "tu", "ga"],
+        final: "tortuga", sFinal: ["tor", "tu", "ga"],
+        t: 1, tipo: "llana", tilde: false, l: 1, cat: "Mixtas y directas",
+        r: "Es llana (tónica en «tu») y acaba en vocal: no lleva tilde."
+      },
+      {
+        raw: "pelicano", sRaw: ["pe", "li", "ca", "no"],
+        final: "pelícano", sFinal: ["pe", "lí", "ca", "no"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
+        r: "Es esdrújula (tónica en «lí»): lleva tilde siempre."
+      },
+      {
+        raw: "hipopotamo", sRaw: ["hi", "po", "po", "ta", "mo"],
+        final: "hipopótamo", sFinal: ["hi", "po", "pó", "ta", "mo"],
+        t: 2, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
+        r: "Es esdrújula (tónica en «pó»): lleva tilde siempre."
+      },
+      {
+        raw: "libelula", sRaw: ["li", "be", "lu", "la"],
+        final: "libélula", sFinal: ["li", "bé", "lu", "la"],
+        t: 1, tipo: "esdrujula", tilde: true, l: 1, cat: "Directas",
+        r: "Es esdrújula (tónica en «bé»): lleva tilde siempre."
       }
     ];
 
@@ -4349,16 +4231,14 @@
     const LEVEL_NAMES = {
       1: "Nivel 1 · Directas e inversas",
       2: "Nivel 2 · Trabadas y dígrafos",
-      3: "Nivel 3 · Diptongos y triptongos",
-      4: "Nivel 4 · Hiatos",
-      5: "Nivel 5 · Todos los tipos mezclados"
+      3: "Nivel 3 · Diptongos, triptongos e hiatos",
+      4: "Nivel 4 · Todos los tipos mezclados"
     };
 
     const TIPO_LABELS = {
       aguda: "Aguda",
       llana: "Llana",
-      esdrujula: "Esdrújula",
-      sobresdrujula: "Sobresdrújula"
+      esdrujula: "Esdrújula"
     };
 
     /* =========================================================================
@@ -4474,107 +4354,120 @@
     }
 
     function startGame() {
-      playTone("tap");
+      playTone("step");
       if (state.mode === "guided") {
         state.level = 1;
         state.guidedStreakUp = 0;
         state.guidedFailStreak = 0;
       }
-      state.usedWords.clear();
-
       document.getElementById("viewSetup").style.display = "none";
       document.getElementById("viewPlay").style.display = "block";
       document.getElementById("levelNav").classList.add("visible");
       document.getElementById("btnHome").style.display = "inline-flex";
-
-      hideLevelToast();
-      syncLevelUI();
+      syncTopLevelUI();
       nextWord();
-    }
-
-    function togglePlayMode() {
-      playTone("tap");
-      state.mode = state.mode === "guided" ? "manual" : "guided";
-      if (state.mode === "guided") {
-        state.guidedStreakUp = 0;
-        state.guidedFailStreak = 0;
-        showLevelToast("🧭 Modo Guiado activado: subirás de nivel cada 3 palabras perfectas.", false);
-      } else {
-        hideLevelToast();
-      }
-      syncLevelUI();
     }
 
     function changeManualLevel(lvl) {
       playTone("tap");
       state.mode = "manual";
       state.level = Number(lvl);
-      state.usedWords.clear();
-      hideLevelToast();
-      syncLevelUI();
+      syncTopLevelUI();
+      showToast(`Modo Manual: ${LEVEL_NAMES[state.level]}`, false);
       nextWord();
     }
 
-    function syncLevelUI() {
-      document.querySelectorAll(".level-tab").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.lvl) === state.level);
+    function togglePlayMode() {
+      playTone("tap");
+      if (state.mode === "guided") {
+        state.mode = "manual";
+        showToast("Cambiado a Selección Manual de Nivel", false);
+      } else {
+        state.mode = "guided";
+        state.guidedStreakUp = 0;
+        state.guidedFailStreak = 0;
+        showToast("Modo Guiado activado: avanza cada 3 palabras sin error", false);
+      }
+      syncTopLevelUI();
+    }
+
+    function syncTopLevelUI() {
+      document.querySelectorAll(".level-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.lvl) === state.level);
       });
+
+      const modeBadge = document.getElementById("btnToggleMode");
+      if (state.mode === "guided") {
+        modeBadge.className = "mode-badge guided";
+        modeBadge.innerHTML = "🧭 Modo Guiado";
+      } else {
+        modeBadge.className = "mode-badge manual";
+        modeBadge.innerHTML = "🎛️ Nivel Manual";
+      }
 
       document.getElementById("currentLevelBadge").textContent = LEVEL_NAMES[state.level];
 
-      const btnMode = document.getElementById("btnToggleMode");
       const guidedBox = document.getElementById("guidedProgressBox");
-
       if (state.mode === "guided") {
-        btnMode.className = "mode-badge guided";
-        btnMode.textContent = "🧭 Modo Guiado (Auto)";
         guidedBox.style.display = "flex";
-        document.getElementById("guidedLevelLabel").textContent = `Nivel ${state.level}/5`;
-        document.querySelectorAll("#guidedDots .g-dot").forEach((d, i) => {
-          d.classList.toggle("filled", i < state.guidedStreakUp);
-        });
+        document.getElementById("guidedLevelLabel").textContent =
+          state.level < 4 ? `Nivel ${state.level}/4 · Sube con 3 sin fallo` : `Nivel máximo (4/4)`;
+        const dots = document.querySelectorAll("#guidedDots .g-dot");
+        dots.forEach((d, i) => d.classList.toggle("filled", i < state.guidedStreakUp));
       } else {
-        btnMode.className = "mode-badge manual";
-        btnMode.textContent = "🎛️ Nivel Manual";
         guidedBox.style.display = "none";
       }
     }
 
-    /* =========================================================================
-       SELECCIÓN DE PALABRA Y FLUJO DE 4 PASOS
-       ========================================================================= */
-    function pickWord() {
-      const pool = state.level === 5
-        ? WORDS
-        : WORDS.filter(item => item.l === state.level);
+    let toastTimer = null;
+    function showToast(msg, isDown = false) {
+      const el = document.getElementById("levelToast");
+      el.textContent = msg;
+      el.className = "level-toast visible" + (isDown ? " down" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("visible");
+      }, 3600);
+    }
 
-      let fresh = pool.filter(item => !state.usedWords.has(item.final));
-      if (fresh.length === 0) {
-        pool.forEach(item => state.usedWords.delete(item.final));
-        fresh = pool;
+    /* =========================================================================
+       SELECCIÓN DE PALABRA SEGÚN NIVEL
+       ========================================================================= */
+    function pickWordForCurrentLevel() {
+      const pool = state.level === 4
+        ? WORDS
+        : WORDS.filter(w => w.l === state.level);
+
+      let candidates = pool.filter(w => !state.usedWords.has(w.final));
+      if (candidates.length === 0) {
+        pool.forEach(w => state.usedWords.delete(w.final));
+        candidates = pool;
       }
 
-      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
       state.usedWords.add(chosen.final);
       return chosen;
     }
 
+    /* =========================================================================
+       FLUJO PRINCIPAL DE LOS 4 PASOS POR PALABRA
+       ========================================================================= */
     function nextWord() {
-      state.currentWord = pickWord();
+      const w = pickWordForCurrentLevel();
+      state.currentWord = w;
       state.currentStep = 1;
       state.hadMistakeInWord = false;
       state.cuts = new Set();
 
       document.getElementById("feedbackPanel").classList.remove("visible");
-      document.getElementById("stepStage").style.display = "block";
-      hideInlineHint();
-      syncLevelUI();
+      hideHint();
+      syncTopLevelUI();
       renderCurrentStep();
     }
 
-    function updateStepperVisuals() {
+    function updateStepperUI() {
       for (let i = 1; i <= 4; i++) {
-        const chip = document.getElementById(`stepChip${i}`);
+        const chip = document.getElementById("stepChip" + i);
         chip.classList.remove("active", "done");
         if (i < state.currentStep) {
           chip.classList.add("done");
@@ -4586,128 +4479,148 @@
           chip.querySelector(".step-badge").textContent = String(i);
         }
       }
+    }
 
-      const memBar = document.getElementById("wordMemoryBar");
+    function renderWordMemory() {
+      const bar = document.getElementById("wordMemoryBar");
       const w = state.currentWord;
-      let badges = "";
+      const items = [];
 
       if (state.currentStep >= 2) {
-        badges += `<span class="mem-badge">✂️ ${w.sRaw.join(" - ")}</span>`;
+        items.push(`<span class="mem-badge">✂️ Sílabas: <strong>${w.sRaw.join(" · ")}</strong></span>`);
       }
       if (state.currentStep >= 3) {
-        badges += `<span class="mem-badge tonic">🔴 Tónica: ${w.sRaw[w.t]}</span>`;
+        items.push(`<span class="mem-badge tonic">🔊 Tónica: <strong>${w.sRaw[w.t]}</strong></span>`);
       }
       if (state.currentStep >= 4) {
-        badges += `<span class="mem-badge type">🏷️ ${TIPO_LABELS[w.tipo]}</span>`;
+        items.push(`<span class="mem-badge type">🏷️ ${TIPO_LABELS[w.tipo]}</span>`);
       }
-      memBar.innerHTML = badges;
+
+      bar.innerHTML = items.join("");
     }
 
-    function showInlineHint(msg) {
-      const box = document.getElementById("inlineHint");
-      box.textContent = msg;
-      box.classList.add("visible");
+    function showHint(msg) {
+      const el = document.getElementById("inlineHint");
+      el.innerHTML = msg;
+      el.classList.add("visible");
     }
 
-    function hideInlineHint() {
-      document.getElementById("inlineHint").classList.remove("visible");
+    function hideHint() {
+      const el = document.getElementById("inlineHint");
+      el.classList.remove("visible");
     }
 
     function renderCurrentStep() {
-      hideInlineHint();
-      updateStepperVisuals();
+      updateStepperUI();
+      renderWordMemory();
+      hideHint();
 
-      if (state.currentStep === 1) renderStep1Syllables();
-      else if (state.currentStep === 2) renderStep2Tonic();
-      else if (state.currentStep === 3) renderStep3Classify();
-      else if (state.currentStep === 4) renderStep4Tilde();
+      const step = state.currentStep;
+      if (step === 1) renderStep1Syllables();
+      else if (step === 2) renderStep2Tonic();
+      else if (step === 3) renderStep3Type();
+      else if (step === 4) renderStep4Tilde();
     }
 
     /* -------------------------------------------------------------------------
-       PASO 1: SEPARAR EN SÍLABAS (SIN TILDE GRÁFICA)
+       PASO 1: SEPARAR EN SÍLABAS (SIN TILDE PARA NO DAR PISTAS)
        ------------------------------------------------------------------------- */
     function renderStep1Syllables() {
       const w = state.currentWord;
-      const letters = Array.from(w.raw);
+      const stage = document.getElementById("stepStage");
+
+      if (w.raw.length === 1) {
+        state.currentStep = 2;
+        renderCurrentStep();
+        return;
+      }
 
       let html = `
         <div class="step-prompt">
           <h3>Paso 1 · Separa la palabra en sílabas</h3>
-          <p>Se muestra sin tilde para que descubras su estructura. Toca entre las letras para marcar los cortes.</p>
+          <p>Pulsa entre las letras donde se corta cada sílaba y luego pulsa comprobar.</p>
         </div>
-        <div class="splitter-wrap">
+        <div class="splitter-wrap" id="splitterWrap">
       `;
 
-      letters.forEach((ch, idx) => {
+      const chars = [...w.raw];
+      chars.forEach((ch, idx) => {
         html += `<div class="letter-tile">${ch}</div>`;
-        if (idx < letters.length - 1) {
-          const active = state.cuts.has(idx + 1);
-          html += `<button type="button" class="cut-slot ${active ? "active" : ""}" onclick="toggleCut(${idx + 1}, this)">${active ? "|" : "·"}</button>`;
+        if (idx < chars.length - 1) {
+          const isCut = state.cuts.has(idx + 1);
+          html += `<button type="button" class="cut-slot ${isCut ? "active" : ""}" onclick="toggleCut(${idx + 1})">${isCut ? "✂" : "·"}</button>`;
         }
       });
 
-      html += `</div>
-        <div class="preview-syllables" id="previewSyllables">${getUserSyllables().join(" - ")}</div>
-        <button class="btn-primary" style="max-width:280px; margin:0 auto; display:block;" onclick="validateStep1()">Comprobar sílabas ✓</button>
+      html += `
+        </div>
+        <div class="preview-syllables" id="syllablePreview">${buildCutPreview(w.raw, state.cuts)}</div>
+        <div style="text-align:center;">
+          <button type="button" class="btn-primary" style="max-width:290px;" onclick="validateStep1()">Comprobar sílabas ✓</button>
+        </div>
       `;
 
-      document.getElementById("stepStage").innerHTML = html;
+      stage.innerHTML = html;
     }
 
-    function toggleCut(pos, btn) {
+    function toggleCut(pos) {
       playTone("tap");
-      hideInlineHint();
-      if (state.cuts.has(pos)) {
-        state.cuts.delete(pos);
-        btn.classList.remove("active");
-        btn.textContent = "·";
-      } else {
-        state.cuts.add(pos);
-        btn.classList.add("active");
-        btn.textContent = "|";
-      }
-      document.getElementById("previewSyllables").textContent = getUserSyllables().join(" - ");
+      if (state.cuts.has(pos)) state.cuts.delete(pos);
+      else state.cuts.add(pos);
+      renderStep1Syllables();
     }
 
-    function getUserSyllables() {
-      const raw = state.currentWord.raw;
-      const sorted = Array.from(state.cuts).sort((a, b) => a - b);
-      const res = [];
+    function buildCutPreview(word, cutsSet) {
+      const sorted = [...cutsSet].sort((a, b) => a - b);
+      const parts = [];
       let prev = 0;
       for (const c of sorted) {
-        res.push(raw.slice(prev, c));
+        parts.push(word.slice(prev, c));
         prev = c;
       }
-      res.push(raw.slice(prev));
-      return res;
+      parts.push(word.slice(prev));
+      return parts.join(" - ");
+    }
+
+    function getExpectedCutPositions(sRaw) {
+      const expected = [];
+      let acc = 0;
+      for (let i = 0; i < sRaw.length - 1; i++) {
+        acc += sRaw[i].length;
+        expected.push(acc);
+      }
+      return expected;
     }
 
     function validateStep1() {
-      const userSyls = getUserSyllables();
-      const target = state.currentWord.sRaw;
-      const ok = userSyls.length === target.length && userSyls.every((v, i) => v === target[i]);
+      const w = state.currentWord;
+      const expected = getExpectedCutPositions(w.sRaw);
+      const user = [...state.cuts].sort((a, b) => a - b);
+      const isCorrect = expected.length === user.length && expected.every((v, i) => v === user[i]);
 
-      if (ok) {
+      if (isCorrect) {
         playTone("step");
         state.currentStep = 2;
         renderCurrentStep();
       } else {
         state.hadMistakeInWord = true;
         playTone("bad");
-        showInlineHint(`Esa división (${userSyls.join(" - ")}) no es exacta. Recuerda no separar grupos trabados ni diptongos, y sí separar los hiatos.`);
+        const count = w.sRaw.length;
+        showHint(`❌ Esa separación no es correcta. Pista: esta palabra tiene <strong>${count} ${count === 1 ? "sílaba" : "sílabas"}</strong>. Revisa diptongos, hiatos o grupos consonánticos.`);
       }
     }
 
     /* -------------------------------------------------------------------------
-       PASO 2: SEÑALAR LA SÍLABA TÓNICA
+       PASO 2: LOCALIZAR LA SÍLABA TÓNICA
        ------------------------------------------------------------------------- */
     function renderStep2Tonic() {
       const w = state.currentWord;
+      const stage = document.getElementById("stepStage");
 
       let html = `
         <div class="step-prompt">
           <h3>Paso 2 · ¿Cuál es la sílaba tónica?</h3>
-          <p>Pronuncia la palabra en voz alta y pulsa sobre la sílaba que recibe el golpe de voz más fuerte.</p>
+          <p>Pronuncia la palabra en voz alta y pulsa la sílaba que suena más fuerte.</p>
         </div>
         <div class="syllable-choices">
       `;
@@ -4717,249 +4630,239 @@
       });
 
       html += `</div>`;
-      document.getElementById("stepStage").innerHTML = html;
+      stage.innerHTML = html;
     }
 
-    function validateStep2(idx, btn) {
+    function validateStep2(selectedIdx, btnEl) {
       const w = state.currentWord;
-      if (idx === w.t) {
+      if (selectedIdx === w.t) {
         playTone("step");
-        state.currentStep = 3;
-        renderCurrentStep();
+        btnEl.classList.add("correct-tonica");
+        document.querySelectorAll(".syl-btn").forEach(b => b.disabled = true);
+        setTimeout(() => {
+          state.currentStep = 3;
+          renderCurrentStep();
+        }, 340);
       } else {
         state.hadMistakeInWord = true;
         playTone("bad");
-        btn.classList.add("wrong");
-        setTimeout(() => btn.classList.remove("wrong"), 350);
-        showInlineHint(`«${w.sRaw[idx]}» es una sílaba átona. Prueba a pronunciar la palabra cargando la voz en otra sílaba.`);
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
+        showHint(`❌ «${w.sRaw[selectedIdx]}» es una sílaba átona. Prueba a alargar cada sílaba al pronunciar <em>${w.raw}</em>.`);
       }
     }
 
     /* -------------------------------------------------------------------------
-       PASO 3: CLASIFICAR (AGUDA, LLANA, ESDRÚJULA O SOBRESDRÚJULA)
+       PASO 3: CLASIFICAR LA PALABRA (AGUDA, LLANA, ESDRÚJULA...)
        ------------------------------------------------------------------------- */
-    function renderStep3Classify() {
+    function renderStep3Type() {
       const w = state.currentWord;
+      const stage = document.getElementById("stepStage");
 
-      let visualSyllables = `<div class="syllables-visual-row">`;
-      w.sRaw.forEach((syl, idx) => {
-        const isT = idx === w.t;
-        visualSyllables += `<div class="visual-syl-box ${isT ? "is-tonic" : ""}">${syl}</div>`;
-      });
-      visualSyllables += `</div>`;
+      const sylVisual = w.sRaw.map((syl, idx) => `
+        <div class="visual-syl-box ${idx === w.t ? "is-tonic" : ""}">${syl}</div>
+      `).join("");
 
-      const options = [
-        { id: "aguda", label: "Aguda", desc: "Última sílaba tónica" },
-        { id: "llana", label: "Llana", desc: "Penúltima sílaba tónica" },
-        { id: "esdrujula", label: "Esdrújula", desc: "Antepenúltima sílaba tónica" },
-        { id: "sobresdrujula", label: "Sobresdrújula", desc: "Anterior a la antepenúltima" }
+      const choices = [
+        { id: "aguda", label: "Aguda", desc: "Tónica en la última sílaba" },
+        { id: "llana", label: "Llana", desc: "Tónica en la penúltima sílaba" },
+        { id: "esdrujula", label: "Esdrújula", desc: "Tónica en la antepenúltima" }
       ];
 
-      let html = `
+      stage.innerHTML = `
         <div class="step-prompt">
           <h3>Paso 3 · ¿Qué tipo de palabra es?</h3>
-          <p>Fíjate en la posición que ocupa la sílaba tónica empezando a contar desde el final.</p>
+          <p>Fíjate en la posición de la sílaba tónica destacada en rojo empezando por el final.</p>
         </div>
-        <div style="text-align:center;">${visualSyllables}</div>
+        <div style="text-align:center;">
+          <div class="syllables-visual-row">${sylVisual}</div>
+        </div>
         <div class="options-grid">
+          ${choices.map(c => `
+            <button type="button" class="opt-btn" onclick="validateStep3('${c.id}', this)">
+              <span>${c.label}</span>
+              <small>${c.desc}</small>
+            </button>
+          `).join("")}
+        </div>
       `;
-
-      options.forEach(opt => {
-        html += `
-          <button type="button" class="opt-btn" onclick="validateStep3('${opt.id}', this)">
-            <span>${opt.label}</span>
-            <small>${opt.desc}</small>
-          </button>
-        `;
-      });
-
-      html += `</div>`;
-      document.getElementById("stepStage").innerHTML = html;
     }
 
-    function validateStep3(chosenTipo, btn) {
+    function validateStep3(chosenTipo, btnEl) {
       const w = state.currentWord;
       if (chosenTipo === w.tipo) {
         playTone("step");
-        state.currentStep = 4;
-        renderCurrentStep();
+        btnEl.classList.add("correct");
+        document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+        setTimeout(() => {
+          state.currentStep = 4;
+          renderCurrentStep();
+        }, 340);
       } else {
         state.hadMistakeInWord = true;
         playTone("bad");
-        btn.classList.add("wrong");
-        setTimeout(() => btn.classList.remove("wrong"), 350);
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
+
         const posFromEnd = w.sRaw.length - w.t;
-        const hintPos = posFromEnd === 1 ? "la última" : posFromEnd === 2 ? "la penúltima" : "la antepenúltima";
-        showInlineHint(`Fíjate bien: la sílaba tónica «${w.sRaw[w.t]}» ocupa ${hintPos} posición.`);
+        const posNames = { 1: "última", 2: "penúltima", 3: "antepenúltima" };
+        const posText = posNames[posFromEnd] || "anterior a la antepenúltima";
+        showHint(`❌ No es ${TIPO_LABELS[chosenTipo].toLowerCase()}. Cuenta desde el final: «${w.sRaw[w.t]}» ocupa la <strong>${posText}</strong> posición.`);
       }
     }
 
     /* -------------------------------------------------------------------------
        PASO 4: DECIDIR SI LLEVA TILDE O NO
        ------------------------------------------------------------------------- */
-    function renderStep4Tilde() {
-      const w = state.currentWord;
-
-      // Construimos la variante con tilde si la palabra original no la tenía,
-      // para mostrar siempre ambas opciones visuales al alumno
-      const wordWithoutTilde = w.raw;
-      const wordWithTilde = w.tilde ? w.final : buildSimulatedTildeWord(w);
-
-      let html = `
-        <div class="step-prompt">
-          <h3>Paso 4 · ¿Lleva tilde o no?</h3>
-          <p>Aplica la regla de acentuación para las palabras <strong>${TIPO_LABELS[w.tipo].toLowerCase()}s</strong> y elige la escritura correcta.</p>
-        </div>
-
-        <div class="tilde-stage">
-          <div class="tilde-choices-grid">
-            <button type="button" class="tilde-choice-btn" onclick="validateStep4(false, this)">
-              <span class="word-preview">${wordWithoutTilde}</span>
-              <span class="choice-desc">Sin tilde</span>
-            </button>
-
-            <button type="button" class="tilde-choice-btn" onclick="validateStep4(true, this)">
-              <span class="word-preview">${wordWithTilde}</span>
-              <span class="choice-desc">Con tilde en «${w.tilde ? w.sFinal[w.t] : addTildeToSyllable(w.sRaw[w.t])}»</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("stepStage").innerHTML = html;
-    }
-
     function addTildeToSyllable(syl) {
       const map = { a: "á", e: "é", i: "í", o: "ó", u: "ú", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú" };
-      // Priorizar vocal abierta (a, e, o) si existe en la sílaba
-      for (const openV of ["a", "e", "o", "A", "E", "O"]) {
-        if (syl.includes(openV)) {
-          return syl.replace(openV, map[openV]);
+      const open = ["a", "e", "o", "A", "E", "O"];
+      for (let i = 0; i < syl.length; i++) {
+        if (open.includes(syl[i])) {
+          return syl.slice(0, i) + map[syl[i]] + syl.slice(i + 1);
         }
       }
-      // Si solo hay cerradas (i, u), acentuar la última cerrada
-      const chars = Array.from(syl);
-      for (let i = chars.length - 1; i >= 0; i--) {
-        if (map[chars[i]]) {
-          chars[i] = map[chars[i]];
-          return chars.join("");
+      for (let i = syl.length - 1; i >= 0; i--) {
+        if (map[syl[i]]) {
+          return syl.slice(0, i) + map[syl[i]] + syl.slice(i + 1);
         }
       }
       return syl;
     }
 
     function buildSimulatedTildeWord(w) {
-      const copy = [...w.sRaw];
-      copy[w.t] = addTildeToSyllable(copy[w.t]);
-      return copy.join("");
+      if (w.tilde) return w.final;
+      return w.sRaw.map((syl, idx) => idx === w.t ? addTildeToSyllable(syl) : syl).join("");
     }
 
-    function validateStep4(userSaysTilde, btn) {
+    function renderStep4Tilde() {
       const w = state.currentWord;
-      if (userSaysTilde === w.tilde) {
-        completeWordSuccess();
+      const stage = document.getElementById("stepStage");
+
+      const sylVisual = w.sRaw.map((syl, idx) => `
+        <div class="visual-syl-box ${idx === w.t ? "is-tonic" : ""}">${syl}</div>
+      `).join("");
+
+      const wordWithoutTilde = w.raw;
+      const wordWithTilde = buildSimulatedTildeWord(w);
+      const order = Math.random() < 0.5 ? [false, true] : [true, false];
+
+      stage.innerHTML = `
+        <div class="step-prompt">
+          <h3>Paso 4 · ¿Cómo se escribe correctamente?</h3>
+          <p>Aplica la regla de acentuación para palabras <strong>${TIPO_LABELS[w.tipo].toLowerCase()}s</strong> fijándote en su letra final.</p>
+        </div>
+
+        <div style="text-align:center;">
+          <div class="syllables-visual-row">${sylVisual}</div>
+        </div>
+
+        <div class="tilde-stage">
+          <div class="tilde-choices-grid">
+            ${order.map(hasTilde => hasTilde ? `
+            <button type="button" class="tilde-choice-btn" onclick="validateStep4(true, this)">
+              <span class="word-preview">${wordWithTilde}</span>
+              <span class="choice-desc">Con tilde en «${w.tilde ? w.sFinal[w.t] : addTildeToSyllable(w.sRaw[w.t])}»</span>
+            </button>` : `
+            <button type="button" class="tilde-choice-btn" onclick="validateStep4(false, this)">
+              <span class="word-preview">${wordWithoutTilde}</span>
+              <span class="choice-desc">Sin tilde</span>
+            </button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function validateStep4(choseTilde, btnEl) {
+      const w = state.currentWord;
+      if (choseTilde === w.tilde) {
+        playTone("ok");
+        document.querySelectorAll(".tilde-choice-btn").forEach(b => b.disabled = true);
+        completeWordAnalysis();
       } else {
         state.hadMistakeInWord = true;
         playTone("bad");
-        btn.classList.add("wrong");
-        setTimeout(() => btn.classList.remove("wrong"), 350);
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
 
+        const lastChar = w.raw[w.raw.length - 1];
         if (w.tipo === "aguda") {
-          showInlineHint("Recuerda: las palabras agudas solo llevan tilde si terminan en vocal, -n o -s (salvo hiato de cerrada tónica).");
+          showHint(`❌ Recuerda la regla de las <strong>agudas</strong>: llevan tilde solo si acaban en <strong>vocal, -n o -s</strong>. Esta termina en «${lastChar}».`);
         } else if (w.tipo === "llana") {
-          showInlineHint("Recuerda: las palabras llanas llevan tilde cuando NO terminan en vocal, -n ni -s (o si hay hiato de cerrada tónica).");
+          showHint(`❌ Recuerda la regla de las <strong>llanas</strong>: llevan tilde cuando <strong>NO</strong> acaban en vocal, -n ni -s (o si hay hiato con vocal cerrada tónica í/ú).`);
         } else {
-          showInlineHint("Recuerda: las palabras esdrújulas y sobresdrújulas llevan tilde siempre.");
+          showHint(`❌ Recuerda que las palabras <strong>${TIPO_LABELS[w.tipo].toLowerCase()}s</strong> llevan tilde <strong>siempre</strong>.`);
         }
       }
     }
 
-    /* -------------------------------------------------------------------------
-       FINALIZACIÓN DE LA PALABRA (4 PASOS COMPLETADOS) Y PROGRESIÓN GUIADA
-       ------------------------------------------------------------------------- */
-    function completeWordSuccess() {
-      state.currentStep = 5;
-      updateStepperVisuals();
-      hideInlineHint();
-
+    /* =========================================================================
+       COMPLETAR PALABRA Y ACTUALIZAR PROGRESIÓN DEL MODO GUIADO
+       ========================================================================= */
+    function completeWordAnalysis() {
       const w = state.currentWord;
-      state.score += state.hadMistakeInWord ? 5 : 10;
+      state.currentStep = 5;
+      updateStepperUI();
+      hideHint();
+      document.getElementById("stepStage").innerHTML = "";
+      document.getElementById("wordMemoryBar").innerHTML = "";
 
+      state.score += 1;
       if (!state.hadMistakeInWord) {
         state.streak += 1;
-        playTone("ok");
       } else {
         state.streak = 0;
-        playTone("ok");
       }
 
       document.getElementById("statScore").textContent = state.score;
       document.getElementById("statStreak").textContent = state.streak;
 
-      // Lógica del Modo Guiado
       if (state.mode === "guided") {
         if (!state.hadMistakeInWord) {
           state.guidedStreakUp += 1;
           state.guidedFailStreak = 0;
-          if (state.guidedStreakUp >= 3) {
+          if (state.guidedStreakUp >= 3 && state.level < 4) {
+            state.level += 1;
             state.guidedStreakUp = 0;
-            if (state.level < 5) {
-              state.level += 1;
-              playTone("levelup");
-              showLevelToast(`🚀 ¡Excelente racha! Subes a: ${LEVEL_NAMES[state.level]}`, false);
-            } else {
-              showLevelToast("🏆 ¡Has alcanzado y dominas el Nivel 5!", false);
-            }
+            playTone("levelup");
+            showToast(`🚀 ¡3 palabras seguidas sin fallos! Subes al ${LEVEL_NAMES[state.level]}`, false);
           }
         } else {
           state.guidedStreakUp = 0;
           state.guidedFailStreak += 1;
-          if (state.guidedFailStreak >= 2) {
+          if (state.guidedFailStreak >= 2 && state.level > 1) {
+            state.level -= 1;
             state.guidedFailStreak = 0;
-            if (state.level > 1) {
-              state.level -= 1;
-              showLevelToast(`💪 Bajamos un nivel para afianzar: ${LEVEL_NAMES[state.level]}`, true);
-            }
+            showToast(`🛡️ Reforzamos base: bajamos al ${LEVEL_NAMES[state.level]}`, true);
           }
         }
-        syncLevelUI();
       }
 
-      // Mostrar panel resumen final
-      document.getElementById("stepStage").style.display = "none";
-      const panel = document.getElementById("feedbackPanel");
-      panel.classList.add("visible");
+      syncTopLevelUI();
 
+      // Mostrar panel final de resumen
+      const panel = document.getElementById("feedbackPanel");
       document.getElementById("feedbackTag").textContent =
         `${TIPO_LABELS[w.tipo]} · ${w.tilde ? "Con tilde" : "Sin tilde"} · ${w.cat}`;
       document.getElementById("finalWordHero").textContent = w.final;
 
-      let breakdownHtml = "";
-      w.sFinal.forEach((syl, idx) => {
+      const breakdown = document.getElementById("feedbackBreakdown");
+      breakdown.innerHTML = w.sFinal.map((syl, idx) => {
         const isTonic = idx === w.t;
-        breakdownHtml += `
+        return `
           <div class="syl-pill ${isTonic ? "tonica" : "atona"}">
             <span class="txt">${syl}</span>
             <span class="lbl">${isTonic ? "Tónica" : "Átona"}</span>
           </div>
         `;
-      });
-      document.getElementById("feedbackBreakdown").innerHTML = breakdownHtml;
+      }).join("");
+
       document.getElementById("feedbackRule").textContent = w.r;
-    }
-
-    function showLevelToast(msg, isDown) {
-      const toast = document.getElementById("levelToast");
-      toast.textContent = msg;
-      toast.className = `level-toast visible ${isDown ? "down" : ""}`;
-    }
-
-    function hideLevelToast() {
-      document.getElementById("levelToast").className = "level-toast";
+      panel.classList.add("visible");
     }
 
     /* =========================================================================
-       MODAL DE CHULETA ORTOGRÁFICA
+       MODAL DE AYUDA
        ========================================================================= */
     function openGuide() {
       playTone("tap");
@@ -4967,8 +4870,51 @@
     }
 
     function closeGuide() {
+      playTone("tap");
       document.getElementById("guideModal").classList.remove("visible");
     }
+
+    /* =========================================================================
+       ATAJOS DE TECLADO (Enter para comprobar/avanzar y 1-4 para opciones)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("guideModal").classList.contains("visible")) {
+        if (e.key === "Escape") closeGuide();
+        return;
+      }
+      if (document.getElementById("viewPlay").style.display === "none") {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          startGame();
+        }
+        return;
+      }
+
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (state.currentStep === 1) {
+          validateStep1();
+        } else if (state.currentStep === 5) {
+          nextWord();
+        }
+        return;
+      }
+
+      const num = Number(e.key);
+      if (num >= 1 && num <= 4) {
+        const idx = num - 1;
+        if (state.currentStep === 2) {
+          const btns = document.querySelectorAll("#stepStage .syl-btn:not(:disabled)");
+          if (btns[idx]) btns[idx].click();
+        } else if (state.currentStep === 3) {
+          const btns = document.querySelectorAll("#stepStage .opt-btn:not(:disabled)");
+          if (btns[idx]) btns[idx].click();
+        } else if (state.currentStep === 4) {
+          const btns = document.querySelectorAll("#stepStage .tilde-choice-btn:not(:disabled)");
+          if (btns[idx]) btns[idx].click();
+        }
+      }
+    });
   </script>
 </body>
 </html>
