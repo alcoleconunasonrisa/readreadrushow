@@ -3,28 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="application-name" content="Read Rush">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Read Rush">
-    <meta name="description" content="Explora el mundo de las letras con Read Read Rush Ow">
-    <meta name="theme-color" content="#6C5CE7">
-
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/png" href="/icon-192.png">
-    <link rel="apple-touch-icon" href="/icon-192.png">
-
-    <title>Read Read Rush Ow - ¡Bienvenido!</title>
+    <title>ReadReadRushOw - ¡Aventura de Lectura!</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #A29BFE;
-            --secondary: #6C5CE7;
-            --accent: #FFE66D;
-            --text: #ffffff;
-            --glass: rgba(255, 255, 255, 0.1);
+            --primary-reading: #A29BFE; /* Púrpura suave */
+            --secondary-reading: #6C5CE7; /* Púrpura intenso */
+            --accent-soft: #FFE66D;
+            --andalucia-green: #00843D; /* Verde Andalucía */
+            --game-orange: #FF9F43; /* Color para la zona de juegos */
+            --book-teal: #00B894;
+            --grammar-blue: #0984E3;
+            --sky-blue: #0984E3;
+            --violet-soft: #9B59B6;
+            --glass-card: rgba(255, 255, 255, 0.1);
+            --text-white: #ffffff;
         }
 
         * {
@@ -39,190 +33,297 @@
                 linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)),
                 url('iconkid.jpg') no-repeat center center fixed;
             background-size: cover;
-            color: var(--text);
+            color: var(--text-white);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
             padding: 20px;
+            overflow-x: hidden;
         }
 
-        .hero-card {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border-radius: 40px;
-            padding: 50px 30px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            max-width: 600px;
-            width: 100%;
-            animation: fadeIn 1s ease-out;
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        header {
+            text-align: center;
+            padding: 20px 0 35px;
         }
 
-        h1 {
+        .logo {
             font-size: 3.5rem;
+            font-weight: 900;
             text-transform: uppercase;
-            text-shadow: 4px 4px 0px rgba(0,0,0,0.3);
-            margin-bottom: 10px;
-            line-height: 1.1;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+            line-height: 0.9;
         }
 
-        .highlight { color: var(--primary); }
-
-        .subtitle {
-            font-size: 1.3rem;
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 40px;
+        .logo span {
+            color: var(--primary-reading);
         }
 
-        .loading-spinner {
-            width: 60px;
-            height: 60px;
-            border: 5px solid rgba(162, 155, 254, 0.2);
-            border-top: 5px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 30px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .play-button {
-            padding: 20px 60px;
-            background: var(--secondary);
-            color: #ffffff;
-            text-decoration: none;
+        .section-pill {
+            padding: 15px;
             border-radius: 50px;
-            font-size: 1.8rem;
-            font-weight: 800;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 8px 0px #4834d4;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-        }
-
-        .play-button:hover {
-            transform: scale(1.05) translateY(-3px);
-            background: var(--primary);
-            box-shadow: 0 8px 0px #6c5ce7;
-        }
-
-        .play-button:active {
-            transform: translateY(4px);
-            box-shadow: 0 0px 0px transparent;
-        }
-
-        #installButton {
-            display: none;
-            padding: 12px 30px;
-            background: transparent;
+            text-align: center;
+            font-weight: 900;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: var(--secondary-reading);
             color: white;
-            border: 2px solid white;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
         }
 
-        #installButton:hover {
+        .sub-pill {
+            display: inline-block;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 18px 0 12px;
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--accent-soft);
+        }
+
+        .sub-pill:first-child {
+            margin-top: 0;
+        }
+
+        .pill-libros {
+            background: var(--book-teal);
+        }
+
+        .pill-gramatica {
+            background: var(--grammar-blue);
+        }
+
+        .pill-juegos {
+            background: var(--game-orange);
+        }
+
+        .pill-especial {
+            background: var(--andalucia-green);
+        }
+
+        .card-group {
+            background: var(--glass-card);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .btn-game {
             background: white;
-            color: #0f172a;
+            color: #1e293b;
+            text-decoration: none;
+            padding: 18px 20px;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 0px #cbd5e1;
         }
 
-        footer {
-            position: absolute;
-            bottom: 20px;
-            font-size: 0.8rem;
-            opacity: 0.6;
-            width: 100%;
+        .btn-game:hover {
+            transform: translateY(-5px);
+            background: var(--accent-soft);
+            box-shadow: 0 6px 0px #d4af37;
         }
 
-        @media (max-width: 480px) {
-            h1 { font-size: 2.2rem; }
-            .play-button { width: 100%; font-size: 1.5rem; }
+        .btn-andalucia:hover {
+            background: #e8f5e9;
+            box-shadow: 0 6px 0px #005a2a;
+        }
+
+        .btn-pijama:hover {
+            background: #e3f2fd;
+            box-shadow: 0 6px 0px #0652dd;
+        }
+
+        .btn-genero:hover {
+            background: #f3e5f5;
+            box-shadow: 0 6px 0px #6c3483;
+        }
+
+        .btn-constitucion:hover {
+            background: #fff8e1;
+            box-shadow: 0 6px 0px #b7950b;
+        }
+
+        .dot {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 8px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+            font-weight: 900;
+        }
+
+        .dot-icon {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 650px) {
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
-
 <body>
-    <div class="hero-card">
-        <header>
-            <h1><span class="highlight">READ</span> READ RUSH OW</h1>
-            <p class="subtitle">¡Donde leer es una gran aventura!</p>
-        </header>
 
-        <div class="loading-spinner"></div>
+<div class="container">
+    <header>
+        <div class="logo">READ READ<br><span>RUSH OW</span></div>
+        <p style="opacity: 0.9; margin-top: 10px; font-weight: 700;">¡Tu gran aventura con las letras!</p>
+    </header>
 
-        <div class="btn-group">
-            <a href="main-index.html" class="play-button">
-                <i class="fas fa-book-open"></i> ENTRAR
-            </a>
+    <div class="zone">
+        <!-- ZONA DE LECTURA (LECTURA / ODS / PELÍCULAS) -->
+        <div class="section-pill">📚 ZONA DE LECTURA</div>
+        <div class="card-group">
+            <div class="sub-pill">📖 Lectura</div>
+            <div class="links-grid">
+                <a href="lectura1.html" class="btn-game" style="grid-column: 1 / -1;">
+                    <div class="dot" style="background:#6C5CE7">L1</div>
+                    <span>Lectura 1</span>
+                </a>
+            </div>
 
-            <button id="installButton">
-                <i class="fas fa-download"></i> INSTALAR APP
-            </button>
+            <div class="sub-pill">🌍 ODS</div>
+            <div class="links-grid">
+                <a href="T1Ods11y15.html" class="btn-game">
+                    <div class="dot" style="background:#20BF6B">11/15</div>
+                    <span>ODS 15 y 11</span>
+                </a>
+
+                <a href="semillas.html" class="btn-game">
+                    <div class="dot" style="background:#F7B731">1/2</div>
+                    <span>ODS 1 y 2</span>
+                </a>
+            </div>
+
+            <div class="sub-pill">🎬 Películas</div>
+            <div class="links-grid">
+                <a href="up.html" class="btn-game" style="grid-column: 1 / -1;">
+                    <div class="dot" style="background:#4ECDC4">UP</div>
+                    <span>UP</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ZONA DE LIBROS -->
+        <div class="section-pill pill-libros">📘 LIBROS</div>
+        <div class="card-group">
+            <div class="links-grid">
+                <a href="calcetin.html" class="btn-game">
+                    <div class="dot" style="background:#FF6B6B">CS</div>
+                    <span>El calcetín suicida</span>
+                </a>
+
+                <a href="fantasma.html" class="btn-game">
+                    <div class="dot dot-icon" style="background:#00B894"><i class="fas fa-book-open"></i></div>
+                    <span>El fantasma del profesor de matemáticas</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ZONA DE GRAMÁTICA Y ORTOGRAFÍA -->
+        <div class="section-pill pill-gramatica">✏️ GRAMÁTICA Y ORTOGRAFÍA</div>
+        <div class="card-group">
+            <div class="links-grid">
+                <a href="acento.html" class="btn-game">
+                    <div class="dot" style="background:#0984E3">Á1</div>
+                    <span>Acentos - Actividad 1</span>
+                </a>
+
+                <a href="acecompe.html" class="btn-game">
+                    <div class="dot dot-icon" style="background:#eb3b5a"><i class="fas fa-trophy"></i></div>
+                    <span>Acentos - Actividad 2 (Competición)</span>
+                </a>
+
+                <a href="islatesoro.html" class="btn-game" style="grid-column: 1 / -1;">
+                    <div class="dot" style="background:#00A8FF">OR</div>
+                    <span>Ortografía</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ZONA DE JUEGOS -->
+        <div class="section-pill pill-juegos">🎮 ZONA DE JUEGOS</div>
+        <div class="card-group">
+            <div class="links-grid">
+                <a href="snakesmart.html" class="btn-game" style="grid-column: 1 / -1;">
+                    <div class="dot dot-icon" style="background:#2ecc71">🐍</div>
+                    <span>SNAKE COME LETRAS</span>
+                </a>
+
+                <a href="tesoro.html" class="btn-game">
+                    <div class="dot" style="background:#f1c40f">R1</div>
+                    <span>Reto 1</span>
+                </a>
+
+                <a href="tesoro2.html" class="btn-game">
+                    <div class="dot" style="background:#d35400">R2</div>
+                    <span>Reto 2</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- EFEMÉRIDES -->
+        <div class="section-pill pill-especial">🗓️ EFEMÉRIDES</div>
+        <div class="card-group">
+            <div class="links-grid">
+                <a href="Andalucia.html" class="btn-game btn-andalucia">
+                    <div class="dot dot-icon" style="background:var(--andalucia-green)"><i class="fas fa-flag"></i></div>
+                    <span>EFEMÉRIDES DÍA DE ANDALUCÍA</span>
+                </a>
+
+                <a href="constitucion.html" class="btn-game btn-constitucion">
+                    <div class="dot dot-icon" style="background:#e17055"><i class="fas fa-landmark"></i></div>
+                    <span>EFEMÉRIDES DÍA DE LA CONSTITUCIÓN</span>
+                </a>
+
+                <a href="pijama.html" class="btn-game btn-pijama">
+                    <div class="dot dot-icon" style="background:var(--sky-blue)"><i class="fas fa-moon"></i></div>
+                    <span>EFEMÉRIDES DÍA DEL PIJAMA</span>
+                </a>
+
+                <a href="genero.html" class="btn-game btn-genero">
+                    <div class="dot dot-icon" style="background:var(--violet-soft)"><i class="fas fa-venus"></i></div>
+                    <span>EFEMÉRIDES DÍA DE LA NO VIOLENCIA DE GÉNERO</span>
+                </a>
+            </div>
         </div>
     </div>
 
-    <footer>
-        <p>© 2026 Read Read Rush Ow - Academia de Lectura</p>
+    <footer style="text-align:center; padding: 60px 20px 20px; opacity: 0.6; font-size: 0.8rem;">
+        © 2026 ReadReadRushOw - Abriendo las puertas del conocimiento
     </footer>
+</div>
 
-    <script>
-        // Lógica del Service Worker y PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js?v=2.6')
-                    .then(reg => console.log('✅ SW registrado'))
-                    .catch(err => console.error('❌ Error SW:', err));
-            });
-        }
-
-        let deferredPrompt;
-        const installButton = document.getElementById('installButton');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installButton.style.display = 'block';
-        });
-
-        installButton.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            installButton.style.display = 'none';
-        });
-
-        // Autoredirección si ya es PWA
-        window.addEventListener('load', () => {
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-                installButton.style.display = 'none';
-                setTimeout(() => {
-                    window.location.href = 'main-index.html';
-                }, 1500);
-            }
-        });
-    </script>
 </body>
 </html>
