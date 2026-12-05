@@ -50,6 +50,7 @@
             border-radius: 12px;
             font-weight: 800;
             font-size: 0.9rem;
+            cursor: pointer;
         }
 
         .screen { display: none; width: 100%; max-width: 960px; }
@@ -182,7 +183,6 @@
             font-size: 0.92rem;
         }
 
-        /* MANDO DEL ALUMNO Y MECÁNICA DE ACENTO.HTML */
         .controller-card {
             width: 100%;
             max-width: 620px;
@@ -447,7 +447,7 @@
 </head>
 <body>
 
-<a href="index.html" class="btn-home">🏠 INICIO</a>
+<a href="index.html" class="btn-home" onclick="wipeSessionData(true)">🏠 INICIO</a>
 
 <!-- PANTALLA 1: INICIO -->
 <div id="screen-home" class="screen active">
@@ -455,7 +455,7 @@
         <h1>✍️ ACENTO RUSH OW</h1>
         <p class="subtitle">Plataforma Multijuego de Acentuación Ortográfica para el Aula</p>
         <p style="font-size: 0.88rem; color: #f9d423; margin-bottom: 18px; font-weight: 700;">
-            📡 CONEXIÓN EN TIEMPO REAL: Pizarra Digital + Dispositivos de Alumnos (Mecánica Completa de 4 Pasos)
+            📡 CONEXIÓN EN TIEMPO REAL · SIN GRABACIÓN DE DATOS · BORRADO AUTOMÁTICO AL FINALIZAR
         </p>
         <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
             <button class="btn" onclick="showScreen('screen-setup')">📺 CREAR SALA (Pizarra Digital)</button>
@@ -477,7 +477,7 @@
             </div>
             <div class="minigame-card" id="game-birds" onclick="selectMinigame('birds')">
                 <h3>🐦 Carrera de Aves</h3>
-                <p>Todos contra todos. Avanza velozmente por la pista aérea con cada palabra resuelta.</p>
+                <p>Todos contra todos. Avanza por la pista aérea hacia la meta con cada palabra resuelta.</p>
             </div>
             <div class="minigame-card" id="game-jar" onclick="selectMinigame('jar')">
                 <h3>🫙 Llenar la Jarra</h3>
@@ -485,7 +485,7 @@
             </div>
             <div class="minigame-card" id="game-marathon" onclick="selectMinigame('marathon')">
                 <h3>🏃 Modo Maratón</h3>
-                <p>Resistencia individual. Clasificación en vivo por palabras completadas y precisión ortográfica.</p>
+                <p>Resistencia individual. Clasificación en vivo por puntuación, palabras y precisión ortográfica.</p>
             </div>
         </div>
 
@@ -540,7 +540,7 @@
         </div>
 
         <button class="btn" onclick="createRoom()">GENERAR SALA Y QR 🚀</button>
-        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
     </div>
 </div>
 
@@ -560,6 +560,7 @@
         </div>
 
         <button class="btn" id="btn-start-game" disabled onclick="startGame()">¡EMPEZAR PARTIDA! ⚔️</button>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-setup')">❌ CANCELAR SALA</button>
     </div>
 </div>
 
@@ -567,19 +568,19 @@
 <div id="screen-join" class="screen">
     <div class="card" style="max-width: 500px;">
         <h1>ENTRAR AL TALLER</h1>
-        <p class="subtitle">Introduce tu nombre y el PIN de la Pizarra Digital</p>
+        <p class="subtitle">Usa un nombre o alias de clase (sin datos personales sensibles)</p>
         <div class="form-group">
             <label>Tu Nombre / Alias:</label>
-            <input type="text" id="input-name" placeholder="Ej: Lucía" maxlength="14" style="text-align: center; font-size: 1.25rem;">
+            <input type="text" id="input-name" placeholder="Ej: Lucía" maxlength="14" autocomplete="off" style="text-align: center; font-size: 1.25rem;">
         </div>
         <div class="form-group">
             <label>PIN de la Sala:</label>
-            <input type="number" id="input-pin" placeholder="6 dígitos" style="text-align: center; font-size: 1.55rem; letter-spacing: 4px;">
+            <input type="text" id="input-pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6 dígitos" style="text-align: center; font-size: 1.55rem; letter-spacing: 4px;">
         </div>
 
         <button class="btn" id="btn-join" onclick="joinRoom()">UNIRME A LA SALA 🎮</button>
         <div id="join-error-msg" class="error-msg"></div>
-        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
     </div>
 </div>
 
@@ -588,10 +589,13 @@
     <div class="arena-center">
         <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
             <div>
-                <h2 id="board-game-title" style="color: var(--yellow); font-size: 1.65rem;">ACENTO RUSH OW</h2>
+                <h2 id="board-game-title" style="color: var(--accent-2); font-size: 1.65rem;">ACENTO RUSH OW</h2>
                 <span id="board-level-subtitle" style="color: #7dd3fc; font-size: 0.88rem; font-weight: 700;"></span>
             </div>
-            <div class="timer" id="timer-display">03:00</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="timer" id="timer-display">03:00</div>
+                <button type="button" class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.9rem;" onclick="endGame()">⏹ Finalizar</button>
+            </div>
         </div>
         <canvas id="gameCanvas" width="900" height="410"></canvas>
         <div class="live-feed-bar">
@@ -601,7 +605,7 @@
     </div>
 </div>
 
-<!-- PANTALLA 6: MANDO DEL ALUMNO (MECÁNICA COMPLETA DE ACENTO.HTML) -->
+<!-- PANTALLA 6: MANDO DEL ALUMNO -->
 <div id="screen-controller" class="screen">
     <div class="controller-card" id="controller-card">
         <div class="level-toast" id="levelToast"></div>
@@ -653,9 +657,12 @@
         <h1>🏆 RESULTADOS FINALES</h1>
         <p id="winner-subtitle" class="subtitle" style="font-size: 1.2rem; color: white;"></p>
         <div class="podium-container" id="podium-display"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+            Al iniciar una nueva partida o cerrar, todos los datos temporales de la sesión se eliminan.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
             <button class="btn btn-pdf" onclick="downloadPDFReport()">📄 DESCARGAR INFORME EN PDF</button>
-            <button class="btn" onclick="location.reload()">NUEVA PARTIDA 🔄</button>
+            <button class="btn" onclick="startFreshSession()">NUEVA PARTIDA (BORRAR TODO) 🔄</button>
         </div>
     </div>
 </div>
@@ -750,6 +757,9 @@
     let gameTime = 180;
     let jarTargetPerUser = 6;
     let timerInterval = null;
+    let toastTimer = null;
+    let wordNextTimer = null;
+    let joinTimeoutTimer = null;
     let gameStarted = false;
 
     let peer = null;
@@ -778,6 +788,83 @@
         solvedCount: 0,
         stepErrors: 0
     };
+
+    /* LIMPIEZA EFÍMERA SIN PERSISTENCIA */
+    function clearAllTimers() {
+        clearInterval(timerInterval);
+        clearTimeout(toastTimer);
+        clearTimeout(wordNextTimer);
+        clearTimeout(joinTimeoutTimer);
+        timerInterval = null;
+        toastTimer = null;
+        wordNextTimer = null;
+        joinTimeoutTimer = null;
+    }
+
+    function wipeSessionData(keepCurrentNavigation = false) {
+        clearAllTimers();
+        gameStarted = false;
+        roomPin = "";
+        myId = "";
+        myName = "";
+        myTeam = "red";
+        ropePosition = 0;
+        jarWaterLevel = 0;
+        totalClassWords = 0;
+
+        Object.keys(connections).forEach(k => {
+            try { connections[k].close(); } catch (e) {}
+        });
+        connections = {};
+        players = {};
+
+        if (hostConnection) {
+            try { hostConnection.close(); } catch (e) {}
+            hostConnection = null;
+        }
+        if (peer) {
+            try { peer.destroy(); } catch (e) {}
+            peer = null;
+        }
+
+        clientState.mode = "guided";
+        clientState.level = selectedLevel;
+        clientState.guidedStreakUp = 0;
+        clientState.guidedFailStreak = 0;
+        clientState.usedWords.clear();
+        clientState.currentWord = null;
+        clientState.currentStep = 1;
+        clientState.hadMistakeInWord = false;
+        clientState.cuts.clear();
+        clientState.solvedCount = 0;
+        clientState.stepErrors = 0;
+
+        const nameInput = document.getElementById('input-name');
+        const pinInput = document.getElementById('input-pin');
+        const errDiv = document.getElementById('join-error-msg');
+        if (nameInput) nameInput.value = "";
+        if (pinInput) pinInput.value = "";
+        if (errDiv) errDiv.innerText = "";
+        resetJoinButton();
+
+        if (!keepCurrentNavigation) {
+            const lobbyList = document.getElementById('players-list');
+            if (lobbyList) {
+                lobbyList.innerHTML = '<span style="color: #718096; font-size: 0.95rem;">Esperando a que se unan los alumnos...</span>';
+            }
+            const startBtn = document.getElementById('btn-start-game');
+            if (startBtn) startBtn.disabled = true;
+        }
+    }
+
+    function startFreshSession() {
+        wipeSessionData(false);
+        showScreen('screen-setup');
+    }
+
+    window.addEventListener('beforeunload', () => {
+        wipeSessionData(true);
+    });
 
     let audioCtx = null;
     function playTone(type) {
@@ -833,7 +920,7 @@
     window.addEventListener('DOMContentLoaded', () => {
         const urlParams = new URLSearchParams(window.location.search);
         const pinParam = urlParams.get('pin');
-        if (pinParam) {
+        if (pinParam && /^\d{6}$/.test(pinParam)) {
             showScreen('screen-join');
             document.getElementById('input-pin').value = pinParam;
         }
@@ -863,11 +950,12 @@
 
     function sendMsg(msg) {
         if (hostConnection && hostConnection.open) {
-            hostConnection.send(msg);
+            try { hostConnection.send(msg); } catch (e) {}
         }
     }
 
     function createRoom() {
+        wipeSessionData(true);
         roomPin = Math.floor(100000 + Math.random() * 900000).toString();
         gameTime = parseInt(document.getElementById('select-time').value, 10);
         jarTargetPerUser = parseInt(document.getElementById('select-jar-target').value, 10);
@@ -877,12 +965,13 @@
         document.getElementById('lobby-config-summary').innerText =
             `Minijuego: ${getMinigameName(selectedMinigame)} | ${LEVEL_NAMES[selectedLevel]} | ${progMode === 'guided' ? 'Modo Guiado' : 'Nivel Manual'}`;
 
-        if (peer) { try { peer.destroy(); } catch (e) {} }
         peer = new Peer('acentorush_suite_' + roomPin, peerOptions);
         peer.on('open', () => renderQR());
         peer.on('error', () => renderQR());
         peer.on('connection', (conn) => {
-            conn.on('data', (data) => handleHostMessage(conn, data));
+            conn.on('data', (data) => {
+                try { handleHostMessage(conn, data); } catch (e) {}
+            });
             conn.on('close', () => {
                 delete connections[conn.peer];
                 delete players[conn.peer];
@@ -918,7 +1007,7 @@
     }
 
     function handleHostMessage(conn, data) {
-        if (!data) return;
+        if (!data || typeof data !== 'object') return;
 
         if (data.type === 'CONNECT') {
             let assignedTeam = "red";
@@ -929,10 +1018,11 @@
                 assignedTeam = (redCount <= blueCount) ? 'red' : 'blue';
             }
 
+            const cleanName = String(data.name || "Alumno").trim().slice(0, 14) || "Alumno";
             connections[conn.peer] = conn;
             players[conn.peer] = {
                 id: conn.peer,
-                name: data.name || "Alumno",
+                name: cleanName,
                 team: assignedTeam,
                 score: 0,
                 wordsSolved: 0,
@@ -952,9 +1042,11 @@
 
             updateLobbyUI();
             recalculateJarTarget();
+            if (gameStarted) drawCanvas();
         }
 
         if (data.type === 'WORD_COMPLETED') {
+            if (!gameStarted) return;
             const p = players[conn.peer];
             if (!p) return;
 
@@ -965,7 +1057,7 @@
             } else {
                 p.score += 10;
             }
-            p.stepErrors += (data.errors || 0);
+            p.stepErrors += Number(data.errors || 0);
             totalClassWords += 1;
 
             if (selectedMinigame === 'rope') {
@@ -991,6 +1083,7 @@
         }
 
         if (data.type === 'STEP_MISTAKE') {
+            if (!gameStarted) return;
             const p = players[conn.peer];
             if (!p) return;
             p.stepErrors += 1;
@@ -1039,6 +1132,9 @@
         totalClassWords = 0;
         recalculateJarTarget();
 
+        document.getElementById('live-activity-text').innerText = '📡 ¡Partida en marcha! Esperando primeras palabras...';
+        document.getElementById('live-stats-pill').innerText = 'Palabras resueltas: 0';
+
         const progMode = document.getElementById('select-progression-mode').value;
         const minigameTitles = {
             rope: '🪢 LA CUERDA ORTOGRÁFICA (ROJO VS AZUL)',
@@ -1051,7 +1147,9 @@
 
         Object.keys(connections).forEach(id => {
             if (connections[id].open) {
-                connections[id].send({ type: 'START_GAME', level: selectedLevel, mode: progMode });
+                try {
+                    connections[id].send({ type: 'START_GAME', level: selectedLevel, mode: progMode });
+                } catch (e) {}
             }
         });
 
@@ -1079,22 +1177,29 @@
         document.getElementById('timer-display').innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    /* MANDO DEL ALUMNO Y MECÁNICA DE ACENTO.HTML */
+    /* MANDO DEL ALUMNO */
     function joinRoom() {
         const name = document.getElementById('input-name').value.trim();
         const pin = document.getElementById('input-pin').value.trim();
         const errDiv = document.getElementById('join-error-msg');
         errDiv.innerText = "";
 
-        if (!name) { errDiv.innerText = "Por favor, introduce tu nombre."; return; }
-        if (!pin || pin.length !== 6) { errDiv.innerText = "Introduce un PIN de 6 dígitos válido."; return; }
+        if (!name) { errDiv.innerText = "Por favor, introduce tu nombre o alias."; return; }
+        if (!/^\d{6}$/.test(pin)) { errDiv.innerText = "Introduce un PIN de 6 dígitos válido."; return; }
 
+        wipeSessionData(true);
         myName = name;
+        roomPin = pin;
         document.getElementById('btn-join').innerText = "CONECTANDO...";
         document.getElementById('btn-join').disabled = true;
 
-        roomPin = pin;
-        if (peer) { try { peer.destroy(); } catch (e) {} }
+        joinTimeoutTimer = setTimeout(() => {
+            if (!hostConnection || !hostConnection.open) {
+                errDiv.innerText = "No se ha podido conectar con la sala. Revisa el PIN.";
+                wipeSessionData(true);
+            }
+        }, 9000);
+
         peer = new Peer(peerOptions);
 
         peer.on('open', (id) => {
@@ -1102,10 +1207,12 @@
             hostConnection = peer.connect('acentorush_suite_' + roomPin, { reliable: true });
 
             hostConnection.on('open', () => {
+                clearTimeout(joinTimeoutTimer);
                 sendMsg({ type: 'CONNECT', name: myName });
             });
 
             hostConnection.on('data', (data) => {
+                if (!data) return;
                 if (data.type === 'CONNECTED_ACK') {
                     selectedMinigame = data.minigame;
                     clientState.level = data.level || 1;
@@ -1117,34 +1224,42 @@
                     if (data.mode) clientState.mode = data.mode;
                     startClientWordLoop();
                 } else if (data.type === 'END_GAME') {
+                    clearTimeout(wordNextTimer);
+                    gameStarted = false;
                     document.getElementById('stepStage').innerHTML = `
                         <div class="word-complete-banner">
-                            <h3>🏁 ¡Tiempo agotado!</h3>
+                            <h3>🏁 ¡Partida finalizada!</h3>
                             <div class="solved-word">${clientState.solvedCount} palabras</div>
-                            <p>Mira la pizarra digital para ver el podio final y los resultados de la clase.</p>
+                            <p>Mira la pizarra digital para ver el podio final. Al cerrar o salir se borran los datos de sesión.</p>
                         </div>
                     `;
                 }
             });
 
             hostConnection.on('error', () => {
+                clearTimeout(joinTimeoutTimer);
                 errDiv.innerText = "Error de conexión con la Pizarra.";
                 resetJoinButton();
             });
         });
 
         peer.on('error', () => {
-            errDiv.innerText = "No se pudo conectar. Revisa el PIN o tu red Wi-Fi.";
+            clearTimeout(joinTimeoutTimer);
+            errDiv.innerText = "No se pudo conectar. Revisa el PIN o la red del aula.";
             resetJoinButton();
         });
     }
 
     function resetJoinButton() {
-        document.getElementById('btn-join').innerText = "UNIRME A LA SALA 🎮";
-        document.getElementById('btn-join').disabled = false;
+        const btn = document.getElementById('btn-join');
+        if (btn) {
+            btn.innerText = "UNIRME A LA SALA 🎮";
+            btn.disabled = false;
+        }
     }
 
     function setupControllerLobbyUI(alreadyStarted) {
+        gameStarted = true;
         document.getElementById('controller-name-title').innerText = myName;
         const card = document.getElementById('controller-card');
         const teamLabel = document.getElementById('controller-team-label');
@@ -1194,7 +1309,6 @@
         }
     }
 
-    let toastTimer = null;
     function showLevelToast(msg, isDown = false) {
         const el = document.getElementById("levelToast");
         el.textContent = msg;
@@ -1214,6 +1328,7 @@
     }
 
     function startClientWordLoop() {
+        clearTimeout(wordNextTimer);
         clientState.usedWords.clear();
         clientState.solvedCount = 0;
         clientState.stepErrors = 0;
@@ -1245,6 +1360,7 @@
     }
 
     function nextClientWord() {
+        if (!gameStarted) return;
         clientState.currentWord = pickClientWord();
         clientState.currentStep = 1;
         clientState.hadMistakeInWord = false;
@@ -1299,7 +1415,7 @@
         else if (clientState.currentStep === 4) renderStep4Tilde();
     }
 
-    /* PASO 1: SEPARAR SÍLABAS */
+    /* PASO 1 */
     function renderStep1Syllables() {
         const w = clientState.currentWord;
         if (w.raw.length === 1) {
@@ -1382,7 +1498,7 @@
         }
     }
 
-    /* PASO 2: SÍLABA TÓNICA */
+    /* PASO 2 */
     function renderStep2Tonic() {
         const w = clientState.currentWord;
         let html = `
@@ -1406,8 +1522,10 @@
             btnEl.classList.add("correct-tonica");
             document.querySelectorAll(".syl-btn").forEach(b => b.disabled = true);
             setTimeout(() => {
-                clientState.currentStep = 3;
-                renderClientStep();
+                if (gameStarted) {
+                    clientState.currentStep = 3;
+                    renderClientStep();
+                }
             }, 300);
         } else {
             clientState.hadMistakeInWord = true;
@@ -1420,7 +1538,7 @@
         }
     }
 
-    /* PASO 3: TIPO DE PALABRA */
+    /* PASO 3 */
     function renderStep3Type() {
         const w = clientState.currentWord;
         const sylVisual = w.sRaw.map((syl, idx) => `
@@ -1459,8 +1577,10 @@
             btnEl.classList.add("correct");
             document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
             setTimeout(() => {
-                clientState.currentStep = 4;
-                renderClientStep();
+                if (gameStarted) {
+                    clientState.currentStep = 4;
+                    renderClientStep();
+                }
             }, 300);
         } else {
             clientState.hadMistakeInWord = true;
@@ -1477,7 +1597,7 @@
         }
     }
 
-    /* PASO 4: ¿LLEVA TILDE? */
+    /* PASO 4 */
     function addTildeToSyllable(syl) {
         const map = { a: "á", e: "é", i: "í", o: "ó", u: "ú", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú" };
         const open = ["a", "e", "o", "A", "E", "O"];
@@ -1602,7 +1722,10 @@
             </div>
         `;
 
-        setTimeout(() => nextClientWord(), 1600);
+        clearTimeout(wordNextTimer);
+        wordNextTimer = setTimeout(() => {
+            if (gameStarted) nextClientWord();
+        }, 1600);
     }
 
     /* CANVAS Y CIERRE DE PARTIDA */
@@ -1613,6 +1736,8 @@
         const w = canvas.width;
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
+
+        const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
 
         if (selectedMinigame === 'rope') {
             ctx.strokeStyle = '#f9d423';
@@ -1645,30 +1770,72 @@
             ctx.fillRect(jarX + 2, jarY + jarH - fillH, jarW - 4, fillH);
             ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Nunito';
             ctx.fillText(`${jarWaterLevel} / ${dynamicJarTarget} palabras`, w / 2 - 80, 45);
+        } else if (selectedMinigame === 'birds') {
+            const goalX = w - 70;
+            ctx.strokeStyle = 'rgba(249, 212, 35, 0.55)';
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(goalX, 25);
+            ctx.lineTo(goalX, h - 20);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#f9d423';
+            ctx.font = 'bold 16px Nunito';
+            ctx.fillText('META', goalX - 22, 20);
+
+            const maxScore = Math.max(sorted[0]?.score || 30, 30);
+            sorted.slice(0, 7).forEach((p, idx) => {
+                const y = 52 + idx * 48;
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(195, y + 12);
+                ctx.lineTo(goalX - 15, y + 12);
+                ctx.stroke();
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 16px Nunito';
+                ctx.fillText(`${idx + 1}. ${p.name}`, 20, y + 17);
+
+                const progress = Math.min(p.score / maxScore, 1);
+                const birdX = 200 + progress * (goalX - 245);
+                ctx.font = '24px Nunito';
+                ctx.fillText('🐦', birdX, y + 20);
+
+                ctx.fillStyle = '#7dd3fc';
+                ctx.font = 'bold 13px Nunito';
+                ctx.fillText(`${p.score} pts`, birdX + 28, y + 17);
+            });
         } else {
-            const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
             const maxScore = Math.max(sorted[0]?.score || 20, 20);
             sorted.slice(0, 7).forEach((p, idx) => {
                 const y = 55 + idx * 48;
-                const barW = Math.max((p.score / maxScore) * (w - 300), 14);
+                const barW = Math.max((p.score / maxScore) * (w - 340), 14);
+                const acc = p.wordsSolved > 0 ? Math.round((p.perfectWords / p.wordsSolved) * 100) : 0;
                 ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 16px Nunito';
                 ctx.fillText(`${idx + 1}. ${p.name}`, 25, y + 18);
-                ctx.fillStyle = selectedMinigame === 'birds' ? '#f9d423' : '#10b981';
+                ctx.fillStyle = '#10b981';
                 ctx.fillRect(210, y, barW, 24);
                 ctx.fillStyle = '#fff';
-                ctx.fillText(`${p.score} pts (${p.wordsSolved} pal.)`, 220 + barW, y + 18);
+                ctx.fillText(`${p.score} pts (${p.wordsSolved} pal. · ${acc}% sin fallo)`, 220 + barW, y + 18);
             });
         }
     }
 
     function endGame() {
         clearInterval(timerInterval);
+        gameStarted = false;
+
         Object.keys(connections).forEach(id => {
-            if (connections[id].open) connections[id].send({ type: 'END_GAME' });
+            if (connections[id].open) {
+                try { connections[id].send({ type: 'END_GAME' }); } catch (e) {}
+            }
         });
-        showScreen('screen-winner');
 
         const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+        showScreen('screen-winner');
+
         document.getElementById('winner-subtitle').innerText =
             sorted.length > 0 ? `Ganador/a: ${sorted[0].name} con ${sorted[0].score} puntos` : "Partida finalizada";
 
@@ -1689,12 +1856,19 @@
         const doc = new jsPDF();
         doc.setFontSize(16);
         doc.text("Informe de Acentuacion - Acento Rush OW", 14, 20);
+        doc.setFontSize(10);
+        doc.text(`Minijuego: ${getMinigameName(selectedMinigame)} | ${LEVEL_NAMES[selectedLevel]}`, 14, 27);
+
         const rows = Object.values(players)
-            .sort((a, b) => b.score - a.score)
-            .map((p, i) => [i + 1, p.name, p.wordsSolved, p.perfectWords, p.stepErrors, p.score]);
+            .sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved)
+            .map((p, i) => {
+                const acc = p.wordsSolved > 0 ? `${Math.round((p.perfectWords / p.wordsSolved) * 100)}%` : "0%";
+                return [i + 1, p.name, p.wordsSolved, p.perfectWords, acc, p.stepErrors, p.score];
+            });
+
         doc.autoTable({
-            startY: 30,
-            head: [["#", "Alumno", "Palabras", "Sin fallos", "Errores", "Puntos"]],
+            startY: 34,
+            head: [["#", "Alumno", "Palabras", "Sin fallos", "Precision", "Errores", "Puntos"]],
             body: rows
         });
         doc.save("informe-acentuacion.pdf");
