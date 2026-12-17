@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReadReadRushOw - ¡Aventura de Lectura!</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-reading: #A29BFE; /* Púrpura suave */
-            --secondary-reading: #6C5CE7; /* Púrpura intenso */
+            --primary-reading: #A29BFE;
+            --secondary-reading: #6C5CE7;
             --accent-soft: #FFE66D;
-            --andalucia-green: #00843D; /* Verde Andalucía */
-            --game-orange: #FF9F43; /* Color para la zona de juegos */
+            --andalucia-green: #00843D;
+            --game-orange: #FF9F43;
             --book-teal: #00B894;
             --grammar-blue: #0984E3;
             --sky-blue: #0984E3;
             --violet-soft: #9B59B6;
-            --glass-card: rgba(255, 255, 255, 0.1);
+            --glass-card: rgba(15, 23, 42, 0.58);
+            --glass-border: rgba(255, 255, 255, 0.18);
             --text-white: #ffffff;
+            --card-accent: var(--primary-reading);
         }
 
         * {
@@ -30,12 +32,13 @@
 
         body {
             background:
-                linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)),
+                radial-gradient(circle at top, rgba(108, 92, 231, 0.25), transparent 55%),
+                linear-gradient(rgba(10, 16, 32, 0.84), rgba(10, 16, 32, 0.9)),
                 url('iconkid.jpg') no-repeat center center fixed;
             background-size: cover;
             color: var(--text-white);
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px 18px 40px;
             overflow-x: hidden;
         }
 
@@ -48,44 +51,78 @@
 
         header {
             text-align: center;
-            padding: 20px 0 35px;
+            padding: 24px 10px 36px;
         }
 
         .logo {
-            font-size: 3.5rem;
-            font-weight: 900;
+            font-family: 'Fredoka', 'Montserrat', sans-serif;
+            font-size: 3.6rem;
+            font-weight: 700;
             text-transform: uppercase;
-            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
-            line-height: 0.9;
+            letter-spacing: 1px;
+            text-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+            line-height: 0.95;
         }
 
         .logo span {
             color: var(--primary-reading);
         }
 
+        .tagline {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
         .section-pill {
-            padding: 15px;
+            padding: 15px 24px;
             border-radius: 50px;
             text-align: center;
             font-weight: 900;
-            margin: 40px 0 20px;
+            margin: 42px 0 18px;
             text-transform: uppercase;
-            font-size: 1.2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            background: var(--secondary-reading);
+            font-size: 1.15rem;
+            letter-spacing: 0.6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            background: linear-gradient(135deg, #7c6cf0, var(--secondary-reading));
             color: white;
         }
 
+        .pill-libros {
+            background: linear-gradient(135deg, #10c9a4, var(--book-teal));
+        }
+
+        .pill-gramatica {
+            background: linear-gradient(135deg, #2298f5, var(--grammar-blue));
+        }
+
+        .pill-juegos {
+            background: linear-gradient(135deg, #ffb15e, var(--game-orange));
+        }
+
+        .pill-especial {
+            background: linear-gradient(135deg, #00a34c, var(--andalucia-green));
+        }
+
         .sub-pill {
-            display: inline-block;
-            padding: 7px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin: 18px 0 12px;
-            background: rgba(255, 255, 255, 0.16);
+            letter-spacing: 0.6px;
+            margin: 22px 0 12px;
+            background: rgba(255, 230, 109, 0.14);
+            border: 1px solid rgba(255, 230, 109, 0.28);
             color: var(--accent-soft);
         }
 
@@ -93,94 +130,109 @@
             margin-top: 0;
         }
 
-        .pill-libros {
-            background: var(--book-teal);
-        }
-
-        .pill-gramatica {
-            background: var(--grammar-blue);
-        }
-
-        .pill-juegos {
-            background: var(--game-orange);
-        }
-
-        .pill-especial {
-            background: var(--andalucia-green);
-        }
-
         .card-group {
             background: var(--glass-card);
-            backdrop-filter: blur(10px);
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 26px;
+            border: 1px solid var(--glass-border);
+            border-left: 5px solid var(--card-accent);
             padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
         }
+
+        .card-libros { --card-accent: var(--book-teal); }
+        .card-gramatica { --card-accent: var(--grammar-blue); }
+        .card-juegos { --card-accent: var(--game-orange); }
+        .card-especial { --card-accent: #2ecc71; }
 
         .links-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            gap: 16px;
+        }
+
+        .span-full {
+            grid-column: 1 / -1;
         }
 
         .btn-game {
-            background: white;
+            background: #ffffff;
             color: #1e293b;
             text-decoration: none;
-            padding: 18px 20px;
-            border-radius: 15px;
-            font-weight: 900;
-            font-size: 0.96rem;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
             gap: 14px;
-            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 6px 0px #cbd5e1;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.22s ease,
+                        box-shadow 0.22s ease;
+            box-shadow: 0 5px 0 #cbd5e1, 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-game span {
+            line-height: 1.25;
         }
 
         .btn-game:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             background: var(--accent-soft);
-            box-shadow: 0 6px 0px #d4af37;
+            box-shadow: 0 6px 0 #d4af37, 0 12px 22px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-game:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 0 #cbd5e1;
         }
 
         .btn-andalucia:hover {
             background: #e8f5e9;
-            box-shadow: 0 6px 0px #005a2a;
+            box-shadow: 0 6px 0 #005a2a, 0 12px 22px rgba(0, 0, 0, 0.25);
         }
 
         .btn-pijama:hover {
             background: #e3f2fd;
-            box-shadow: 0 6px 0px #0652dd;
+            box-shadow: 0 6px 0 #0652dd, 0 12px 22px rgba(0, 0, 0, 0.25);
         }
 
         .btn-genero:hover {
             background: #f3e5f5;
-            box-shadow: 0 6px 0px #6c3483;
+            box-shadow: 0 6px 0 #6c3483, 0 12px 22px rgba(0, 0, 0, 0.25);
         }
 
         .btn-constitucion:hover {
             background: #fff8e1;
-            box-shadow: 0 6px 0px #b7950b;
+            box-shadow: 0 6px 0 #b7950b, 0 12px 22px rgba(0, 0, 0, 0.25);
         }
 
         .dot {
-            min-width: 38px;
-            height: 38px;
-            padding: 0 8px;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 9px;
             border-radius: 999px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             flex-shrink: 0;
             font-weight: 900;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
         }
 
         .dot-icon {
             font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 56px 20px 16px;
+            opacity: 0.72;
+            font-size: 0.82rem;
+            font-weight: 600;
         }
 
         @media (max-width: 650px) {
@@ -190,6 +242,14 @@
             .logo {
                 font-size: 2.5rem;
             }
+            .card-group {
+                padding: 18px;
+                border-radius: 20px;
+            }
+            .section-pill {
+                font-size: 1rem;
+                padding: 13px 18px;
+            }
         }
     </style>
 </head>
@@ -198,16 +258,16 @@
 <div class="container">
     <header>
         <div class="logo">READ READ<br><span>RUSH OW</span></div>
-        <p style="opacity: 0.9; margin-top: 10px; font-weight: 700;">¡Tu gran aventura con las letras!</p>
+        <div class="tagline">¡Tu gran aventura con las letras!</div>
     </header>
 
-    <div class="zone">
-        <!-- ZONA DE LECTURA (LECTURA / ODS / PELÍCULAS) -->
+    <main class="zone">
+        <!-- ZONA DE LECTURA (LECTURA / ODS / PELÍCULAS / NAVIDAD) -->
         <div class="section-pill">📚 ZONA DE LECTURA</div>
         <div class="card-group">
             <div class="sub-pill">📖 La aventura de leer</div>
             <div class="links-grid">
-                <a href="lectura1.html" class="btn-game" style="grid-column: 1 / -1;">
+                <a href="lectura1.html" class="btn-game span-full">
                     <div class="dot" style="background:#6C5CE7">L1</div>
                     <span>La aventura de leer</span>
                 </a>
@@ -228,14 +288,16 @@
 
             <div class="sub-pill">🎬 Películas</div>
             <div class="links-grid">
-                <a href="up.html" class="btn-game" style="grid-column: 1 / -1;">
+                <a href="up.html" class="btn-game span-full">
                     <div class="dot" style="background:#4ECDC4">UP</div>
                     <span>UP</span>
                 </a>
-         </div>
             </div>
-                            <a href="chiconav.html" class="btn-game" style="grid-column: 1 / -1;">
-                    <div class="dot" style="background:#4ECDC4">UP</div>
+
+            <div class="sub-pill">🎄 Especial</div>
+            <div class="links-grid">
+                <a href="chiconav.html" class="btn-game span-full">
+                    <div class="dot dot-icon" style="background:#e74c3c"><i class="fas fa-tree"></i></div>
                     <span>NAVIDAD</span>
                 </a>
             </div>
@@ -243,7 +305,7 @@
 
         <!-- ZONA DE LIBROS -->
         <div class="section-pill pill-libros">📘 LIBROS</div>
-        <div class="card-group">
+        <div class="card-group card-libros">
             <div class="links-grid">
                 <a href="calcetin.html" class="btn-game">
                     <div class="dot" style="background:#FF6B6B">CS</div>
@@ -259,7 +321,7 @@
 
         <!-- ZONA DE GRAMÁTICA Y ORTOGRAFÍA -->
         <div class="section-pill pill-gramatica">✏️ GRAMÁTICA Y ORTOGRAFÍA</div>
-        <div class="card-group">
+        <div class="card-group card-gramatica">
             <div class="links-grid">
                 <a href="acento.html" class="btn-game">
                     <div class="dot" style="background:#0984E3">Á1</div>
@@ -271,7 +333,7 @@
                     <span>Acentos - Actividad 2 (Competición)</span>
                 </a>
 
-                <a href="islatesoro.html" class="btn-game" style="grid-column: 1 / -1;">
+                <a href="islatesoro.html" class="btn-game span-full">
                     <div class="dot" style="background:#00A8FF">OR</div>
                     <span>Ortografía</span>
                 </a>
@@ -280,9 +342,9 @@
 
         <!-- ZONA DE JUEGOS -->
         <div class="section-pill pill-juegos">🎮 ZONA DE JUEGOS</div>
-        <div class="card-group">
+        <div class="card-group card-juegos">
             <div class="links-grid">
-                <a href="snakesmart.html" class="btn-game" style="grid-column: 1 / -1;">
+                <a href="snakesmart.html" class="btn-game span-full">
                     <div class="dot dot-icon" style="background:#2ecc71">🐍</div>
                     <span>SNAKE COME LETRAS</span>
                 </a>
@@ -301,7 +363,7 @@
 
         <!-- EFEMÉRIDES -->
         <div class="section-pill pill-especial">🗓️ EFEMÉRIDES</div>
-        <div class="card-group">
+        <div class="card-group card-especial">
             <div class="links-grid">
                 <a href="Andalucia.html" class="btn-game btn-andalucia">
                     <div class="dot dot-icon" style="background:var(--andalucia-green)"><i class="fas fa-flag"></i></div>
@@ -324,9 +386,9 @@
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 
-    <footer style="text-align:center; padding: 60px 20px 20px; opacity: 0.6; font-size: 0.8rem;">
+    <footer>
         © 2026 ReadReadRushOw - Abriendo las puertas del conocimiento
     </footer>
 </div>
