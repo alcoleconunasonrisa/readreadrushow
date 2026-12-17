@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El chico que salvó la Navidad - Lectura, Valores y Evaluación Interactiva</title>
+    <style>
+        /* PALETA DE COLORES INSPIRADA EN EL CHICO QUE SALVÓ LA NAVIDAD (AZUL NOCTURNO, ÍNDIGO Y DORADO CÁLIDO) */
+        :root {
+            --morado-principal: #4338ca;
+            --morado-oscuro: #1e1b4b;
+            --lila: #6366f1;
+            --naranja: #d97706;
+            --verde: #10b981;
+            --verde-oscuro: #059669;
+            --rojo: #ef4444;
+            --amarillo: #facc15;
+            --fondo: #0f172a;
+            --texto: #1e293b;
+            --sombra: 0 10px 25px rgba(67, 56, 202, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #1e1b4b 0%, #3730a3 45%, #eef2ff 100%);
+            color: var(--texto);
+            padding: 20px 10px 50px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* CABECERA ILUSTRADA */
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #0284c7 100%);
+            color: white;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 24px;
+            box-shadow: var(--sombra);
+            width: 100%;
+            max-width: 980px;
+            margin-bottom: 22px;
+            border: 4px solid rgba(250, 204, 21, 0.85);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.08rem;
+            margin-top: 6px;
+            opacity: 0.96;
+            font-weight: 500;
+        }
+
+        /* BARRA DE PESTAÑAS */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 22px;
+            width: 100%;
+            max-width: 980px;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--texto);
+            border: 2px solid #cbd5e1;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--morado-principal);
+            color: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--morado-principal);
+            color: white;
+            border-color: var(--morado-oscuro);
+            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.35);
+        }
+
+        .tab-btn.btn-eval {
+            background: #fef9c3;
+            border-color: var(--amarillo);
+            color: #92400e;
+        }
+
+        .tab-btn.btn-eval.active {
+            background: var(--naranja);
+            color: white;
+            border-color: #b45309;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            background: white;
+            border-radius: 26px;
+            box-shadow: var(--sombra);
+            padding: clamp(20px, 4vw, 38px);
+            width: 100%;
+            max-width: 980px;
+            border-top: 10px solid var(--morado-principal);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.28s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--morado-oscuro);
+            font-size: 1.55rem;
+            margin-bottom: 10px;
+        }
+
+        h3.sub-act-title {
+            color: var(--morado-principal);
+            font-size: 1.22rem;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .subtitle-desc {
+            margin-bottom: 20px;
+            color: #475569;
+            line-height: 1.55;
+            font-size: 1rem;
+        }
+
+        /* BOTÓN FLOTANTE DE INICIO */
+        .btn-home-floating {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: var(--morado-oscuro);
+            border: 3px solid var(--amarillo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-home-floating:hover {
+            background: var(--amarillo);
+            transform: scale(1.07);
+        }
+
+        /* SECCIÓN 1: RESUMEN Y VALORES */
+        .resumen-card {
+            background: #eef2ff;
+            border-left: 6px solid var(--morado-principal);
+            padding: 22px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 24px;
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+
+        .resumen-card h3 {
+            color: var(--morado-oscuro);
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        .resumen-card p + p {
+            margin-top: 12px;
+        }
+
+        .puntos-clave {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 700px) {
+            .puntos-clave {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .puntos-clave li {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .puntos-clave strong {
+            color: var(--morado-principal);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.08rem;
+        }
+
+        /* SECCIÓN 2: TEST */
+        .cat-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .cat-badge.inf {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .cat-badge.ref {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .q-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--texto);
+        }
+
+        .opts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .opt-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 13px 16px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: var(--texto);
+        }
+
+        .opt-btn:hover {
+            background: #eef2ff;
+            border-color: var(--morado-principal);
+        }
+
+        .opt-btn.selected {
+            background: #e0e7ff;
+            border-color: var(--morado-principal);
+            color: #1e1b4b;
+            font-weight: 700;
+        }
+
+        /* SECCIÓN 3: SOPA DE LETRAS (13x13, 12 PALABRAS) */
+        .sopa-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+            gap: 4px;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .celda {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.18s;
+        }
+
+        .celda:hover {
+            border-color: var(--morado-principal);
+            background: #eef2ff;
+        }
+
+        .celda.marcada {
+            background: var(--amarillo);
+            color: #713f12;
+            border-color: #eab308;
+            transform: scale(1.05);
+        }
+
+        .celda.encontrada {
+            background: var(--verde);
+            color: white;
+            border-color: var(--verde-oscuro);
+        }
+
+        .palabras-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            justify-content: center;
+        }
+
+        .word-tag {
+            background: #f1f5f9;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #475569;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s;
+        }
+
+        .word-tag.found {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+            text-decoration: line-through;
+        }
+
+        /* SECCIÓN 4: CRUCIGRAMA (12x12, 8 PALABRAS DE DEFINICIÓN) */
+        .crossword-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (min-width: 860px) {
+            .crossword-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+        }
+
+        .cw-board-wrap {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        #cw-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3px;
+            background: #1e293b;
+            padding: 8px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+        }
+
+        .cw-cell-empty {
+            aspect-ratio: 1;
+            background: #0f172a;
+            border-radius: 5px;
+        }
+
+        .cw-cell-box {
+            position: relative;
+            display: block;
+            aspect-ratio: 1;
+            background: #ffffff;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .cw-num {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            color: var(--morado-oscuro);
+            line-height: 1;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .cw-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: clamp(0.85rem, 2.1vw, 1.1rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--texto);
+            background: transparent;
+            outline: none;
+            padding-top: 6px;
+            line-height: 1;
+            z-index: 2;
+        }
+
+        .cw-input:focus {
+            background: #dbeafe;
+        }
+
+        .cw-input.cw-active-word {
+            background: #e0e7ff;
+        }
+
+        .cw-cell-box.cw-box-ok {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .cw-cell-box.cw-box-ok .cw-input {
+            color: #166534;
+        }
+
+        .cw-cell-box.cw-box-err {
+            background: #fee2e2;
+            border-color: #dc2626;
+        }
+
+        .cw-cell-box.cw-box-err .cw-input {
+            color: #991b1b;
+        }
+
+        .cw-clues {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cw-clue-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .cw-clue-card h3 {
+            font-size: 1.05rem;
+            color: var(--morado-principal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cw-clue-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.94rem;
+            line-height: 1.45;
+        }
+
+        .cw-clue-list li {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cw-clue-list li:hover,
+        .cw-clue-list li.active-clue {
+            border-color: var(--morado-principal);
+            background: #eef2ff;
+        }
+
+        .cw-dir-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--morado-oscuro);
+            background: #e0e7ff;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .cw-status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* SECCIÓN 5: GRAMÁTICA */
+        .gram-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .gram-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .gram-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .gram-word-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--morado-principal);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .gram-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gram-choice-btn {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gram-choice-btn:hover {
+            border-color: #94a3b8;
+        }
+
+        .gram-choice-btn.selected-sustantivo {
+            background: #4338ca;
+            color: white;
+            border-color: #1e1b4b;
+        }
+
+        .gram-choice-btn.selected-verbo {
+            background: #d97706;
+            color: white;
+            border-color: #b45309;
+        }
+
+        .gram-choice-btn.selected-adjetivo {
+            background: #0ea5e9;
+            color: white;
+            border-color: #0284c7;
+        }
+
+        /* ACTIVIDADES DE LENGUA */
+        .act-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .act-header-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .act-word-pill {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--morado-oscuro);
+            background: #e0e7ff;
+            padding: 5px 14px;
+            border-radius: 10px;
+        }
+
+        .act-type-badge {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .act-type-badge.ant {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .syl-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .syl-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.18s;
+            color: var(--texto);
+        }
+
+        .syl-btn:hover {
+            border-color: var(--morado-principal);
+            background: #eef2ff;
+        }
+
+        .syl-btn.selected {
+            background: var(--naranja);
+            color: white;
+            border-color: #b45309;
+        }
+
+        .ac-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ac-choice-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .ac-choice-btn:hover {
+            border-color: var(--morado-principal);
+        }
+
+        .ac-choice-btn.selected-aguda {
+            background: #059669;
+            color: white;
+            border-color: #047857;
+        }
+
+        .ac-choice-btn.selected-llana {
+            background: #4338ca;
+            color: white;
+            border-color: #1e1b4b;
+        }
+
+        .ac-choice-btn.selected-esdrujula {
+            background: #d97706;
+            color: white;
+            border-color: #b45309;
+        }
+
+        /* SECCIÓN ORDENAR ORACIONES */
+        .box-oracion {
+            min-height: 82px;
+            border: 3px dashed var(--morado-principal);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            background: #eef2ff;
+        }
+
+        .palabras-oracion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .chip-palabra {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #cbd5e1;
+            font-size: 1.05rem;
+            transition: all 0.18s;
+            color: var(--texto);
+        }
+
+        .chip-palabra:hover {
+            border-color: var(--morado-principal);
+            background: #eef2ff;
+        }
+
+        .chip-palabra.usada {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* TALLER DE ESCRITURA */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--texto);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            line-height: 1.5;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--morado-principal);
+        }
+
+        /* BOTONES GLOBALES */
+        .btn-action {
+            background: var(--morado-principal);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+        }
+
+        .btn-action:hover {
+            background: var(--morado-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-center-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        /* RESULTADOS Y PDF */
+        .eval-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .eval-score {
+            text-align: center;
+            margin: 18px 0;
+            padding: 22px;
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+        }
+
+        .eval-score .score-val {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--verde-oscuro);
+        }
+
+        .feedback-details {
+            margin-top: 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feedback-item {
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-item.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .feedback-item.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-retry-item {
+            background: white;
+            border: 1.5px solid #991b1b;
+            color: #991b1b;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-retry-item:hover {
+            background: #991b1b;
+            color: white;
+        }
+
+        /* IMPRESIÓN / PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            header, .tabs, .btn-action, .btn-retry-item, .no-print, .btn-home-floating {
+                display: none !important;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .section {
+                display: none !important;
+            }
+            #sec-eval {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="#sec-resumen" class="btn-home-floating" title="Ir al inicio" aria-label="Ir al inicio" onclick="goToTab('sec-resumen', 0); return false;">
+    🏠
+</a>
+
+    <header>
+        <h1>🎄 El chico que salvó la Navidad</h1>
+        <p>Resumen y valores para 10–12 años, comprensión, juegos de lengua y autoevaluación</p>
+    </header>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS -->
+    <nav class="tabs" aria-label="Actividades educativas">
+        <button class="tab-btn active" onclick="showTab('sec-resumen', this)">📖 Resumen y Valores</button>
+        <button class="tab-btn" onclick="showTab('sec-test', this)">📝 Test (14 Preguntas)</button>
+        <button class="tab-btn" onclick="showTab('sec-sopa', this)">🔍 Sopa de Letras (12)</button>
+        <button class="tab-btn" onclick="showTab('sec-crucigrama', this)">✏️ Crucigrama (8)</button>
+        <button class="tab-btn" onclick="showTab('sec-gramatica', this)">🅰️ Tipos de Palabras</button>
+        <button class="tab-btn" onclick="showTab('sec-sinonimos', this)">🔄 Sinónimos y Antónimos</button>
+        <button class="tab-btn" onclick="showTab('sec-tonica', this)">🔊 Sílaba Tónica</button>
+        <button class="tab-btn" onclick="showTab('sec-acentuacion', this)">✨ Agudas, Llanas y Esdrújulas</button>
+        <button class="tab-btn" onclick="showTab('sec-ordenar', this)">🧩 Ordena Oraciones</button>
+        <button class="tab-btn" onclick="showTab('sec-escritura', this)">✍️ Escritura</button>
+        <button class="tab-btn btn-eval" onclick="showTab('sec-eval', this)">📊 Resultados y PDF</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- 1. RESUMEN Y VALORES -->
+        <section id="sec-resumen" class="section active">
+            <h2>📖 Resumen y Valores de la Película</h2>
+            <p class="subtitle-desc">Historia completa y valores educativos pensados para trabajar en clase o tutoría con alumnado de 10 a 12 años.</p>
+
+            <div class="resumen-card">
+                <h3>La aventura de Nikolas hacia Elfhelm</h3>
+                <p>La tía Ruth cuenta a sus sobrinos nietos la historia de <strong>Nikolas</strong>, un niño que vive con su padre en el frío norte y sale a buscarlo cuando este parte hacia <strong>Elfhelm</strong>, un lugar mágico habitado por elfos. Durante el viaje, Nikolas cuenta con la compañía de <strong>Miika</strong>, un ratón que habla, y de <strong>Blitzen</strong>, un reno con mucho carácter, y juntos superan el frío, los peligros y la desconfianza de los elfos para intentar devolver la esperanza y la alegría a un reino que las había perdido.</p>
+
+                <p>A lo largo de esta historia, Nikolas y sus compañeros muestran cómo salir adelante cuando el ambiente es frío y desalentador. Nos invita a conversar sobre la <strong>esperanza y el optimismo</strong> para mantener la ilusión ante las dificultades, el valor de la <strong>amistad y el trabajo en equipo</strong> al sumar fuerzas y respetar lo que hace diferente a cada uno, la <strong>valentía y la empatía</strong> para actuar con corazón y ponerse en el lugar de quienes han perdido la alegría, la <strong>generosidad</strong> que nace de compartir sin esperar nada a cambio y la <strong>perseverancia</strong> necesaria para seguir avanzando aunque el trayecto resulte más duro de lo previsto.</p>
+            </div>
+
+            <ul class="puntos-clave">
+                <li>
+                    <strong>🌟 Esperanza y optimismo:</strong>
+                    Nikolas no se rinde ante las dificultades ni ante la tristeza que le rodea, y busca razones para seguir creyendo en un futuro mejor.
+                </li>
+                <li>
+                    <strong>🤝 Amistad y trabajo en equipo:</strong>
+                    El vínculo entre Nikolas, Miika y Blitzen muestra que ayudarse y aceptar las diferencias de cada uno es clave para avanzar.
+                </li>
+                <li>
+                    <strong>🦁 Valentía y empatía:</strong>
+                    Afrontar el miedo para ayudar a los demás y ponerse en el lugar de quienes están tristes o desilusionados.
+                </li>
+                <li>
+                    <strong>🎁 Generosidad y perseverancia:</strong>
+                    Compartir lo poco que se tiene sin esperar nada a cambio y seguir adelante incluso cuando el camino se complica.
+                </li>
+            </ul>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-test', 1)">¡Comenzar las Preguntas! 🚀</button>
+            </div>
+        </section>
+
+        <!-- 2. TEST (14 PREGUNTAS) -->
+        <section id="sec-test" class="section">
+            <h2>📝 Preguntas de Comprensión y Valores (14 Preguntas)</h2>
+            <p class="subtitle-desc">Lee cada pregunta y elige la respuesta más completa y acertada:</p>
+            <div id="quiz-container"></div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-sopa', 2)">Siguiente: Sopa de Letras 🔍</button>
+            </div>
+        </section>
+
+        <!-- 3. SOPA DE LETRAS INTERACTIVA (12 PALABRAS) -->
+        <section id="sec-sopa" class="section">
+            <h2>🔍 Sopa de Letras de El chico que salvó la Navidad (12 Palabras)</h2>
+            <p class="subtitle-desc">Haz clic en las letras para encontrar las 12 palabras clave. Si te equivocas, vuelve a pulsar la casilla para desmarcarla:</p>
+            <div class="sopa-wrapper">
+                <div class="palabras-lista">
+                    <span class="word-tag" id="p-NIKOLAS">NIKOLAS</span>
+                    <span class="word-tag" id="p-ELFHELM">ELFHELM</span>
+                    <span class="word-tag" id="p-MIIKA">MIIKA</span>
+                    <span class="word-tag" id="p-BLITZEN">BLITZEN</span>
+                    <span class="word-tag" id="p-VALENTIA">VALENTIA</span>
+                    <span class="word-tag" id="p-AMISTAD">AMISTAD</span>
+                    <span class="word-tag" id="p-NAVIDAD">NAVIDAD</span>
+                    <span class="word-tag" id="p-REGALOS">REGALOS</span>
+                    <span class="word-tag" id="p-ESPERANZA">ESPERANZA</span>
+                    <span class="word-tag" id="p-EMPATIA">EMPATIA</span>
+                    <span class="word-tag" id="p-GENEROSIDAD">GENEROSIDAD</span>
+                    <span class="word-tag" id="p-PERSEVERANCIA">PERSEVERANCIA</span>
+                </div>
+                <div id="sopa-grid"></div>
+            </div>
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-crucigrama', 3)">Siguiente: Crucigrama ✏️</button>
+            </div>
+        </section>
+
+        <!-- 4. CRUCIGRAMA INTERACTIVO (12x12) - 8 DEFINICIONES DE PALABRAS -->
+        <section id="sec-crucigrama" class="section">
+            <h2>✏️ Crucigrama de Definiciones (8 Palabras)</h2>
+            <p class="subtitle-desc">Lee las definiciones de palabras relacionadas con la película y sus valores y escribe una letra en cada casilla. Si haces clic dos veces en una casilla de cruce, cambiarás entre horizontal y vertical:</p>
+
+            <div class="crossword-layout">
+                <div class="cw-board-wrap">
+                    <div id="cw-grid" aria-label="Cuadrícula del crucigrama"></div>
+                    <div style="text-align: center;">
+                        <span id="cw-dir-indicator" class="cw-dir-badge">Dirección activa: ➡️ Horizontal</span>
+                    </div>
+                    <div id="cw-status" class="cw-status-msg"></div>
+                    <div class="btn-center-wrap" style="margin-top: 16px;">
+                        <button class="btn-action" style="background: var(--verde); padding: 11px 20px; font-size: 0.95rem;" onclick="comprobarCrucigrama()">✅ Comprobar Crucigrama</button>
+                        <button class="btn-action" style="background: #64748b; padding: 11px 20px; font-size: 0.95rem;" onclick="limpiarCrucigrama()">🗑️ Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="cw-clues">
+                    <div class="cw-clue-card">
+                        <h3>➡️ Horizontales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-1-H" onclick="focusWord(1, 'H')"><strong>1.</strong> Valor que consiste en afrontar el miedo para ayudar a los demás (8 letras).</li>
+                            <li id="clue-3-H" onclick="focusWord(3, 'H')"><strong>3.</strong> Esperanza y entusiasmo por lograr algo bueno (7 letras).</li>
+                            <li id="clue-6-H" onclick="focusWord(6, 'H')"><strong>6.</strong> Claridad que ilumina y disipa la oscuridad (3 letras).</li>
+                            <li id="clue-8-H" onclick="focusWord(8, 'H')"><strong>8.</strong> Detalles o sorpresas que se entregan para alegrar a otros (7 letras).</li>
+                        </ul>
+                    </div>
+
+                    <div class="cw-clue-card">
+                        <h3>⬇️ Verticales</h3>
+                        <ul class="cw-clue-list">
+                            <li id="clue-2-V" onclick="focusWord(2, 'V')"><strong>2.</strong> Lazo de cariño, confianza y apoyo entre compañeros (7 letras).</li>
+                            <li id="clue-5-V" onclick="focusWord(5, 'V')"><strong>5.</strong> Astro que da calor y luz durante el día (3 letras).</li>
+                            <li id="clue-4-V" onclick="focusWord(4, 'V')"><strong>4.</strong> Agua helada que cae en copos blancos en invierno (5 letras).</li>
+                            <li id="clue-7-V" onclick="focusWord(7, 'V')"><strong>7.</strong> Que forma un grupo cohesionado y solidario (5 letras).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-gramatica', 4)">Siguiente: Tipos de Palabras 🅰️</button>
+            </div>
+        </section>
+
+        <!-- 5. GRAMÁTICA -->
+        <section id="sec-gramatica" class="section">
+            <h2>🅰️ Clasifica cada Palabra</h2>
+            <p class="subtitle-desc">Selecciona si cada palabra relacionada con la película y sus valores es un <strong>Sustantivo</strong>, un <strong>Verbo</strong> o un <strong>Adjetivo</strong>:</p>
+
+            <div class="gram-list" id="gram-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-sinonimos', 5)">Siguiente: Sinónimos y Antónimos 🔄</button>
+            </div>
+        </section>
+
+        <!-- 6. SINÓNIMOS Y ANTÓNIMOS (DOS ACTIVIDADES SEPARADAS) -->
+        <section id="sec-sinonimos" class="section">
+            <h2>🔄 Actividades de Sinónimos y Antónimos</h2>
+            <p class="subtitle-desc">Completa las dos actividades por separado: primero busca <strong>sinónimos</strong> (palabras de significado parecido) y después <strong>antónimos</strong> (palabras de significado contrario).</p>
+
+            <h3 class="sub-act-title">Actividad 1: Sinónimos (significado parecido)</h3>
+            <div id="sinonimos-only-container"></div>
+
+            <h3 class="sub-act-title">Actividad 2: Antónimos (significado contrario)</h3>
+            <div id="antonimos-only-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-tonica', 6)">Siguiente: Sílaba Tónica 🔊</button>
+            </div>
+        </section>
+
+        <!-- 7. SÍLABA TÓNICA Y ÁTONAS -->
+        <section id="sec-tonica" class="section">
+            <h2>🔊 Sílaba Tónica y Sílabas Átonas</h2>
+            <p class="subtitle-desc">Cada palabra está dividida en sílabas. Haz clic sobre la <strong>sílaba tónica</strong> (la que suena con mayor fuerza al pronunciar la palabra):</p>
+
+            <div id="tonica-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-acentuacion', 7)">Siguiente: Agudas, Llanas y Esdrújulas ✨</button>
+            </div>
+        </section>
+
+        <!-- 8. AGUDAS, LLANAS Y ESDRÚJULAS -->
+        <section id="sec-acentuacion" class="section">
+            <h2>✨ Palabras Agudas, Llanas y Esdrújulas</h2>
+            <p class="subtitle-desc">Fíjate en dónde carga la fuerza de voz y clasifica cada palabra como <strong>Aguda</strong>, <strong>Llana</strong> o <strong>Esdrújula</strong>:</p>
+
+            <div id="acentuacion-container"></div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-ordenar', 8)">Siguiente: Ordena Oraciones 🧩</button>
+            </div>
+        </section>
+
+        <!-- 9. ORDENAR ORACIONES (6 FRASES) -->
+        <section id="sec-ordenar" class="section">
+            <h2>🧩 Ordena la Oración</h2>
+            <p class="subtitle-desc">Construye frases clave sobre la historia y sus valores pulsando sobre las fichas desordenadas:</p>
+
+            <div style="text-align: center; font-weight: 800; color: var(--morado-oscuro); margin-bottom: 14px; font-size: 1.1rem;">
+                Frase <span id="ord-current-idx">1</span> de 6
+            </div>
+
+            <div class="box-oracion" id="drop-oracion"></div>
+            <div class="palabras-oracion" id="words-oracion"></div>
+
+            <div class="btn-center-wrap" style="margin-top: 18px;">
+                <button class="btn-action" style="background: var(--rojo);" onclick="clearOracion()">🗑️ Borrar y rehacer</button>
+                <button class="btn-action" style="background: var(--verde);" id="btn-next-ord" onclick="nextOracion()">Siguiente Frase ⏭️</button>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="goToTab('sec-escritura', 9)">Siguiente: Taller de Escritura ✍️</button>
+            </div>
+        </section>
+
+        <!-- 10. TALLER DE ESCRITURA -->
+        <section id="sec-escritura" class="section">
+            <h2>✍️ Taller de Escritura y Valores</h2>
+            <p class="subtitle-desc">Completa tus datos y responde a las dos actividades de escritura sobre <em>El chico que salvó la Navidad</em>:</p>
+
+            <div class="form-group">
+                <label for="alumno-nombre">👤 Nombre y Apellidos:</label>
+                <input type="text" id="alumno-nombre" class="form-control" placeholder="Escribe tu nombre y apellidos aquí...">
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-historia">📖 1. Resumen de la aventura de Nikolas y Elfhelm:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    Explica con tus propias palabras quién es Nikolas, quiénes le acompañan en su viaje hacia Elfhelm y qué retos superan juntos.
+                </p>
+                <textarea id="alumno-texto-historia" class="form-control" rows="5" placeholder="Escribe aquí tu resumen de la película..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="alumno-texto-valores">🌟 2. Los valores de la película en nuestra clase o vida diaria:</label>
+                <p style="font-size: 0.92rem; color: #475569; margin-bottom: 8px; line-height: 1.45;">
+                    Elige al menos dos valores de la historia (esperanza, amistad, valentía, empatía, generosidad o perseverancia) y explica cómo puedes practicarlos con tus compañeros.
+                </p>
+                <textarea id="alumno-texto-valores" class="form-control" rows="5" placeholder="Escribe aquí tu reflexión sobre los valores..."></textarea>
+            </div>
+
+            <div class="btn-center-wrap">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--naranja);">🏆 Finalizar y Ver Resultados</button>
+            </div>
+        </section>
+
+        <!-- 11. RESULTADOS Y PDF -->
+        <section id="sec-eval" class="section">
+            <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+                <button class="btn-action" onclick="evaluarYVerResultados()" style="background: var(--verde);">🔄 Actualizar Evaluación</button>
+            </div>
+
+            <h2>📊 Ficha de Autoevaluación Global</h2>
+            <p class="subtitle-desc">Comprueba tus aciertos y usa los botones rojos si necesitas volver atrás para corregir:</p>
+
+            <div class="eval-card" id="eval-print-area">
+                <div style="text-align: center; margin-bottom: 14px;">
+                    <h3 style="color: var(--morado-oscuro); font-size: 1.3rem;">Informe de Progreso: El chico que salvó la Navidad</h3>
+                    <p style="margin-top: 6px;"><strong>Estudiante:</strong> <span id="rep-nombre">(No especificado)</span></p>
+                </div>
+
+                <div class="eval-score">
+                    <div style="font-weight: 700; color: #166534;">Puntuación Total Consolidada</div>
+                    <div class="score-val"><span id="rep-nota">0.0</span> <small style="font-size: 1.25rem; color: #64748b;">/ 10</small></div>
+                    <div id="rep-insignia" style="margin-top: 6px; font-weight: 800; color: var(--morado-principal);"></div>
+                </div>
+
+                <div class="feedback-details" id="feedback-container">
+                    <p style="text-align: center; color: #64748b;">Pulsa el botón superior para generar tu informe de corrección.</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <strong>📖 1. Resumen de la aventura de Nikolas y Elfhelm:</strong>
+                    <div id="rep-redaccion-historia" style="margin-top: 8px; margin-bottom: 16px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+
+                    <strong>🌟 2. Reflexión sobre los valores de la película:</strong>
+                    <div id="rep-redaccion-valores" style="margin-top: 8px; background: #f8fafc; padding: 15px; border-radius: 12px; font-style: italic; border: 1px solid #cbd5e1; line-height: 1.6;">(Sin respuesta)</div>
+                </div>
+            </div>
+
+            <div class="btn-center-wrap no-print">
+                <button class="btn-action" onclick="window.print();" style="background: var(--naranja);">🖨️ Descargar e Imprimir Evaluación en PDF</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           NAVEGACIÓN ENTRE PESTAÑAS
+           ========================================================= */
+        const TABS_ORDER = [
+            'sec-resumen',
+            'sec-test',
+            'sec-sopa',
+            'sec-crucigrama',
+            'sec-gramatica',
+            'sec-sinonimos',
+            'sec-tonica',
+            'sec-acentuacion',
+            'sec-ordenar',
+            'sec-escritura',
+            'sec-eval'
+        ];
+
+        function showTab(id, btnEl) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const idx = TABS_ORDER.indexOf(id);
+                const btns = document.querySelectorAll('.tab-btn');
+                if (idx !== -1 && btns[idx]) {
+                    btns[idx].classList.add('active');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToTab(id, idx) {
+            const btns = document.querySelectorAll('.tab-btn');
+            showTab(id, btns[idx]);
+        }
+
+        /* =========================================================
+           1. TEST DE COMPRENSIÓN Y VALORES (14 PREGUNTAS)
+           ========================================================= */
+        const preguntas = [
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "1. ¿Cómo se llama el protagonista de la película?",
+                opts: [
+                    "A) Nikolas, un niño humilde y soñador que vive en un entorno frío y decide emprender un gran viaje hacia el norte para reunirse con su padre.",
+                    "B) Tomás, un joven carpintero que vive en una aldea costera y pasa el invierno construyendo juguetes de madera para los vecinos.",
+                    "C) Frederik, un aprendiz de explorador que viaja con un mapa antiguo en busca de animales raros por las montañas.",
+                    "D) Oliver, un niño de ciudad que pasa las vacaciones en casa de sus abuelos y descubre un pasadizo secreto en el desván."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "2. ¿Cuál es la misión del padre de Nikolas?",
+                opts: [
+                    "A) Encontrar un tesoro escondido bajo la nieve para hacerse rico y comprar una gran mansión lejos del bosque.",
+                    "B) Buscar el legendario pueblo de Elfhelm, donde habitan los elfos, con la esperanza de conseguir una recompensa y devolver la esperanza al reino.",
+                    "C) Rescatar a un amigo perdido que se adentró en el bosque durante una tormenta y no regresó a casa.",
+                    "D) Proteger a los renos mágicos de unos cazadores que intentan llevarlos lejos del norte."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "3. ¿Qué animal acompaña a Nikolas en su aventura?",
+                opts: [
+                    "A) Un búho silencioso que vigila el camino desde las ramas más altas de los árboles durante la noche.",
+                    "B) Un ratón muy leal y expresivo llamado Miika que se convierte en su inseparable compañero de viaje.",
+                    "C) Un perro pastor que conoce todos los senderos del bosque y ayuda a Nikolas a orientarse entre la nieve.",
+                    "D) Un zorro astuto que aparece en momentos puntuales para guiarles entre las rocas heladas."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "4. ¿Qué descubre Nikolas sobre sí mismo durante el viaje?",
+                opts: [
+                    "A) Que es el heredero al trono de Elfhelm y que está destinado a gobernar el reino de los elfos desde el palacio.",
+                    "B) Que tiene poderes mágicos propios que le permiten lanzar hechizos y cambiar el clima con solo desearlo.",
+                    "C) Que su bondad, su perseverancia y su forma de dar alegría a los demás le convierten en una figura clave para el nacimiento de la Navidad.",
+                    "D) Que en realidad es hijo de un elfo y que por eso puede comunicarse sin dificultad con todos los habitantes del norte."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "5. ¿Qué personaje actúa como narrador de la película?",
+                opts: [
+                    "A) La madre de Nikolas, que recuerda con cariño los inviernos pasados junto a su familia en la cabaña.",
+                    "B) La tía Ruth, una anciana interpretada por Maggie Smith que cuenta la historia a sus sobrinos nietos para animarles.",
+                    "C) Miika, el ratón, que explica desde su punto de vista todo lo que ocurre durante el viaje hacia el norte.",
+                    "D) Un elfo sabio de Elfhelm que relata cómo llegó un niño humano a su pueblo y cambió sus costumbres."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "6. ¿Qué problema enfrentan los elfos en Elfhelm?",
+                opts: [
+                    "A) Están perdiendo su magia poco a poco porque el frío del invierno ha congelado los árboles de su pueblo.",
+                    "B) Están en guerra abierta contra los humanos y han levantado muros para impedir que nadie se acerque a sus fronteras.",
+                    "C) Han sido capturados por trolls que quieren obligarles a trabajar en las minas subterráneas del norte.",
+                    "D) Han perdido la alegría, la ilusión y el espíritu festivo, viviendo en un ambiente triste y desanimado."
+                ],
+                ans: 3
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "7. ¿Qué regalo especial recibe Nikolas en Elfhelm?",
+                opts: [
+                    "A) Una campana mágica que suena cada vez que alguien necesita ayuda o siente tristeza en algún lugar del mundo.",
+                    "B) Un saco lleno de regalos y detalles especiales pensados para compartir y llevar alegría a los demás.",
+                    "C) Un trineo volador que le permite cruzar el cielo estrellado en cuestión de minutos sin tocar la nieve.",
+                    "D) Una estrella luminosa que ilumina el camino en las noches más oscuras y nunca pierde su brillo."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "8. ¿Qué mensaje principal transmite la película?",
+                opts: [
+                    "A) Que la valentía consiste en enfrentarse a cualquier peligro sin dudar para demostrar lo fuerte que uno es.",
+                    "B) Que la unión familiar es lo más importante y que nunca conviene alejarse de casa por ningún motivo.",
+                    "C) Que la generosidad, la esperanza y el deseo de hacer felices a los demás tienen el poder de transformar lo que parece difícil.",
+                    "D) Que los sueños infantiles siempre se cumplen por sí solos si se desea algo con muchas ganas."
+                ],
+                ans: 2
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "9. ¿Qué representa Miika, el ratón, para Nikolas en su aventura?",
+                opts: [
+                    "A) Solo una compañía divertida para no sentirse solo mientras camina por los bosques helados.",
+                    "B) Un apoyo constante que le acompaña, le da ánimo y refleja su valentía y determinación para seguir adelante.",
+                    "C) Un reflejo de su imaginación infantil que aparece únicamente cuando Nikolas está cansado o tiene miedo.",
+                    "D) Una responsabilidad que Nikolas tiene que proteger en todo momento porque el ratón no puede valerse por sí mismo."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "10. ¿Qué simboliza el pueblo de Elfhelm en la historia?",
+                opts: [
+                    "A) La esperanza de un mundo mejor donde las personas pueden volver a creer, ilusionarse y vivir con alegría.",
+                    "B) Un lugar mágico donde todo es fácil y no existen problemas, tristezas ni dificultades de ningún tipo.",
+                    "C) Un territorio secreto reservado únicamente para quienes ya han cumplido una misión heroica antes de llegar.",
+                    "D) La recompensa material que se obtiene después de superar un viaje largo y lleno de pruebas difíciles."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Comprensión inferencial", cls: "inf",
+                q: "11. ¿Por qué los elfos desconfían de Nikolas al principio?",
+                opts: [
+                    "A) Porque creen que los humanos solo buscan aprovecharse de ellos o llevarse algo a cambio sin importarles su bienestar.",
+                    "B) Porque ningún ser humano había llegado jamás tan al norte y su presencia les resulta extraña y desconcertante.",
+                    "C) Porque temen que la llegada de un humano haga desaparecer la magia que mantiene vivo su pueblo.",
+                    "D) Porque Nikolas llega sin equipaje ni mapas y no parece saber cómo comportarse en un lugar tan distinto."
+                ],
+                ans: 0
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "12. ¿Con quién dejó el padre a Nikolas cuando partió?",
+                opts: [
+                    "A) Lo dejó solo en la cabaña del bosque con provisiones básicas hasta que él pudiera regresar del viaje.",
+                    "B) Lo dejó al cuidado de su tía Carlota, un personaje severo y poco amable con el que la convivencia no es sencilla.",
+                    "C) Lo dejó con su abuela, que vive en una aldea cercana y le enseña antiguas historias sobre el invierno.",
+                    "D) Lo dejó con su tío, que trabaja en el taller del pueblo y le ayuda con las tareas de cada día."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Comprensión literal", cls: "",
+                q: "13. ¿Quién era Rosquetillo?",
+                opts: [
+                    "A) El ratón que acompaña a Nikolas y le ayuda a superar distintos obstáculos a lo largo de la travesía.",
+                    "B) Un duende o criatura de la historia con un papel particular dentro del relato y de las situaciones que viven los personajes.",
+                    "C) El reno que tira del trineo y guía a los protagonistas por los caminos nevados del norte.",
+                    "D) El rey que gobierna el reino y ofrece una recompensa a quien logre devolver la esperanza a su gente."
+                ],
+                ans: 1
+            },
+            {
+                cat: "Reflexionamos", cls: "ref",
+                q: "14. ¿Qué idea tuvo Nikolas al final de la historia?",
+                opts: [
+                    "A) Decirle a todo el mundo que había encontrado Elfhelm para presumir de su aventura y conseguir fama.",
+                    "B) Volver directamente a su cabaña y no salir nunca más de allí para evitar nuevos peligros en el camino.",
+                    "C) Repartir regalos y gestos de alegría a los demás como forma de compartir ilusión y espíritu navideño.",
+                    "D) Reclamar una gran recompensa al rey por haber completado el viaje y haber vuelto sano y salvo."
+                ],
+                ans: 2
+            }
+        ];
+
+        let userAnswersTest = Array(14).fill(null);
+
+        function renderTest() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+            preguntas.forEach((p, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "q-card";
+                card.innerHTML = `
+                    <span class="cat-badge ${p.cls}">${p.cat}</span>
+                    <div class="q-title">${p.q}</div>
+                `;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "opts-grid";
+
+                p.opts.forEach((o, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `opt-btn ${userAnswersTest[qIdx] === oIdx ? 'selected' : ''}`;
+                    btn.innerText = o;
+                    btn.onclick = () => {
+                        if (userAnswersTest[qIdx] === oIdx) {
+                            userAnswersTest[qIdx] = null;
+                            btn.classList.remove('selected');
+                        } else {
+                            userAnswersTest[qIdx] = oIdx;
+                            Array.from(optsDiv.children).forEach(c => c.classList.remove('selected'));
+                            btn.classList.add('selected');
+                        }
+                    };
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(optsDiv);
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           2. SOPA DE LETRAS INTERACTIVA (13x13, 12 PALABRAS)
+           ========================================================= */
+        const palabrasSopa = [
+            "NIKOLAS", "ELFHELM", "MIIKA", "BLITZEN",
+            "VALENTIA", "AMISTAD", "NAVIDAD", "REGALOS",
+            "ESPERANZA", "EMPATIA", "GENEROSIDAD", "PERSEVERANCIA"
+        ];
+        const filasSopa = 13, colsSopa = 13;
+        let tableroSopa = Array(filasSopa).fill().map(() => Array(colsSopa).fill(''));
+        let coordenadasPalabras = {};
+        let palabrasEncontradasSopa = new Set();
+
+        function generarSopa() {
+            const posiciones = [
+                { word: "NIKOLAS",       r: 0,  c: 1, dr: 0, dc: 1 },
+                { word: "ELFHELM",       r: 1,  c: 2, dr: 0, dc: 1 },
+                { word: "MIIKA",         r: 2,  c: 3, dr: 0, dc: 1 },
+                { word: "BLITZEN",       r: 3,  c: 1, dr: 0, dc: 1 },
+                { word: "VALENTIA",      r: 4,  c: 2, dr: 0, dc: 1 },
+                { word: "AMISTAD",       r: 5,  c: 1, dr: 0, dc: 1 },
+                { word: "NAVIDAD",       r: 6,  c: 3, dr: 0, dc: 1 },
+                { word: "REGALOS",       r: 7,  c: 2, dr: 0, dc: 1 },
+                { word: "ESPERANZA",     r: 8,  c: 1, dr: 0, dc: 1 },
+                { word: "EMPATIA",       r: 9,  c: 3, dr: 0, dc: 1 },
+                { word: "GENEROSIDAD",   r: 10, c: 1, dr: 0, dc: 1 },
+                { word: "PERSEVERANCIA", r: 11, c: 0, dr: 0, dc: 1 }
+            ];
+
+            posiciones.forEach(p => {
+                coordenadasPalabras[p.word] = [];
+                for (let i = 0; i < p.word.length; i++) {
+                    const rr = p.r + p.dr * i;
+                    const cc = p.c + p.dc * i;
+                    tableroSopa[rr][cc] = p.word[i];
+                    coordenadasPalabras[p.word].push(`${rr}-${cc}`);
+                }
+            });
+
+            const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+            const sopaGrid = document.getElementById('sopa-grid');
+            sopaGrid.innerHTML = "";
+
+            for (let r = 0; r < filasSopa; r++) {
+                for (let c = 0; c < colsSopa; c++) {
+                    if (tableroSopa[r][c] === '') {
+                        tableroSopa[r][c] = letras[Math.floor(Math.random() * letras.length)];
+                    }
+                    const celda = document.createElement('div');
+                    celda.className = 'celda';
+                    celda.dataset.coord = `${r}-${c}`;
+                    celda.innerText = tableroSopa[r][c];
+                    celda.onclick = function () {
+                        if (this.classList.contains('encontrada')) return;
+                        this.classList.toggle('marcada');
+                        chequearSopa();
+                    };
+                    sopaGrid.appendChild(celda);
+                }
+            }
+        }
+
+        function chequearSopa() {
+            const marcadasSet = new Set();
+            document.querySelectorAll('.celda.marcada').forEach(m => {
+                marcadasSet.add(m.dataset.coord);
+            });
+
+            palabrasSopa.forEach(pal => {
+                if (palabrasEncontradasSopa.has(pal)) return;
+                const coords = coordenadasPalabras[pal];
+                const todasMarcadas = coords.every(coord => marcadasSet.has(coord));
+                if (todasMarcadas) {
+                    palabrasEncontradasSopa.add(pal);
+                    const tagEl = document.getElementById("p-" + pal);
+                    if (tagEl) tagEl.classList.add('found');
+
+                    coords.forEach(coord => {
+                        const cellEl = document.querySelector(`.celda[data-coord="${coord}"]`);
+                        if (cellEl) {
+                            cellEl.classList.remove('marcada');
+                            cellEl.classList.add('encontrada');
+                        }
+                    });
+                }
+            });
+        }
+
+        /* =========================================================
+           3. CRUCIGRAMA INTERACTIVO (12x12) - 8 DEFINICIONES DE PALABRAS
+           ========================================================= */
+        const crosswordWords = [
+            { num: 1, dir: 'H', word: 'VALENTIA', r: 1, c: 1 },
+            { num: 2, dir: 'V', word: 'AMISTAD',  r: 1, c: 2 },
+            { num: 3, dir: 'H', word: 'ILUSION',  r: 3, c: 2 },
+            { num: 4, dir: 'V', word: 'NIEVE',    r: 7, c: 4 },
+            { num: 5, dir: 'V', word: 'SOL',      r: 3, c: 5 },
+            { num: 6, dir: 'H', word: 'LUZ',      r: 5, c: 5 },
+            { num: 7, dir: 'V', word: 'UNIDA',    r: 5, c: 6 },
+            { num: 8, dir: 'H', word: 'REGALOS',  r: 9, c: 3 }
+        ];
+
+        const cwRows = 12;
+        const cwCols = 12;
+        let cwSolutionMap = {};
+        let cwCurrentDir = 'H';
+        let cwLastClickedKey = null;
+
+        function updateCwDirectionUI(r, c) {
+            const indicator = document.getElementById('cw-dir-indicator');
+            if (indicator) {
+                indicator.textContent = cwCurrentDir === 'H'
+                    ? 'Dirección activa: ➡️ Horizontal'
+                    : 'Dirección activa: ⬇️ Vertical';
+            }
+
+            document.querySelectorAll('.cw-input').forEach(el => el.classList.remove('cw-active-word'));
+            document.querySelectorAll('.cw-clue-list li').forEach(li => li.classList.remove('active-clue'));
+
+            const cellData = cwSolutionMap[`${r}-${c}`];
+            if (!cellData) return;
+
+            const activeWordObj = cellData.words.find(w => w.dir === cwCurrentDir) || cellData.words[0];
+            if (!activeWordObj) return;
+
+            const clueEl = document.getElementById(`clue-${activeWordObj.num}-${activeWordObj.dir}`);
+            if (clueEl) clueEl.classList.add('active-clue');
+
+            for (let i = 0; i < activeWordObj.word.length; i++) {
+                const rr = activeWordObj.r + (activeWordObj.dir === 'V' ? i : 0);
+                const cc = activeWordObj.c + (activeWordObj.dir === 'H' ? i : 0);
+                const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                if (inp) inp.classList.add('cw-active-word');
+            }
+        }
+
+        function buildCrossword() {
+            cwSolutionMap = {};
+
+            crosswordWords.forEach(item => {
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const key = `${rr}-${cc}`;
+                    if (!cwSolutionMap[key]) {
+                        cwSolutionMap[key] = { letter: item.word[i], nums: [], words: [] };
+                    }
+                    cwSolutionMap[key].words.push(item);
+                    if (i === 0 && !cwSolutionMap[key].nums.includes(item.num)) {
+                        cwSolutionMap[key].nums.push(item.num);
+                    }
+                }
+            });
+
+            const gridEl = document.getElementById('cw-grid');
+            gridEl.innerHTML = '';
+
+            for (let r = 0; r < cwRows; r++) {
+                for (let c = 0; c < cwCols; c++) {
+                    const key = `${r}-${c}`;
+                    const cellData = cwSolutionMap[key];
+
+                    if (!cellData) {
+                        const emptyDiv = document.createElement('div');
+                        emptyDiv.className = 'cw-cell-empty';
+                        gridEl.appendChild(emptyDiv);
+                    } else {
+                        const box = document.createElement('div');
+                        box.className = 'cw-cell-box';
+                        box.dataset.boxKey = key;
+
+                        if (cellData.nums.length > 0) {
+                            const numSpan = document.createElement('span');
+                            numSpan.className = 'cw-num';
+                            numSpan.textContent = cellData.nums.join('/');
+                            box.appendChild(numSpan);
+                        }
+
+                        const inp = document.createElement('input');
+                        inp.type = 'text';
+                        inp.maxLength = 1;
+                        inp.className = 'cw-input';
+                        inp.dataset.r = r;
+                        inp.dataset.c = c;
+                        inp.setAttribute('aria-label', `Fila ${r + 1}, Columna ${c + 1}`);
+
+                        inp.addEventListener('click', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (cwLastClickedKey === key && hasH && hasV) {
+                                cwCurrentDir = cwCurrentDir === 'H' ? 'V' : 'H';
+                            } else if (hasH && !hasV) {
+                                cwCurrentDir = 'H';
+                            } else if (hasV && !hasH) {
+                                cwCurrentDir = 'V';
+                            }
+                            cwLastClickedKey = key;
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('focus', () => {
+                            const hasH = cellData.words.some(w => w.dir === 'H');
+                            const hasV = cellData.words.some(w => w.dir === 'V');
+                            if (hasH && !hasV) cwCurrentDir = 'H';
+                            else if (hasV && !hasH) cwCurrentDir = 'V';
+                            updateCwDirectionUI(r, c);
+                        });
+
+                        inp.addEventListener('input', (e) => {
+                            box.classList.remove('cw-box-ok', 'cw-box-err');
+                            document.getElementById('cw-status').style.display = 'none';
+                            const val = e.target.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ]/g, '').toUpperCase();
+                            e.target.value = val.slice(-1);
+
+                            if (e.target.value) {
+                                moveFocusCw(r, c, 1);
+                            }
+                        });
+
+                        inp.addEventListener('keydown', (e) => {
+                            if (e.key === 'Backspace' && !inp.value) {
+                                e.preventDefault();
+                                moveFocusCw(r, c, -1);
+                            } else if (e.key === 'ArrowRight') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c + 1);
+                            } else if (e.key === 'ArrowLeft') {
+                                e.preventDefault();
+                                cwCurrentDir = 'H';
+                                focusCell(r, c - 1);
+                            } else if (e.key === 'ArrowDown') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r + 1, c);
+                            } else if (e.key === 'ArrowUp') {
+                                e.preventDefault();
+                                cwCurrentDir = 'V';
+                                focusCell(r - 1, c);
+                            }
+                        });
+
+                        box.appendChild(inp);
+                        gridEl.appendChild(box);
+                    }
+                }
+            }
+        }
+
+        function focusCell(r, c) {
+            const target = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+            if (target) target.focus();
+        }
+
+        function moveFocusCw(r, c, step) {
+            const nr = r + (cwCurrentDir === 'V' ? step : 0);
+            const nc = c + (cwCurrentDir === 'H' ? step : 0);
+            focusCell(nr, nc);
+        }
+
+        function focusWord(num, dir) {
+            const item = crosswordWords.find(w => w.num === num && (!dir || w.dir === dir));
+            if (!item) return;
+            cwCurrentDir = item.dir;
+            cwLastClickedKey = `${item.r}-${item.c}`;
+            focusCell(item.r, item.c);
+            updateCwDirectionUI(item.r, item.c);
+        }
+
+        function normalizeLetter(ch) {
+            return (ch || '')
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[̀-ͯ]/g, "");
+        }
+
+        function contarPalabrasCrucigramaCorrectas() {
+            let correctas = 0;
+            crosswordWords.forEach(item => {
+                let palabraUsuario = '';
+                for (let i = 0; i < item.word.length; i++) {
+                    const rr = item.r + (item.dir === 'V' ? i : 0);
+                    const cc = item.c + (item.dir === 'H' ? i : 0);
+                    const inp = document.querySelector(`.cw-input[data-r="${rr}"][data-c="${cc}"]`);
+                    palabraUsuario += normalizeLetter(inp ? inp.value : '');
+                }
+                if (palabraUsuario === item.word) {
+                    correctas++;
+                }
+            });
+            return correctas;
+        }
+
+        function comprobarCrucigrama() {
+            Object.keys(cwSolutionMap).forEach(key => {
+                const [r, c] = key.split('-');
+                const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+                const box = document.querySelector(`.cw-cell-box[data-box-key="${key}"]`);
+                if (!inp || !box) return;
+                const val = normalizeLetter(inp.value);
+                box.classList.remove('cw-box-ok', 'cw-box-err');
+                if (val === cwSolutionMap[key].letter) {
+                    box.classList.add('cw-box-ok');
+                } else if (val !== '') {
+                    box.classList.add('cw-box-err');
+                }
+            });
+
+            const aciertos = contarPalabrasCrucigramaCorrectas();
+            const statusEl = document.getElementById('cw-status');
+            statusEl.style.display = 'block';
+            if (aciertos === 8) {
+                statusEl.style.background = '#dcfce7';
+                statusEl.style.color = '#166534';
+                statusEl.textContent = '🎉 ¡Fantástico! Has completado las 8 palabras del crucigrama correctamente.';
+            } else {
+                statusEl.style.background = '#fef9c3';
+                statusEl.style.color = '#854d0e';
+                statusEl.textContent = `⭐ Llevas ${aciertos} de 8 palabras correctas. ¡Sigue completando!`;
+            }
+        }
+
+        function limpiarCrucigrama() {
+            document.querySelectorAll('.cw-input').forEach(inp => {
+                inp.value = '';
+            });
+            document.querySelectorAll('.cw-cell-box').forEach(box => {
+                box.classList.remove('cw-box-ok', 'cw-box-err');
+            });
+            document.getElementById('cw-status').style.display = 'none';
+        }
+
+        /* =========================================================
+           4. GRAMÁTICA
+           ========================================================= */
+        const palabrasGram = [
+            { p: "Viajar",        t: "verbo" },
+            { p: "Esperanza",     t: "sustantivo" },
+            { p: "Valiente",      t: "adjetivo" },
+            { p: "Generoso",      t: "adjetivo" },
+            { p: "Compartir",     t: "verbo" },
+            { p: "Amistad",       t: "sustantivo" },
+            { p: "Reino",         t: "sustantivo" },
+            { p: "Mágico",        t: "adjetivo" },
+            { p: "Ayudar",        t: "verbo" },
+            { p: "Empatía",       t: "sustantivo" },
+            { p: "Creer",         t: "verbo" },
+            { p: "Perseverancia", t: "sustantivo" }
+        ];
+
+        let userGramAnswers = Array(12).fill(null);
+
+        function renderGrammar() {
+            const container = document.getElementById('gram-container');
+            container.innerHTML = "";
+
+            palabrasGram.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = "gram-item";
+
+                const wordLabel = document.createElement('div');
+                wordLabel.className = "gram-word-title";
+                wordLabel.innerText = item.p;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = "gram-btn-group";
+
+                const cats = [
+                    { id: "sustantivo", label: "SUSTANTIVO" },
+                    { id: "verbo",      label: "VERBO" },
+                    { id: "adjetivo",   label: "ADJETIVO" }
+                ];
+
+                cats.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = "gram-choice-btn";
+                    if (userGramAnswers[idx] === cat.id) {
+                        btn.classList.add("selected-" + cat.id);
+                    }
+                    btn.innerText = cat.label;
+                    btn.onclick = () => {
+                        if (userGramAnswers[idx] === cat.id) {
+                            userGramAnswers[idx] = null;
+                        } else {
+                            userGramAnswers[idx] = cat.id;
+                        }
+                        renderGrammar();
+                    };
+                    btnGroup.appendChild(btn);
+                });
+
+                row.appendChild(wordLabel);
+                row.appendChild(btnGroup);
+                container.appendChild(row);
+            });
+        }
+
+        /* =========================================================
+           5. SINÓNIMOS Y ANTÓNIMOS (DOS ACTIVIDADES SEPARADAS)
+           ========================================================= */
+        const actividadSinonimos = [
+            { palabra: "ALEGRÍA",       opts: ["Tristeza", "Felicidad", "Miedo", "Frío"],       ans: 1 },
+            { palabra: "GENEROSIDAD",   opts: ["Egoísmo", "Desinterés", "Envidia", "Pereza"],    ans: 1 },
+            { palabra: "COMPARTIR",     opts: ["Esconder", "Repartir", "Quitar", "Olvidar"],     ans: 1 },
+            { palabra: "PERSEVERANCIA", opts: ["Constancia", "Rendición", "Duda", "Despiste"],   ans: 0 }
+        ];
+
+        const actividadAntonimos = [
+            { palabra: "VALENTÍA",  opts: ["Cobardía", "Esfuerzo", "Ilusión", "Compañía"],   ans: 0 },
+            { palabra: "ESPERANZA", opts: ["Confianza", "Optimismo", "Desánimo", "Ánimo"],    ans: 2 },
+            { palabra: "AMISTAD",   opts: ["Cariño", "Apoyo", "Enemistad", "Lealtad"],        ans: 2 },
+            { palabra: "LUZ",       opts: ["Claridad", "Resplandor", "Oscuridad", "Brillo"],  ans: 2 }
+        ];
+
+        let userSinSoloAnswers = Array(4).fill(null);
+        let userAntSoloAnswers = Array(4).fill(null);
+
+        function renderSinonimosYAntonimos() {
+            const sinContainer = document.getElementById('sinonimos-only-container');
+            const antContainer = document.getElementById('antonimos-only-container');
+            sinContainer.innerHTML = "";
+            antContainer.innerHTML = "";
+
+            actividadSinonimos.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "act-card";
+
+                const head = document.createElement('div');
+                head.className = "act-header-line";
+                head.innerHTML = `
+                    <span class="act-word-pill">${idx + 1}. ${item.palabra}</span>
+                    <span class="act-type-badge">Sinónimo</span>
+                `;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "opts-grid";
+
+                item.opts.forEach((optText, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `opt-btn ${userSinSoloAnswers[idx] === oIdx ? 'selected' : ''}`;
+                    btn.innerText = optText;
+                    btn.onclick = () => {
+                        userSinSoloAnswers[idx] = (userSinSoloAnswers[idx] === oIdx) ? null : oIdx;
+                        renderSinonimosYAntonimos();
+                    };
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(head);
+                card.appendChild(optsDiv);
+                sinContainer.appendChild(card);
+            });
+
+            actividadAntonimos.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "act-card";
+
+                const head = document.createElement('div');
+                head.className = "act-header-line";
+                head.innerHTML = `
+                    <span class="act-word-pill">${idx + 1}. ${item.palabra}</span>
+                    <span class="act-type-badge ant">Antónimo</span>
+                `;
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "opts-grid";
+
+                item.opts.forEach((optText, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `opt-btn ${userAntSoloAnswers[idx] === oIdx ? 'selected' : ''}`;
+                    btn.innerText = optText;
+                    btn.onclick = () => {
+                        userAntSoloAnswers[idx] = (userAntSoloAnswers[idx] === oIdx) ? null : oIdx;
+                        renderSinonimosYAntonimos();
+                    };
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(head);
+                card.appendChild(optsDiv);
+                antContainer.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           6. SÍLABA TÓNICA Y ÁTONAS (8 PALABRAS)
+           ========================================================= */
+        const datosTonica = [
+            { palabra: "es-pe-ran-za",        silabas: ["es", "pe", "ran", "za"],       tonicaIdx: 2 },
+            { palabra: "ca-mi-no",            silabas: ["ca", "mi", "no"],              tonicaIdx: 1 },
+            { palabra: "a-le-grí-a",          silabas: ["a", "le", "grí", "a"],         tonicaIdx: 2 },
+            { palabra: "Na-vi-dad",           silabas: ["Na", "vi", "dad"],             tonicaIdx: 2 },
+            { palabra: "va-len-tí-a",         silabas: ["va", "len", "tí", "a"],        tonicaIdx: 2 },
+            { palabra: "a-mis-tad",           silabas: ["a", "mis", "tad"],             tonicaIdx: 2 },
+            { palabra: "re-ga-los",           silabas: ["re", "ga", "los"],             tonicaIdx: 1 },
+            { palabra: "per-se-ve-ran-cia", silabas: ["per", "se", "ve", "ran", "cia"], tonicaIdx: 3 }
+        ];
+
+        let userTonicaAnswers = Array(8).fill(null);
+
+        function renderTonica() {
+            const container = document.getElementById('tonica-container');
+            container.innerHTML = "";
+
+            datosTonica.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "act-card";
+
+                const head = document.createElement('div');
+                head.className = "act-header-line";
+                head.innerHTML = `
+                    <span class="act-word-pill">${idx + 1}. ${item.palabra}</span>
+                    <span style="font-size: 0.85rem; color: #64748b; font-weight: 700;">Pulsa la sílaba tónica</span>
+                `;
+
+                const chipsDiv = document.createElement('div');
+                chipsDiv.className = "syl-chips";
+
+                item.silabas.forEach((sil, sIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `syl-btn ${userTonicaAnswers[idx] === sIdx ? 'selected' : ''}`;
+                    btn.innerText = sil;
+                    btn.onclick = () => {
+                        userTonicaAnswers[idx] = (userTonicaAnswers[idx] === sIdx) ? null : sIdx;
+                        renderTonica();
+                    };
+                    chipsDiv.appendChild(btn);
+                });
+
+                card.appendChild(head);
+                card.appendChild(chipsDiv);
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           7. AGUDAS, LLANAS Y ESDRÚJULAS (8 PALABRAS)
+           ========================================================= */
+        const datosAcentuacion = [
+            { palabra: "Navidad",     tipo: "aguda" },
+            { palabra: "regalos",     tipo: "llana" },
+            { palabra: "mágico",      tipo: "esdrujula" },
+            { palabra: "amistad",     tipo: "aguda" },
+            { palabra: "camino",      tipo: "llana" },
+            { palabra: "lámpara",     tipo: "esdrujula" },
+            { palabra: "corazón",     tipo: "aguda" },
+            { palabra: "invierno",    tipo: "llana" }
+        ];
+
+        let userAcentAnswers = Array(8).fill(null);
+
+        function renderAcentuacion() {
+            const container = document.getElementById('acentuacion-container');
+            container.innerHTML = "";
+
+            datosAcentuacion.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = "gram-item";
+
+                const wordLabel = document.createElement('div');
+                wordLabel.className = "gram-word-title";
+                wordLabel.innerText = item.palabra;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = "ac-btn-group";
+
+                const tipos = [
+                    { id: "aguda",     label: "AGUDA" },
+                    { id: "llana",     label: "LLANA" },
+                    { id: "esdrujula", label: "ESDRÚJULA" }
+                ];
+
+                tipos.forEach(t => {
+                    const btn = document.createElement('button');
+                    btn.className = "ac-choice-btn";
+                    if (userAcentAnswers[idx] === t.id) {
+                        btn.classList.add("selected-" + t.id);
+                    }
+                    btn.innerText = t.label;
+                    btn.onclick = () => {
+                        userAcentAnswers[idx] = (userAcentAnswers[idx] === t.id) ? null : t.id;
+                        renderAcentuacion();
+                    };
+                    btnGroup.appendChild(btn);
+                });
+
+                row.appendChild(wordLabel);
+                row.appendChild(btnGroup);
+                container.appendChild(row);
+            });
+        }
+
+        /* =========================================================
+           8. ORDENAR ORACIONES (6 FRASES)
+           ========================================================= */
+        const datosOraciones = [
+            {
+                s: "Nikolas viaja hacia Elfhelm con Miika y Blitzen.",
+                words: ["Nikolas", "viaja", "hacia", "Elfhelm", "con", "Miika", "y", "Blitzen."]
+            },
+            {
+                s: "La amistad y el trabajo en equipo ayudan a avanzar.",
+                words: ["La", "amistad", "y", "el", "trabajo", "en", "equipo", "ayudan", "a", "avanzar."]
+            },
+            {
+                s: "Nikolas no se rinde ante las dificultades del camino.",
+                words: ["Nikolas", "no", "se", "rinde", "ante", "las", "dificultades", "del", "camino."]
+            },
+            {
+                s: "La generosidad consiste en compartir sin esperar nada a cambio.",
+                words: ["La", "generosidad", "consiste", "en", "compartir", "sin", "esperar", "nada", "a", "cambio."]
+            },
+            {
+                s: "La empatía nos ayuda a comprender a quienes están tristes.",
+                words: ["La", "empatía", "nos", "ayuda", "a", "comprender", "a", "quienes", "están", "tristes."]
+            },
+            {
+                s: "La tía Ruth cuenta esta historia a sus sobrinos nietos.",
+                words: ["La", "tía", "Ruth", "cuenta", "esta", "historia", "a", "sus", "sobrinos", "nietos."]
+            }
+        ];
+
+        let ordIdx = 0;
+        let ordUserWords = Array(6).fill().map(() => []);
+        let ordShuffledWords = datosOraciones.map(item => [...item.words].sort(() => Math.random() - 0.5));
+
+        function loadOracion() {
+            document.getElementById('ord-current-idx').innerText = ordIdx + 1;
+            const dropZone = document.getElementById('drop-oracion');
+            const wordsZone = document.getElementById('words-oracion');
+
+            dropZone.innerHTML = "";
+            wordsZone.innerHTML = "";
+
+            ordUserWords[ordIdx].forEach((w, wIdx) => {
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                chip.onclick = () => deselectWord(wIdx);
+                dropZone.appendChild(chip);
+            });
+
+            ordShuffledWords[ordIdx].forEach((w) => {
+                const countInUser = ordUserWords[ordIdx].filter(item => item === w).length;
+                const countInOriginal = ordShuffledWords[ordIdx].filter(item => item === w).length;
+
+                const chip = document.createElement('button');
+                chip.className = 'chip-palabra';
+                chip.innerText = w;
+                if (countInUser >= countInOriginal) {
+                    chip.classList.add('usada');
+                } else {
+                    chip.onclick = () => selectWord(w);
+                }
+                wordsZone.appendChild(chip);
+            });
+        }
+
+        function selectWord(w) {
+            ordUserWords[ordIdx].push(w);
+            loadOracion();
+        }
+
+        function deselectWord(wIdx) {
+            ordUserWords[ordIdx].splice(wIdx, 1);
+            loadOracion();
+        }
+
+        function clearOracion() {
+            ordUserWords[ordIdx] = [];
+            loadOracion();
+        }
+
+        function nextOracion() {
+            ordIdx = (ordIdx + 1) % datosOraciones.length;
+            loadOracion();
+        }
+
+        /* =========================================================
+           9. EVALUACIÓN GLOBAL E INFORME DETALLADO
+           ========================================================= */
+        function evaluarYVerResultados() {
+            let totalAciertosTest = 0;
+            let feedbackHtml = "";
+
+            preguntas.forEach((p, idx) => {
+                if (userAnswersTest[idx] === p.ans) {
+                    totalAciertosTest++;
+                    feedbackHtml += `<div class="feedback-item correct"><span>✓ Test - Pregunta ${idx + 1}: Correcta</span></div>`;
+                } else {
+                    feedbackHtml += `<div class="feedback-item incorrect">
+                        <span>✗ Test - Pregunta ${idx + 1}: Incorrecta o sin responder</span>
+                        <button class="btn-retry-item" onclick="goToTab('sec-test', 1)">Corregir en Test 📝</button>
+                    </div>`;
+                }
+            });
+
+            const totalSopa = palabrasEncontradasSopa.size;
+            if (totalSopa === 12) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Sopa de Letras: ¡12 / 12 palabras encontradas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Sopa de Letras: ${totalSopa} / 12 palabras encontradas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-sopa', 2)">Buscar palabras 🔍</button>
+                </div>`;
+            }
+
+            const totalCrucigrama = contarPalabrasCrucigramaCorrectas();
+            if (totalCrucigrama === 8) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Crucigrama: ¡8 / 8 palabras completadas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Crucigrama: ${totalCrucigrama} / 8 palabras correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-crucigrama', 3)">Completar crucigrama ✏️</button>
+                </div>`;
+            }
+
+            let totalGram = 0;
+            palabrasGram.forEach((item, idx) => {
+                if (userGramAnswers[idx] === item.t) totalGram++;
+            });
+            if (totalGram === 12) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Tipos de Palabras: ¡12 / 12 correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Tipos de Palabras: ${totalGram} / 12 correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-gramatica', 4)">Revisar palabras 🅰️</button>
+                </div>`;
+            }
+
+            let totalSinSolo = 0;
+            actividadSinonimos.forEach((item, idx) => {
+                if (userSinSoloAnswers[idx] === item.ans) totalSinSolo++;
+            });
+            if (totalSinSolo === 4) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Actividad Sinónimos: ¡4 / 4 correctos!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Actividad Sinónimos: ${totalSinSolo} / 4 correctos</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-sinonimos', 5)">Revisar sinónimos 🔄</button>
+                </div>`;
+            }
+
+            let totalAntSolo = 0;
+            actividadAntonimos.forEach((item, idx) => {
+                if (userAntSoloAnswers[idx] === item.ans) totalAntSolo++;
+            });
+            if (totalAntSolo === 4) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Actividad Antónimos: ¡4 / 4 correctos!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Actividad Antónimos: ${totalAntSolo} / 4 correctos</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-sinonimos', 5)">Revisar antónimos 🔄</button>
+                </div>`;
+            }
+
+            let totalTon = 0;
+            datosTonica.forEach((item, idx) => {
+                if (userTonicaAnswers[idx] === item.tonicaIdx) totalTon++;
+            });
+            if (totalTon === 8) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Sílaba Tónica: ¡8 / 8 correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Sílaba Tónica: ${totalTon} / 8 correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-tonica', 6)">Revisar sílaba tónica 🔊</button>
+                </div>`;
+            }
+
+            let totalAc = 0;
+            datosAcentuacion.forEach((item, idx) => {
+                if (userAcentAnswers[idx] === item.tipo) totalAc++;
+            });
+            if (totalAc === 8) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Agudas, Llanas y Esdrújulas: ¡8 / 8 correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Agudas, Llanas y Esdrújulas: ${totalAc} / 8 correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-acentuacion', 7)">Revisar acentuación ✨</button>
+                </div>`;
+            }
+
+            let totalOrd = 0;
+            datosOraciones.forEach((item, idx) => {
+                if (ordUserWords[idx].join(" ") === item.s) totalOrd++;
+            });
+            if (totalOrd === 6) {
+                feedbackHtml += `<div class="feedback-item correct"><span>✓ Ordenar Oraciones: ¡6 / 6 frases correctas!</span></div>`;
+            } else {
+                feedbackHtml += `<div class="feedback-item incorrect">
+                    <span>✗ Ordenar Oraciones: ${totalOrd} / 6 frases correctas</span>
+                    <button class="btn-retry-item" onclick="goToTab('sec-ordenar', 8)">Reordenar frases 🧩</button>
+                </div>`;
+            }
+
+            const notaNum = (
+                (totalAciertosTest / 14) * 3.0 +
+                (totalSopa / 12) * 1.0 +
+                (totalCrucigrama / 8) * 1.2 +
+                (totalGram / 12) * 1.2 +
+                (totalSinSolo / 4) * 0.6 +
+                (totalAntSolo / 4) * 0.6 +
+                (totalTon / 8) * 0.8 +
+                (totalAc / 8) * 0.8 +
+                (totalOrd / 6) * 0.8
+            );
+            const nota = notaNum.toFixed(1);
+
+            document.getElementById('rep-nota').innerText = nota;
+            document.getElementById('feedback-container').innerHTML = feedbackHtml;
+
+            const insigniaEl = document.getElementById('rep-insignia');
+            if (notaNum >= 8.5) {
+                insigniaEl.innerText = "🏆 ¡Insignia de Elfhelm: Esperanza y Generosidad!";
+            } else if (notaNum >= 6.0) {
+                insigniaEl.innerText = "🎖️ ¡Insignia de Compañero/a de Viaje! ¡Muy bien!";
+            } else {
+                insigniaEl.innerText = "✨ ¡Insignia de Aprendiz de Explorador/a! Revisa los fallos para mejorar.";
+            }
+
+            const nombre = document.getElementById('alumno-nombre').value.trim();
+            const textoHistoria = document.getElementById('alumno-texto-historia').value.trim();
+            const textoValores = document.getElementById('alumno-texto-valores').value.trim();
+            document.getElementById('rep-nombre').innerText = nombre !== "" ? nombre : "(No especificado)";
+            document.getElementById('rep-redaccion-historia').innerText = textoHistoria !== "" ? textoHistoria : "(Sin respuesta)";
+            document.getElementById('rep-redaccion-valores').innerText = textoValores !== "" ? textoValores : "(Sin respuesta)";
+
+            goToTab('sec-eval', 10);
+        }
+
+        /* =========================================================
+           INICIALIZACIÓN
+           ========================================================= */
+        window.onload = () => {
+            renderTest();
+            generarSopa();
+            buildCrossword();
+            renderGrammar();
+            renderSinonimosYAntonimos();
+            renderTonica();
+            renderAcentuacion();
+            loadOracion();
+        };
+    </script>
+</body>
+</html>
