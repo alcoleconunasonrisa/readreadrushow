@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustantivos Rush OW — Plataforma Multijuego + Análisis Morfológico</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.92);
+            --accent: #38bdf8;
+            --accent-2: #f9d423;
+            --green: #10b981;
+            --red: #ef4444;
+            --blue: #3b82f6;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .btn-home {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 900;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .screen { display: none; width: 100%; max-width: 960px; }
+        .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+        .card {
+            width: 100%;
+            max-width: 780px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; color: var(--accent-2); margin-bottom: 6px; }
+        h2 { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
+
+        .btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 22px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.2s ease;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-secondary { background: rgba(51, 65, 85, 0.9); border: 1px solid rgba(255,255,255,0.14); }
+        .btn-pdf { background: linear-gradient(135deg, #059669, #10b981); }
+
+        .minigame-grid, .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .minigame-card, .level-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .minigame-card.selected, .level-card.selected {
+            border-color: var(--accent-2);
+            background: rgba(249, 212, 35, 0.12);
+        }
+        .minigame-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
+        .minigame-card p, .level-card span { font-size: 0.85rem; color: var(--muted); display: block; margin-top: 4px; }
+
+        .form-group { margin-bottom: 14px; text-align: left; }
+        .form-group label { display: block; font-weight: 800; font-size: 0.92rem; margin-bottom: 6px; color: #cbd5e1; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 23, 42, 0.9);
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .pin-box {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            color: var(--accent-2);
+            background: rgba(15, 23, 42, 0.85);
+            padding: 10px 20px;
+            border-radius: 16px;
+            display: inline-block;
+            margin: 8px 0 14px;
+        }
+        .qr-container { display: inline-flex; padding: 10px; background: #fff; border-radius: 14px; margin-bottom: 10px; }
+
+        .players-lobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            min-height: 46px;
+            margin: 12px 0 18px;
+        }
+        .player-chip {
+            background: rgba(51, 65, 85, 0.85);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .player-chip.red { border: 1px solid var(--red); color: #fecaca; }
+        .player-chip.blue { border: 1px solid var(--blue); color: #bfdbfe; }
+
+        .arena-center {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            padding: 18px;
+        }
+        .timer {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-2);
+            background: rgba(15, 23, 42, 0.85);
+            padding: 6px 14px;
+            border-radius: 12px;
+        }
+        canvas { width: 100%; max-width: 900px; height: auto; border-radius: 16px; background: #0b1220; display: block; margin: 0 auto; }
+        .live-feed-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.78);
+            font-size: 0.92rem;
+        }
+
+        .controller-card {
+            width: 100%;
+            max-width: 660px;
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 20px;
+            position: relative;
+        }
+        .controller-card.red { border-color: rgba(239, 68, 68, 0.65); }
+        .controller-card.blue { border-color: rgba(59, 130, 246, 0.65); }
+
+        .ctrl-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .ctrl-team-tag { font-size: 0.85rem; color: var(--accent); font-weight: 800; }
+        .ctrl-score-pill {
+            background: rgba(249, 212, 35, 0.16);
+            color: var(--accent-2);
+            border: 1px solid rgba(249, 212, 35, 0.4);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .ctrl-subbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.75);
+            padding: 8px 12px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .mode-toggle-btn, .guide-open-btn {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .guide-open-btn { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.2); }
+
+        .guided-progress { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #cbd5e1; }
+        .guided-dots { display: inline-flex; gap: 4px; }
+        .g-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(148, 163, 184, 0.35); display: inline-block; }
+        .g-dot.filled { background: var(--green); }
+
+        .level-toast {
+            display: none;
+            margin-bottom: 10px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--green);
+            color: #d1fae5;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        .level-toast.visible { display: block; }
+        .level-toast.down { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fef3c7; }
+
+        .mini-steps-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        .mini-step {
+            padding: 6px 4px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--muted);
+            font-weight: 800;
+            font-size: 0.72rem;
+            text-align: center;
+        }
+        .mini-step.active { background: rgba(56, 189, 248, 0.25); color: #fff; border: 1px solid var(--accent); }
+        .mini-step.done { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+        .mini-step.skipped { opacity: 0.35; border-style: dashed; }
+
+        .noun-hero {
+            text-align: center;
+            margin: 8px 0 12px;
+        }
+        .noun-box {
+            display: inline-block;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.1rem;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            border-radius: 18px;
+            padding: 10px 28px;
+        }
+
+        .word-memory-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
+        .mem-badge {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .step-prompt { text-align: center; margin-bottom: 12px; }
+        .step-prompt h3 { font-size: 1.18rem; color: #fff; margin-bottom: 3px; }
+        .step-prompt p { font-size: 0.9rem; color: var(--muted); }
+
+        .options-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+        .opt-btn {
+            padding: 14px 10px;
+            border-radius: 14px;
+            border: 2px solid rgba(255,255,255,0.16);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-weight: 800;
+        }
+        .opt-btn small { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+        .opt-btn.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.25); }
+        .opt-btn.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.25); }
+
+        .inline-hint {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fecaca;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .inline-hint.visible { display: block; }
+
+        .word-complete-banner {
+            text-align: center;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+        }
+        .solved-word { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; color: var(--accent-2); margin: 6px 0; }
+        .breakdown-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+        .attr-pill { padding: 6px 10px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.18); }
+        .attr-pill .txt { display: block; font-weight: 900; font-size: 0.95rem; color: #a7f3d0; }
+        .attr-pill .lbl { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+
+        .podium-container { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 18px 0; min-height: 170px; }
+        .podium-step { background: rgba(51, 65, 85, 0.85); border-radius: 14px 14px 0 0; padding: 12px; width: 130px; text-align: center; }
+        .podium-1 { height: 155px; border-top: 4px solid var(--accent-2); }
+        .podium-2 { height: 125px; border-top: 4px solid #cbd5e1; }
+        .podium-3 { height: 100px; border-top: 4px solid #d97706; }
+        .error-msg { color: #fca5a5; font-weight: 800; margin-top: 10px; min-height: 22px; }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.visible { display: flex; }
+        .modal-box {
+            width: 100%;
+            max-width: 540px;
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .guide-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .guide-item h4 { color: var(--accent-2); margin-bottom: 4px; }
+        .guide-item p { font-size: 0.9rem; color: #e2e8f0; }
+
+        @media (max-width: 600px) {
+            .mini-steps-bar { grid-template-columns: repeat(2, 1fr); }
+            .options-grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="index.html" class="btn-home" onclick="wipeSessionData(true)">🏠 INICIO</a>
+
+<!-- PANTALLA 1: INICIO -->
+<div id="screen-home" class="screen active">
+    <div class="card">
+        <h1>🏷️ SUSTANTIVOS RUSH OW</h1>
+        <p class="subtitle">Plataforma Multijuego de Análisis Morfológico para el Aula</p>
+        <p style="font-size: 0.88rem; color: #f9d423; margin-bottom: 18px; font-weight: 700;">
+            📡 CONEXIÓN EN TIEMPO REAL · SIN GRABACIÓN DE DATOS · BORRADO AUTOMÁTICO AL FINALIZAR
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <button class="btn" onclick="showScreen('screen-setup')">📺 CREAR SALA (Pizarra Digital)</button>
+            <button class="btn btn-secondary" onclick="showScreen('screen-join')">📱 UNIRME CON CÓDIGO PIN (Mando)</button>
+        </div>
+    </div>
+</div>
+
+<!-- PANTALLA 2: CONFIGURACIÓN -->
+<div id="screen-setup" class="screen">
+    <div class="card">
+        <h1>⚙️ CONFIGURAR PARTIDA</h1>
+
+        <p class="subtitle" style="margin-bottom: 10px;">1. Selecciona el Minijuego de Aula:</p>
+        <div class="minigame-grid">
+            <div class="minigame-card selected" id="game-rope" onclick="selectMinigame('rope')">
+                <h3>🪢 La Cuerda</h3>
+                <p>Duelo por equipos (Rojo vs Azul). Cada sustantivo analizado tira de la cuerda hacia tu bando.</p>
+            </div>
+            <div class="minigame-card" id="game-birds" onclick="selectMinigame('birds')">
+                <h3>🐦 Carrera de Aves</h3>
+                <p>Todos contra todos. Avanza por la pista aérea hacia la meta con cada análisis completado.</p>
+            </div>
+            <div class="minigame-card" id="game-jar" onclick="selectMinigame('jar')">
+                <h3>🫙 Llenar la Jarra</h3>
+                <p>Cooperativo. Toda la clase suma análisis para llenar el recipiente antes de agotar el tiempo.</p>
+            </div>
+            <div class="minigame-card" id="game-jar_teams" onclick="selectMinigame('jar_teams')">
+                <h3>🫙⚡ Jarra por Equipos</h3>
+                <p>Duelo por equipos (Rojo vs Azul). Dos jarras se llenan a la vez; sin fallos suma más agua.</p>
+            </div>
+            <div class="minigame-card" id="game-marathon" onclick="selectMinigame('marathon')">
+                <h3>🏃 Modo Maratón</h3>
+                <p>Resistencia individual. Clasificación en vivo por puntuación, sustantivos y precisión.</p>
+            </div>
+        </div>
+
+        <p class="subtitle" style="margin-bottom: 10px;">2. Selecciona el Nivel Inicial de Sustantivos:</p>
+        <div class="levels-grid">
+            <div class="level-card selected" id="lvl-card-1" onclick="selectNounLevel(1)">
+                <strong>Nivel 1 · Básicos</strong>
+                <span>perro, mesas, Madrid, Ebro, libros, flor...</span>
+            </div>
+            <div class="level-card" id="lvl-card-2" onclick="selectNounLevel(2)">
+                <strong>Nivel 2 · Abstractos y colectivos</strong>
+                <span>alegría, rebaño, jauría, amistad, bandadas...</span>
+            </div>
+            <div class="level-card" id="lvl-card-3" onclick="selectNounLevel(3)">
+                <strong>Nivel 3 · Género y número especiales</strong>
+                <span>mapa, mano, planeta, tijeras, agua, paraguas...</span>
+            </div>
+            <div class="level-card" id="lvl-card-4" onclick="selectNounLevel(4)">
+                <strong>Nivel 4 · Todos mezclados</strong>
+                <span>Reto completo combinando todos los niveles</span>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px;">
+            <div class="form-group">
+                <label>🧭 Modo de Progresión en el Mando:</label>
+                <select id="select-progression-mode">
+                    <option value="guided" selected>Modo Guiado (sube cada 3 sin fallo, baja con 2 fallos)</option>
+                    <option value="manual">Nivel Manual fijo (mantiene el nivel elegido)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>⏱️ Duración del Juego:</label>
+                <select id="select-time">
+                    <option value="90">1 Minuto y 30 seg</option>
+                    <option value="180" selected>3 Minutos (Recomendado)</option>
+                    <option value="300">5 Minutos</option>
+                    <option value="420">7 Minutos</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="jar-target-group" style="display:none;">
+                <label id="jar-target-label">🫙 Sustantivos por alumno (Modo Jarra):</label>
+                <select id="select-jar-target">
+                    <option value="4">🎯 4 por alumno</option>
+                    <option value="6" selected>🎯 6 por alumno</option>
+                    <option value="8">🎯 8 por alumno</option>
+                    <option value="10">🎯 10 por alumno</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn" onclick="createRoom()">GENERAR SALA Y QR 🚀</button>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+    </div>
+</div>
+
+<!-- PANTALLA 3: LOBBY -->
+<div id="screen-lobby" class="screen">
+    <div class="card">
+        <h2>ESCANEA EL QR O ENTRA CON EL PIN</h2>
+        <div class="pin-box" id="display-pin">------</div>
+        <div>
+            <div class="qr-container" id="qrcode"></div>
+        </div>
+        <p id="lobby-config-summary" style="color: #7dd3fc; font-weight: 700; font-size: 0.95rem; margin-top: 4px;"></p>
+
+        <p style="color: #a0aec0; font-size: 1rem; margin-top: 10px; font-weight: 700;">Alumnos Conectados:</p>
+        <div class="players-lobby-list" id="players-list">
+            <span style="color: #718096; font-size: 0.95rem;">Esperando a que se unan los alumnos...</span>
+        </div>
+
+        <button class="btn" id="btn-start-game" disabled onclick="startGame()">¡EMPEZAR PARTIDA! ⚔️</button>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-setup')">❌ CANCELAR SALA</button>
+    </div>
+</div>
+
+<!-- PANTALLA 4: UNIRSE CON PIN -->
+<div id="screen-join" class="screen">
+    <div class="card" style="max-width: 500px;">
+        <h1>ENTRAR AL TALLER</h1>
+        <p class="subtitle">Usa un nombre o alias de clase (sin datos personales sensibles)</p>
+        <div class="form-group">
+            <label>Tu Nombre / Alias:</label>
+            <input type="text" id="input-name" placeholder="Ej: Lucía" maxlength="14" autocomplete="off" style="text-align: center; font-size: 1.25rem;">
+        </div>
+        <div class="form-group">
+            <label>PIN de la Sala:</label>
+            <input type="text" id="input-pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6 dígitos" style="text-align: center; font-size: 1.55rem; letter-spacing: 4px;">
+        </div>
+
+        <button class="btn" id="btn-join" onclick="joinRoom()">UNIRME A LA SALA 🎮</button>
+        <div id="join-error-msg" class="error-msg"></div>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="wipeSessionData(false); showScreen('screen-home')">⬅️ VOLVER AL INICIO</button>
+    </div>
+</div>
+
+<!-- PANTALLA 5: PIZARRA DIGITAL -->
+<div id="screen-board" class="screen">
+    <div class="arena-center">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div>
+                <h2 id="board-game-title" style="color: var(--accent-2); font-size: 1.65rem;">SUSTANTIVOS RUSH OW</h2>
+                <span id="board-level-subtitle" style="color: #7dd3fc; font-size: 0.88rem; font-weight: 700;"></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="timer" id="timer-display">03:00</div>
+                <button type="button" class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.9rem;" onclick="endGame()">⏹ Finalizar</button>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="900" height="410"></canvas>
+        <div class="live-feed-bar">
+            <span id="live-activity-text">📡 Esperando primeros sustantivos analizados...</span>
+            <span id="live-stats-pill" style="color: var(--accent-2); font-weight: 800;">Analizados: 0</span>
+        </div>
+    </div>
+</div>
+
+<!-- PANTALLA 6: MANDO DEL ALUMNO -->
+<div id="screen-controller" class="screen">
+    <div class="controller-card" id="controller-card">
+        <div class="level-toast" id="levelToast"></div>
+
+        <div class="ctrl-topbar">
+            <div>
+                <h2 id="controller-name-title" style="margin-bottom:2px;">ALUMNO</h2>
+                <div class="ctrl-team-tag" id="controller-team-label">Conectado</div>
+            </div>
+            <div class="ctrl-score-pill" id="controller-score-pill">⭐ 0 analizados</div>
+        </div>
+
+        <div class="ctrl-subbar">
+            <span id="currentLevelBadge" style="font-weight:800; color:#f8fafc;">Nivel 1 · Básicos</span>
+            <div class="guided-progress" id="guidedProgressBox">
+                <span id="guidedLevelLabel">Nivel 1/4 · Sube con 3 sin fallo</span>
+                <div class="guided-dots" id="guidedDots">
+                    <span class="g-dot"></span><span class="g-dot"></span><span class="g-dot"></span>
+                </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+                <button type="button" class="mode-toggle-btn" id="btnToggleMode" onclick="toggleClientMode()">🧭 Modo Guiado</button>
+                <button type="button" class="guide-open-btn" onclick="openGuide()">📘 Chuleta</button>
+            </div>
+        </div>
+
+        <div class="mini-steps-bar">
+            <div class="mini-step active" id="mStep1">1. Clase</div>
+            <div class="mini-step" id="mStep2">2. Naturaleza</div>
+            <div class="mini-step" id="mStep3">3. Cantidad</div>
+            <div class="mini-step" id="mStep4">4. Género</div>
+            <div class="mini-step" id="mStep5">5. Número</div>
+        </div>
+
+        <div class="noun-hero" id="nounHeroWrap" style="display:none;">
+            <div class="noun-box" id="nounHeroBox">perro</div>
+        </div>
+
+        <div class="word-memory-bar" id="wordMemoryBar"></div>
+
+        <div id="stepStage">
+            <p style="color:#9cb2d9; padding: 25px 0; text-align:center;">⏳ Esperando a que el profesor inicie la partida en la pizarra...</p>
+        </div>
+
+        <div class="inline-hint" id="inlineHint"></div>
+    </div>
+</div>
+
+<!-- PANTALLA 7: RESULTADOS -->
+<div id="screen-winner" class="screen">
+    <div class="card">
+        <h1>🏆 RESULTADOS FINALES</h1>
+        <p id="winner-subtitle" class="subtitle" style="font-size: 1.2rem; color: white;"></p>
+        <div class="podium-container" id="podium-display"></div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+            Al iniciar una nueva partida o cerrar, todos los datos temporales de la sesión se eliminan.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <button class="btn btn-pdf" onclick="downloadPDFReport()">📄 DESCARGAR INFORME EN PDF</button>
+            <button class="btn" onclick="startFreshSession()">NUEVA PARTIDA (BORRAR TODO) 🔄</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHULETA -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeGuide()">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>📘 Chuleta de los sustantivos</h3>
+            <button type="button" class="guide-open-btn" onclick="closeGuide()">✕ Cerrar</button>
+        </div>
+        <div class="guide-item">
+            <h4>1️⃣ Común o Propio</h4>
+            <p><strong>Común:</strong> clase general (<em>perro, río</em>). <strong>Propio:</strong> nombre único en mayúscula (<em>Madrid, Ebro</em>). Si es propio, termina aquí.</p>
+        </div>
+        <div class="guide-item">
+            <h4>2️⃣ Concreto o Abstracto</h4>
+            <p><strong>Concreto:</strong> se percibe con los sentidos (<em>mesa, perfume</em>). <strong>Abstracto:</strong> idea, emoción o cualidad (<em>alegría, libertad</em>).</p>
+        </div>
+        <div class="guide-item">
+            <h4>3️⃣ Individual o Colectivo</h4>
+            <p><strong>Individual:</strong> uno solo en singular (<em>oveja</em>). <strong>Colectivo:</strong> grupo en singular (<em>rebaño, bosque</em>).</p>
+        </div>
+        <div class="guide-item">
+            <h4>4️⃣ Género y 5️⃣ Número</h4>
+            <p>Comprueba con <em>el/los</em> o <em>la/las</em>. Atención a <em>el mapa</em> (masc.), <em>la mano</em> (fem.) y <em>el agua / las aguas</em> (fem.).</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Banco curado representativo de los 4 niveles (puedes ampliar pegando el resto de NOUNS de sustantivos.html)
+    const NOUNS = [
+        { word: "Madrid", tipo: "propio", l: 1, r: "Sustantivo propio (ciudad concreta, mayúscula inicial). Análisis finalizado." },
+        { word: "Ebro", tipo: "propio", l: 1, r: "Sustantivo propio (río específico). Análisis finalizado." },
+        { word: "Lucía", tipo: "propio", l: 1, r: "Sustantivo propio (persona). Análisis finalizado." },
+        { word: "perro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "Común, concreto, individual, masculino y singular." },
+        { word: "mesas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "Común, concreto, individual, femenino y plural." },
+        { word: "libros", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "Común, concreto, individual, masculino y plural." },
+        { word: "flor", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "Común, concreto, individual, femenino y singular." },
+        { word: "alegría", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "Común, abstracto, individual, femenino y singular." },
+        { word: "amistad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "Común, abstracto, individual, femenino y singular." },
+        { word: "rebaño", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "Común, concreto y colectivo (conjunto de ovejas en singular)." },
+        { word: "jauría", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "Común, concreto y colectivo (conjunto de perros en singular)." },
+        { word: "bandadas", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "plural", l: 2, r: "Colectivo en plural (varios grupos de aves)." },
+        { word: "Amazonas", tipo: "propio", l: 2, r: "Sustantivo propio (río concreto). Análisis finalizado." },
+        { word: "mapa", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "Aunque acaba en -a, «mapa» es masculino («el mapa»)." },
+        { word: "mano", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "Aunque acaba en -o, «mano» es femenino («la mano»)." },
+        { word: "agua", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«agua» es femenino («el agua fría» / «las aguas»)." },
+        { word: "tijeras", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "Común, concreto, individual, femenino y plural." },
+        { word: "paraguas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "Invariable en número; aquí en singular («el paraguas»)." },
+        { word: "constelación", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 3, r: "Colectivo (conjunto de estrellas en singular)." }
+    ];
+
+    const LEVEL_NAMES = {
+        1: "Nivel 1 · Básicos",
+        2: "Nivel 2 · Abstractos y colectivos",
+        3: "Nivel 3 · Género y número especiales",
+        4: "Nivel 4 · Todos mezclados"
+    };
+
+    const LABELS = {
+        comun: "Común", propio: "Propio",
+        concreto: "Concreto", abstracto: "Abstracto",
+        individual: "Individual", colectivo: "Colectivo",
+        masculino: "Masculino", femenino: "Femenino",
+        singular: "Singular", plural: "Plural"
+    };
+
+    const TEAM_GAMES = new Set(['rope', 'jar_teams']);
+    const peerOptions = {
+        config: {
+            iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+        }
+    };
+
+    let selectedMinigame = 'rope';
+    let selectedLevel = 1;
+    let roomPin = "";
+    let gameTime = 180;
+    let jarTargetPerUser = 6;
+    let timerInterval = null, toastTimer = null, wordNextTimer = null, joinTimeoutTimer = null;
+    let gameStarted = false;
+
+    let peer = null, connections = {}, players = {}, hostConnection = null;
+    let myId = "", myName = "", myTeam = "red";
+
+    let ropePosition = 0, jarWaterLevel = 0, redJarFill = 0, blueJarFill = 0, dynamicJarTarget = 12, totalClassWords = 0;
+
+    const clientState = {
+        mode: "guided",
+        level: 1,
+        guidedStreakUp: 0,
+        guidedFailStreak: 0,
+        usedWords: new Set(),
+        currentWord: null,
+        currentStep: 1,
+        hadMistakeInWord: false,
+        wordErrors: 0, // reiniciado por palabra (evita inflar errores en PDF)
+        solvedCount: 0
+    };
+
+    const STEP_CONFIG = {
+        1: {
+            title: "Paso 1 · ¿Es común o propio?",
+            desc: "Si es propio, el análisis termina aquí.",
+            field: "tipo",
+            options: [
+                { value: "comun", label: "Común", desc: "Clase general" },
+                { value: "propio", label: "Propio", desc: "Nombre único en mayúscula" }
+            ],
+            hint: (w) => w.tipo === "propio" ? `«${w.word}» va en mayúscula y nombra algo concreto.` : `«${w.word}» nombra una clase general.`
+        },
+        2: {
+            title: "Paso 2 · ¿Es concreto o abstracto?",
+            desc: "¿Se percibe por los sentidos?",
+            field: "nat",
+            options: [
+                { value: "concreto", label: "Concreto", desc: "Sentidos" },
+                { value: "abstracto", label: "Abstracto", desc: "Idea o emoción" }
+            ],
+            hint: (w) => w.nat === "concreto" ? `«${w.word}» sí se percibe por los sentidos.` : `«${w.word}» es una idea o sentimiento.`
+        },
+        3: {
+            title: "Paso 3 · ¿Es individual o colectivo?",
+            desc: "Piensa en lo que significa en singular.",
+            field: "cant",
+            options: [
+                { value: "individual", label: "Individual", desc: "Uno solo en singular" },
+                { value: "colectivo", label: "Colectivo", desc: "Grupo en singular" }
+            ],
+            hint: (w) => w.cant === "colectivo" ? `«${w.word}» en singular nombra un conjunto.` : `En singular nombra a un solo elemento.`
+        },
+        4: {
+            title: "Paso 4 · ¿Cuál es su género?",
+            desc: "Comprueba con el/los o la/las.",
+            field: "gen",
+            options: [
+                { value: "masculino", label: "Masculino", desc: "el / los" },
+                { value: "femenino", label: "Femenino", desc: "la / las" }
+            ],
+            hint: (w) => `Revisa la concordancia de «${w.word}» con su artículo.`
+        },
+        5: {
+            title: "Paso 5 · ¿Cuál es su número?",
+            desc: "Uno o varios.",
+            field: "num",
+            options: [
+                { value: "singular", label: "Singular", desc: "Uno" },
+                { value: "plural", label: "Plural", desc: "Varios" }
+            ],
+            hint: (w) => `Fíjate en si «${w.word}» está en singular o plural.`
+        }
+    };
+
+    function isTeamGame(type = selectedMinigame) { return TEAM_GAMES.has(type); }
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id)?.classList.add('active');
+    }
+
+    function clearAllTimers() {
+        clearInterval(timerInterval); clearTimeout(toastTimer); clearTimeout(wordNextTimer); clearTimeout(joinTimeoutTimer);
+        timerInterval = toastTimer = wordNextTimer = joinTimeoutTimer = null;
+    }
+
+    function wipeSessionData(keepNav = false) {
+        clearAllTimers();
+        gameStarted = false; roomPin = ""; myId = ""; myName = ""; myTeam = "red";
+        ropePosition = jarWaterLevel = redJarFill = blueJarFill = totalClassWords = 0;
+        Object.values(connections).forEach(c => { try { c.close(); } catch (e) {} });
+        connections = {}; players = {};
+        if (hostConnection) { try { hostConnection.close(); } catch (e) {} hostConnection = null; }
+        if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+        clientState.usedWords.clear(); clientState.solvedCount = 0; clientState.wordErrors = 0;
+        const btn = document.getElementById('btn-join');
+        if (btn) { btn.innerText = "UNIRME A LA SALA 🎮"; btn.disabled = false; }
+        if (!keepNav) {
+            const list = document.getElementById('players-list');
+            if (list) list.innerHTML = '<span style="color:#718096;">Esperando alumnos...</span>';
+            const startBtn = document.getElementById('btn-start-game');
+            if (startBtn) startBtn.disabled = true;
+        }
+    }
+
+    function startFreshSession() { wipeSessionData(false); showScreen('screen-setup'); }
+    window.addEventListener('beforeunload', () => wipeSessionData(true));
+
+    function selectMinigame(type) {
+        selectedMinigame = type;
+        document.querySelectorAll('.minigame-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('game-' + type).classList.add('selected');
+        const jarGroup = document.getElementById('jar-target-group');
+        jarGroup.style.display = (type === 'jar' || type === 'jar_teams') ? 'block' : 'none';
+        document.getElementById('jar-target-label').innerText =
+            type === 'jar_teams' ? '🫙⚡ Meta de puntos por equipo:' : '🫙 Sustantivos por alumno:';
+    }
+
+    function selectNounLevel(lvl) {
+        selectedLevel = Number(lvl);
+        document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('lvl-card-' + lvl).classList.add('selected');
+    }
+
+    function getMinigameName(type) {
+        return ({
+            rope: '🪢 La Cuerda', birds: '🐦 Carrera de Aves', jar: '🫙 Llenar la Jarra',
+            jar_teams: '🫙⚡ Jarra por Equipos', marathon: '🏃 Modo Maratón'
+        })[type] || type;
+    }
+
+    function sendMsg(msg) {
+        if (hostConnection && hostConnection.open) {
+            try { hostConnection.send(msg); } catch (e) {}
+        }
+    }
+
+    function createRoom() {
+        wipeSessionData(true);
+        roomPin = Math.floor(100000 + Math.random() * 900000).toString();
+        gameTime = parseInt(document.getElementById('select-time').value, 10);
+        jarTargetPerUser = parseInt(document.getElementById('select-jar-target').value, 10);
+        const progMode = document.getElementById('select-progression-mode').value;
+
+        document.getElementById('display-pin').innerText = roomPin;
+        document.getElementById('lobby-config-summary').innerText =
+            `${getMinigameName(selectedMinigame)} | ${LEVEL_NAMES[selectedLevel]} | ${progMode === 'guided' ? 'Modo Guiado' : 'Manual'}`;
+
+        // Namespace propio de sustantivos para no colisionar con acento rush
+        peer = new Peer('sustantivosrush_' + roomPin, peerOptions);
+        peer.on('open', renderQR);
+        peer.on('error', renderQR);
+        peer.on('connection', (conn) => {
+            conn.on('data', (data) => handleHostMessage(conn, data));
+            conn.on('close', () => {
+                delete connections[conn.peer];
+                delete players[conn.peer];
+                updateLobbyUI();
+                recalculateJarTarget();
+            });
+        });
+        showScreen('screen-lobby');
+    }
+
+    function renderQR() {
+        const el = document.getElementById('qrcode');
+        el.innerHTML = '';
+        const base = window.location.protocol === 'file:' ? 'https://localhost/' : (window.location.origin + window.location.pathname);
+        new QRCode(el, { text: `${base}?pin=${roomPin}`, width: 155, height: 155, correctLevel: QRCode.CorrectLevel.M });
+    }
+
+    function handleHostMessage(conn, data) {
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'CONNECT') {
+            let team = 'red';
+            if (isTeamGame(selectedMinigame)) {
+                const list = Object.values(players);
+                team = list.filter(p => p.team === 'red').length <= list.filter(p => p.team === 'blue').length ? 'red' : 'blue';
+            }
+            connections[conn.peer] = conn;
+            players[conn.peer] = {
+                id: conn.peer,
+                name: String(data.name || 'Alumno').trim().slice(0, 14) || 'Alumno',
+                team, score: 0, wordsSolved: 0, perfectWords: 0, stepErrors: 0
+            };
+            const progMode = document.getElementById('select-progression-mode')?.value || 'guided';
+            conn.send({ type: 'CONNECTED_ACK', minigame: selectedMinigame, level: selectedLevel, mode: progMode, team, gameStarted });
+            updateLobbyUI();
+            recalculateJarTarget();
+            if (gameStarted) drawCanvas();
+        }
+
+        if (data.type === 'WORD_COMPLETED' && gameStarted) {
+            const p = players[conn.peer];
+            if (!p) return;
+            const pts = data.perfect ? 15 : 10;
+            p.wordsSolved += 1;
+            if (data.perfect) p.perfectWords += 1;
+            p.score += pts;
+            p.stepErrors += Number(data.errors || 0);
+            totalClassWords += 1;
+
+            if (selectedMinigame === 'rope') {
+                ropePosition = Math.max(-105, Math.min(105, ropePosition + (p.team === 'red' ? -(data.perfect ? 12 : 9) : (data.perfect ? 12 : 9))));
+            } else if (selectedMinigame === 'jar') {
+                jarWaterLevel += 1;
+                if (jarWaterLevel >= dynamicJarTarget) { drawCanvas(); endGame(); return; }
+            } else if (selectedMinigame === 'jar_teams') {
+                if (p.team === 'red') redJarFill += pts; else blueJarFill += pts;
+                if (redJarFill >= dynamicJarTarget || blueJarFill >= dynamicJarTarget) { drawCanvas(); endGame(); return; }
+            }
+
+            const badge = isTeamGame(selectedMinigame) ? (p.team === 'red' ? '🔴' : '🔵') : '✨';
+            document.getElementById('live-activity-text').innerText =
+                `${badge} ${p.name} analizó «${data.word}» (${data.kindLabel} · +${pts})`;
+            document.getElementById('live-stats-pill').innerText = `Analizados: ${totalClassWords}`;
+            drawCanvas();
+        }
+
+        if (data.type === 'STEP_MISTAKE' && gameStarted) {
+            const p = players[conn.peer];
+            if (!p) return;
+            p.stepErrors += 1;
+            if (selectedMinigame === 'rope') {
+                ropePosition = Math.max(-105, Math.min(105, ropePosition + (p.team === 'red' ? 2.5 : -2.5)));
+                drawCanvas();
+            }
+        }
+    }
+
+    function updateLobbyUI() {
+        const container = document.getElementById('players-list');
+        const keys = Object.keys(players);
+        if (!keys.length) {
+            container.innerHTML = '<span style="color:#718096;">Esperando alumnos...</span>';
+            document.getElementById('btn-start-game').disabled = true;
+            return;
+        }
+        container.innerHTML = keys.map(k => {
+            const p = players[k];
+            const cls = isTeamGame(selectedMinigame) ? `player-chip ${p.team}` : 'player-chip';
+            const tag = isTeamGame(selectedMinigame) ? ` (${p.team === 'red' ? '🔴 Rojo' : '🔵 Azul'})` : '';
+            return `<div class="${cls}">👤 ${p.name}${tag}</div>`;
+        }).join('');
+        document.getElementById('btn-start-game').disabled = false;
+    }
+
+    function recalculateJarTarget() {
+        const n = Math.max(Object.keys(players).length, 1);
+        dynamicJarTarget = selectedMinigame === 'jar_teams' ? Math.max(Math.ceil(n / 2) * jarTargetPerUser * 12, 60) : n * jarTargetPerUser;
+    }
+
+    function startGame() {
+        gameStarted = true;
+        showScreen('screen-board');
+        ropePosition = jarWaterLevel = redJarFill = blueJarFill = totalClassWords = 0;
+        recalculateJarTarget();
+        const progMode = document.getElementById('select-progression-mode').value;
+        document.getElementById('board-game-title').innerText = `${getMinigameName(selectedMinigame).toUpperCase()} — SUSTANTIVOS`;
+        document.getElementById('board-level-subtitle').innerText = LEVEL_NAMES[selectedLevel];
+        Object.values(connections).forEach(c => { if (c.open) c.send({ type: 'START_GAME', level: selectedLevel, mode: progMode }); });
+        let t = gameTime;
+        clearInterval(timerInterval);
+        const tick = () => {
+            const m = String(Math.floor(t / 60)).padStart(2, '0');
+            const s = String(t % 60).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+            if (t-- <= 0) endGame();
+        };
+        tick();
+        timerInterval = setInterval(tick, 1000);
+        drawCanvas();
+    }
+
+    function joinRoom() {
+        const name = document.getElementById('input-name').value.trim();
+        const pin = document.getElementById('input-pin').value.trim();
+        const err = document.getElementById('join-error-msg');
+        err.innerText = "";
+        if (!name) { err.innerText = "Introduce tu nombre o alias."; return; }
+        if (!/^\d{6}$/.test(pin)) { err.innerText = "Introduce un PIN de 6 dígitos."; return; }
+
+        wipeSessionData(true);
+        myName = name; roomPin = pin;
+        const btn = document.getElementById('btn-join');
+        btn.innerText = "CONECTANDO..."; btn.disabled = true;
+
+        joinTimeoutTimer = setTimeout(() => {
+            if (!hostConnection?.open) { err.innerText = "No se pudo conectar. Revisa el PIN."; wipeSessionData(true); }
+        }, 9000);
+
+        peer = new Peer(peerOptions);
+        peer.on('open', (id) => {
+            myId = id;
+            hostConnection = peer.connect('sustantivosrush_' + roomPin, { reliable: true });
+            hostConnection.on('open', () => { clearTimeout(joinTimeoutTimer); sendMsg({ type: 'CONNECT', name: myName }); });
+            hostConnection.on('data', (data) => {
+                if (!data) return;
+                if (data.type === 'CONNECTED_ACK') {
+                    selectedMinigame = data.minigame;
+                    clientState.level = data.level || 1;
+                    clientState.mode = data.mode || 'guided';
+                    if (data.team) myTeam = data.team;
+                    setupControllerUI(data.gameStarted);
+                } else if (data.type === 'START_GAME') {
+                    clientState.level = data.level || clientState.level;
+                    if (data.mode) clientState.mode = data.mode;
+                    gameStarted = true;
+                    startClientLoop();
+                } else if (data.type === 'END_GAME') {
+                    clearTimeout(wordNextTimer);
+                    gameStarted = false;
+                    document.getElementById('nounHeroWrap').style.display = 'none';
+                    document.getElementById('stepStage').innerHTML = `
+                        <div class="word-complete-banner">
+                            <h3>🏁 ¡Partida finalizada!</h3>
+                            <div class="solved-word">${clientState.solvedCount} analizados</div>
+                            <p>Mira la pizarra para ver el podio final.</p>
+                        </div>`;
+                }
+            });
+        });
+        peer.on('error', () => { clearTimeout(joinTimeoutTimer); err.innerText = "Error de conexión."; btn.innerText = "UNIRME A LA SALA 🎮"; btn.disabled = false; });
+    }
+
+    function setupControllerUI(alreadyStarted) {
+        document.getElementById('controller-name-title').innerText = myName;
+        const card = document.getElementById('controller-card');
+        const label = document.getElementById('controller-team-label');
+        card.className = isTeamGame(selectedMinigame) ? `controller-card ${myTeam}` : 'controller-card';
+        label.innerText = isTeamGame(selectedMinigame) ? (myTeam === 'red' ? '🔴 EQUIPO ROJO' : '🔵 EQUIPO AZUL') : getMinigameName(selectedMinigame);
+        syncClientHUD();
+        showScreen('screen-controller');
+        if (alreadyStarted) { gameStarted = true; startClientLoop(); }
+    }
+
+    function toggleClientMode() {
+        clientState.mode = clientState.mode === 'guided' ? 'manual' : 'guided';
+        clientState.guidedStreakUp = clientState.guidedFailStreak = 0;
+        syncClientHUD();
+    }
+
+    function syncClientHUD() {
+        document.getElementById('currentLevelBadge').textContent = LEVEL_NAMES[clientState.level];
+        document.getElementById('controller-score-pill').innerText = `⭐ ${clientState.solvedCount} analizados`;
+        const btn = document.getElementById('btnToggleMode');
+        const box = document.getElementById('guidedProgressBox');
+        if (clientState.mode === 'guided') {
+            btn.textContent = '🧭 Modo Guiado';
+            box.style.display = 'inline-flex';
+            document.getElementById('guidedLevelLabel').textContent =
+                clientState.level < 4 ? `Nivel ${clientState.level}/4 · Sube con 3 sin fallo` : 'Nivel máximo (4/4)';
+            document.querySelectorAll('#guidedDots .g-dot').forEach((d, i) => d.classList.toggle('filled', i < clientState.guidedStreakUp));
+        } else {
+            btn.textContent = '🎛️ Nivel Manual';
+            box.style.display = 'none';
+        }
+    }
+
+    function showToast(msg, isDown = false) {
+        const el = document.getElementById('levelToast');
+        el.textContent = msg;
+        el.className = 'level-toast visible' + (isDown ? ' down' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('visible'), 3200);
+    }
+
+    function startClientLoop() {
+        clearTimeout(wordNextTimer);
+        clientState.usedWords.clear();
+        clientState.solvedCount = clientState.guidedStreakUp = clientState.guidedFailStreak = 0;
+        syncClientHUD();
+        nextClientNoun();
+    }
+
+    function nextClientNoun() {
+        if (!gameStarted) return;
+        const pool = clientState.level === 4 ? NOUNS : NOUNS.filter(n => n.l === clientState.level);
+        let fresh = pool.filter(n => !clientState.usedWords.has(n.word));
+        if (!fresh.length) { pool.forEach(n => clientState.usedWords.delete(n.word)); fresh = pool; }
+        const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+        clientState.usedWords.add(chosen.word);
+
+        clientState.currentWord = chosen;
+        clientState.currentStep = 1;
+        clientState.hadMistakeInWord = false;
+        clientState.wordErrors = 0;
+
+        document.getElementById('nounHeroWrap').style.display = 'block';
+        document.getElementById('nounHeroBox').textContent = chosen.word;
+        document.getElementById('inlineHint').classList.remove('visible');
+        renderClientStep();
+    }
+
+    function updateClientStepper(endedAsPropio = false) {
+        for (let i = 1; i <= 5; i++) {
+            const el = document.getElementById(`mStep${i}`);
+            el.className = 'mini-step';
+            if (endedAsPropio && i > 1) el.classList.add('skipped');
+            else if (i < clientState.currentStep) el.classList.add('done');
+            else if (i === clientState.currentStep) el.classList.add('active');
+        }
+        const w = clientState.currentWord;
+        const mem = [];
+        if (clientState.currentStep >= 2) mem.push(`<span class="mem-badge">🏷️ ${LABELS[w.tipo]}</span>`);
+        if (clientState.currentStep >= 3) mem.push(`<span class="mem-badge">👁️ ${LABELS[w.nat]}</span>`);
+        if (clientState.currentStep >= 4) mem.push(`<span class="mem-badge">🧩 ${LABELS[w.cant]}</span>`);
+        if (clientState.currentStep >= 5) mem.push(`<span class="mem-badge">⚧ ${LABELS[w.gen]}</span>`);
+        document.getElementById('wordMemoryBar').innerHTML = mem.join('');
+    }
+
+    function renderClientStep() {
+        updateClientStepper(false);
+        const cfg = STEP_CONFIG[clientState.currentStep];
+        document.getElementById('stepStage').innerHTML = `
+            <div class="step-prompt"><h3>${cfg.title}</h3><p>${cfg.desc}</p></div>
+            <div class="options-grid-2">
+                ${cfg.options.map(o => `
+                    <button type="button" class="opt-btn" onclick="validateClientStep('${o.value}', this)">
+                        <span>${o.label}</span><small>${o.desc}</small>
+                    </button>`).join('')}
+            </div>`;
+    }
+
+    function validateClientStep(val, btn) {
+        const w = clientState.currentWord;
+        const cfg = STEP_CONFIG[clientState.currentStep];
+        if (val === w[cfg.field]) {
+            btn.classList.add('correct');
+            document.querySelectorAll('#stepStage .opt-btn').forEach(b => b.disabled = true);
+            const isPropioDone = clientState.currentStep === 1 && w.tipo === 'propio';
+            if (isPropioDone || clientState.currentStep === 5) {
+                setTimeout(() => completeClientNoun(isPropioDone), 280);
+            } else {
+                setTimeout(() => { clientState.currentStep += 1; document.getElementById('inlineHint').classList.remove('visible'); renderClientStep(); }, 250);
+            }
+        } else {
+            clientState.hadMistakeInWord = true;
+            clientState.wordErrors += 1;
+            btn.classList.add('wrong'); btn.disabled = true;
+            sendMsg({ type: 'STEP_MISTAKE' });
+            const hint = document.getElementById('inlineHint');
+            hint.innerHTML = '❌ ' + cfg.hint(w);
+            hint.classList.add('visible');
+        }
+    }
+
+    function completeClientNoun(isPropio) {
+        const w = clientState.currentWord;
+        const perfect = !clientState.hadMistakeInWord;
+        clientState.currentStep = 6;
+        updateClientStepper(isPropio);
+        document.getElementById('inlineHint').classList.remove('visible');
+        document.getElementById('nounHeroWrap').style.display = 'none';
+        document.getElementById('wordMemoryBar').innerHTML = '';
+        clientState.solvedCount += 1;
+
+        if (clientState.mode === 'guided') {
+            if (perfect) {
+                clientState.guidedStreakUp += 1; clientState.guidedFailStreak = 0;
+                if (clientState.guidedStreakUp >= 3 && clientState.level < 4) {
+                    clientState.level += 1; clientState.guidedStreakUp = 0;
+                    showToast(`🚀 ¡3 sin fallos! Subes al ${LEVEL_NAMES[clientState.level]}`);
+                }
+            } else {
+                clientState.guidedStreakUp = 0; clientState.guidedFailStreak += 1;
+                if (clientState.guidedFailStreak >= 2 && clientState.level > 1) {
+                    clientState.level -= 1; clientState.guidedFailStreak = 0;
+                    showToast(`🛡️ Reforzamos base: bajamos al ${LEVEL_NAMES[clientState.level]}`, true);
+                }
+            }
+        }
+        syncClientHUD();
+
+        sendMsg({
+            type: 'WORD_COMPLETED',
+            word: w.word,
+            kindLabel: isPropio ? 'Propio' : 'Común',
+            perfect,
+            errors: clientState.wordErrors
+        });
+
+        const pills = isPropio
+            ? `<div class="attr-pill"><span class="txt">Propio</span><span class="lbl">Clase</span></div>`
+            : ['tipo','nat','cant','gen','num'].map(k => `<div class="attr-pill"><span class="txt">${LABELS[w[k]]}</span><span class="lbl">${k}</span></div>`).join('');
+
+        document.getElementById('stepStage').innerHTML = `
+            <div class="word-complete-banner">
+                <h3>${perfect ? '🌟 ¡Sin fallos!' : '✅ ¡Análisis completo!'}</h3>
+                <div class="solved-word">${w.word}</div>
+                <div class="breakdown-row">${pills}</div>
+                <p>${w.r}</p>
+            </div>`;
+        clearTimeout(wordNextTimer);
+        wordNextTimer = setTimeout(() => { if (gameStarted) nextClientNoun(); }, 1650);
+    }
+
+    function drawSingleJar(ctx, cx, topY, jw, jh, ratio, color, top, bottom) {
+        const clamped = Math.max(0, Math.min(ratio, 1));
+        const fh = jh * clamped;
+        const jx = cx - jw / 2;
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 18px Nunito'; ctx.textAlign = 'center';
+        ctx.fillText(top, cx, topY - 12);
+        ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(jx, topY, jw, jh);
+        if (fh > 0) { ctx.fillStyle = color; ctx.fillRect(jx + 3, topY + jh - fh, jw - 6, Math.max(0, fh - 2)); }
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4; ctx.strokeRect(jx, topY, jw, jh);
+        ctx.strokeRect(jx + jw * 0.2, topY - 10, jw * 0.6, 10);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px Nunito'; ctx.fillText(bottom, cx, topY + jh + 24);
+        ctx.textAlign = 'left';
+    }
+
+    function drawCanvas() {
+        const canvas = document.getElementById('gameCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+
+        if (selectedMinigame === 'rope') {
+            ctx.strokeStyle = '#f9d423'; ctx.lineWidth = 8;
+            ctx.beginPath(); ctx.moveTo(90, h / 2); ctx.lineTo(w - 90, h / 2); ctx.stroke();
+            const knotX = (w / 2) + (ropePosition / 105) * (w * 0.34);
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(knotX, h / 2, 18, 0, Math.PI * 2); ctx.fill();
+            const redC = Object.values(players).filter(p => p.team === 'red').reduce((a, b) => a + b.wordsSolved, 0);
+            const blueC = Object.values(players).filter(p => p.team === 'blue').reduce((a, b) => a + b.wordsSolved, 0);
+            ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 20px Nunito'; ctx.fillText(`🔴 Rojo: ${redC}`, 40, 50);
+            ctx.fillStyle = '#93c5fd'; ctx.fillText(`🔵 Azul: ${blueC}`, w - 160, 50);
+        } else if (selectedMinigame === 'jar') {
+            const pct = jarWaterLevel / Math.max(dynamicJarTarget, 1);
+            drawSingleJar(ctx, w / 2, 85, 180, 240, pct, '#38bdf8', '🫙 JARRA DE LA CLASE', `${jarWaterLevel} / ${dynamicJarTarget} (${Math.round(pct * 100)}%)`);
+        } else if (selectedMinigame === 'jar_teams') {
+            drawSingleJar(ctx, w * 0.3, 88, 165, 235, redJarFill / Math.max(dynamicJarTarget, 1), '#ef4444', '🔴 ROJO', `${redJarFill} / ${dynamicJarTarget} pts`);
+            drawSingleJar(ctx, w * 0.7, 88, 165, 235, blueJarFill / Math.max(dynamicJarTarget, 1), '#3b82f6', '🔵 AZUL', `${blueJarFill} / ${dynamicJarTarget} pts`);
+        } else if (selectedMinigame === 'birds') {
+            const goalX = w - 70;
+            ctx.strokeStyle = 'rgba(249,212,35,0.55)'; ctx.setLineDash([8, 8]);
+            ctx.beginPath(); ctx.moveTo(goalX, 25); ctx.lineTo(goalX, h - 20); ctx.stroke(); ctx.setLineDash([]);
+            const maxS = Math.max(sorted[0]?.score || 30, 30);
+            sorted.slice(0, 7).forEach((p, i) => {
+                const y = 52 + i * 48;
+                ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 16px Nunito'; ctx.fillText(`${i + 1}. ${p.name}`, 20, y + 17);
+                const bx = 200 + Math.min(p.score / maxS, 1) * (goalX - 245);
+                ctx.font = '24px Nunito'; ctx.fillText('🐦', bx, y + 20);
+            });
+        } else {
+            const maxS = Math.max(sorted[0]?.score || 20, 20);
+            sorted.slice(0, 7).forEach((p, i) => {
+                const y = 55 + i * 48;
+                const bw = Math.max((p.score / maxS) * (w - 340), 14);
+                ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 16px Nunito'; ctx.fillText(`${i + 1}. ${p.name}`, 25, y + 18);
+                ctx.fillStyle = '#10b981'; ctx.fillRect(210, y, bw, 24);
+                ctx.fillStyle = '#fff'; ctx.fillText(`${p.score} pts (${p.wordsSolved})`, 220 + bw, y + 18);
+            });
+        }
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        gameStarted = false;
+        Object.values(connections).forEach(c => { if (c.open) c.send({ type: 'END_GAME' }); });
+        const sorted = Object.values(players).sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved);
+        showScreen('screen-winner');
+        document.getElementById('winner-subtitle').innerText =
+            selectedMinigame === 'jar_teams'
+                ? (redJarFill === blueJarFill ? `¡Empate (${redJarFill} pts)!` : `Gana el equipo ${redJarFill > blueJarFill ? 'ROJO' : 'AZUL'}`)
+                : (sorted[0] ? `Ganador/a: ${sorted[0].name} con ${sorted[0].score} pts` : 'Partida finalizada');
+        const podium = document.getElementById('podium-display');
+        podium.innerHTML = '';
+        [1, 0, 2].forEach((idx, pos) => {
+            const p = sorted[idx];
+            if (!p) return;
+            const step = document.createElement('div');
+            step.className = `podium-step podium-${pos === 1 ? 1 : pos === 0 ? 2 : 3}`;
+            step.innerHTML = `<strong>${p.name}</strong><br><small>${p.score} pts</small><br><small>${p.wordsSolved} pal.</small>`;
+            podium.appendChild(step);
+        });
+    }
+
+    function downloadPDFReport() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(16);
+        doc.text("Informe de Sustantivos - Sustantivos Rush OW", 14, 20);
+        const rows = Object.values(players)
+            .sort((a, b) => b.score - a.score || b.wordsSolved - a.wordsSolved)
+            .map((p, i) => [
+                i + 1, p.name, isTeamGame(selectedMinigame) ? p.team : '-',
+                p.wordsSolved, p.perfectWords,
+                p.wordsSolved ? `${Math.round((p.perfectWords / p.wordsSolved) * 100)}%` : '0%',
+                p.stepErrors, p.score
+            ]);
+        doc.autoTable({ startY: 30, head: [["#", "Alumno", "Equipo", "Analizados", "Sin fallo", "Precisión", "Errores", "Puntos"]], body: rows });
+        doc.save("informe-sustantivos.pdf");
+    }
+</script>
+</body>
+</html>

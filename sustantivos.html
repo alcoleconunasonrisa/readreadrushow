@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller de Sustantivos — Suite Educativa Interactiva</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-family='sans-serif' font-weight='bold' font-size='44' fill='white' text-anchor='middle'>Aa</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071124;
+      --bg-mid: #0c1d3a;
+      --bg-accent: #102a54;
+      --surface: rgba(15, 33, 64, 0.88);
+      --surface-elevated: rgba(21, 45, 86, 0.94);
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(148, 184, 255, 0.16);
+      --border-strong: rgba(148, 184, 255, 0.34);
+      --text: #f1f5ff;
+      --muted: #9cb2d9;
+      --primary: #6366f1;
+      --primary-bright: #818cf8;
+      --primary-light: rgba(99, 102, 241, 0.18);
+      --primary-dark: #4338ca;
+      --tonica: #fb7185;
+      --tonica-bg: rgba(244, 63, 94, 0.18);
+      --tonica-border: rgba(251, 113, 133, 0.55);
+      --atona: #38bdf8;
+      --atona-bg: rgba(14, 165, 233, 0.15);
+      --atona-border: rgba(56, 189, 248, 0.42);
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --purple: #c084fc;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --purple-border: rgba(192, 132, 252, 0.45);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 18px 40px -15px rgba(2, 8, 23, 0.65);
+      --shadow-lg: 0 24px 50px -14px rgba(15, 23, 42, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(99, 102, 241, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.09), transparent 45%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #08152c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: rgba(8, 19, 39, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-pill.streak {
+      background: var(--amber-bg);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+
+    .btn-icon {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--primary-light);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    /* BARRA DE NIVELES SUPERIOR */
+    .level-nav {
+      background: rgba(10, 24, 48, 0.92);
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+
+    .level-nav.visible {
+      display: block;
+    }
+
+    .level-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .level-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .level-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .level-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .level-tab.active {
+      background: var(--primary);
+      border-color: var(--primary-bright);
+      color: #ffffff;
+    }
+
+    .mode-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-badge.guided {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .mode-badge.manual {
+      background: var(--primary-light);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      flex: 1;
+    }
+
+    /* LOBBY / SETUP VIEW */
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* MINI PIPELINE PREVIEW EN PORTADA */
+    .pipeline-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .pipe-step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .pipe-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #c7d2fe;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pipe-text strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #ffffff;
+    }
+
+    .pipe-text span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* SETUP CARD */
+    .setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup-title {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .mode-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mode-option {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      background: var(--surface-soft);
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .mode-option:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-option.selected {
+      border-color: var(--primary-bright);
+      background: var(--primary-light);
+    }
+
+    .mode-option.selected.guided-opt {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .mode-option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .mode-option-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .mode-option p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .level-picker-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .level-picker-box.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .level-picker-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .level-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .level-pill-btn {
+      border: 1.5px solid var(--border);
+      background: #0c1f3d;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .level-pill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .level-pill-btn.active {
+      border-color: var(--primary-bright);
+      background: var(--primary-light);
+    }
+
+    .level-pill-btn strong {
+      display: block;
+      font-size: 0.93rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .level-pill-btn span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* PLAYGROUND CARD */
+    .play-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .level-toast {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: white;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      margin-bottom: 18px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .level-toast.down {
+      background: linear-gradient(135deg, #b45309, #d97706);
+    }
+
+    .level-toast.visible {
+      display: block;
+    }
+
+    /* STEPPER DE 5 PASOS */
+    .stepper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .level-tag-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .guided-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .guided-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .g-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(110, 231, 183, 0.25);
+    }
+
+    .g-dot.filled {
+      background: #34d399;
+    }
+
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-chip {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      opacity: 0.58;
+    }
+
+    .step-chip.active {
+      opacity: 1;
+      border-color: var(--primary-bright);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+
+    .step-chip.done {
+      opacity: 1;
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .step-chip.skipped {
+      opacity: 0.35;
+      border-style: dashed;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-chip.active .step-badge {
+      background: var(--primary);
+    }
+
+    .step-chip.done .step-badge {
+      background: #10b981;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    /* PALABRA PROTAGONISTA */
+    .target-word-wrap {
+      text-align: center;
+      margin: 6px 0 18px;
+    }
+
+    .target-word-box {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(145deg, rgba(16, 42, 84, 0.9), rgba(11, 29, 58, 0.95));
+      border: 2px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px 36px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 30px rgba(2, 8, 23, 0.45);
+    }
+
+    /* ZONA CENTRAL DEL RETO */
+    .step-prompt {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .step-prompt h3 {
+      font-size: 1.32rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .step-prompt p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* HISTORIAL VISUAL DE PROGRESO EN LA PALABRA ACTUAL */
+    .word-memory-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      min-height: 32px;
+    }
+
+    .mem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .mem-badge.tipo {
+      background: var(--primary-light);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+
+    .mem-badge.naturaleza {
+      background: var(--atona-bg);
+      border-color: var(--atona-border);
+      color: #7dd3fc;
+    }
+
+    .mem-badge.cantidad {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+      color: #e9d5ff;
+    }
+
+    .mem-badge.genero {
+      background: var(--tonica-bg);
+      border-color: var(--tonica-border);
+      color: #fda4af;
+    }
+
+    /* BOTONES DE OPCIÓN */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 600px;
+      margin: 18px auto 0;
+    }
+
+    .opt-btn {
+      padding: 20px 18px;
+      border-radius: 18px;
+      border: 2px solid var(--border-strong);
+      background: #0c1f3d;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .opt-btn .opt-emoji {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .opt-btn small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-bright);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #6ee7b7;
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: #fca5a5;
+      animation: shake 0.28s ease;
+    }
+
+    /* AVISO DE ERROR EN PASO INTERMEDIO */
+    .inline-hint {
+      text-align: center;
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .inline-hint.visible {
+      display: block;
+    }
+
+    /* PANEL RESUMEN FINAL */
+    .feedback-panel {
+      margin-top: 10px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1.5px solid rgba(52, 211, 153, 0.42);
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .feedback-status {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .accent-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .final-word-hero {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin: 6px 0 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .attr-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid;
+      min-width: 112px;
+    }
+
+    .attr-pill.c-propio {
+      background: var(--amber-bg);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+
+    .attr-pill.c-tipo {
+      background: var(--primary-light);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #c7d2fe;
+    }
+
+    .attr-pill.c-nat {
+      background: var(--atona-bg);
+      border-color: var(--atona-border);
+      color: #7dd3fc;
+    }
+
+    .attr-pill.c-cant {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+      color: #e9d5ff;
+    }
+
+    .attr-pill.c-gen {
+      background: var(--tonica-bg);
+      border-color: var(--tonica-border);
+      color: #fda4af;
+    }
+
+    .attr-pill.c-num {
+      background: var(--ok-bg);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .attr-pill .txt {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .attr-pill .lbl {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .feedback-rule {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+      font-weight: 500;
+      background: rgba(7, 17, 36, 0.45);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-next {
+      display: block;
+      width: 100%;
+      max-width: 290px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 13px;
+      background: #ffffff;
+      color: #071124;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-1px);
+      background: #e2e8f0;
+    }
+
+    /* MODAL CHULETA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.visible {
+      display: grid;
+    }
+
+    .modal-box {
+      background: #0d203f;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      color: #ffffff;
+    }
+
+    .guide-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .guide-item h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: #93c5fd;
+    }
+
+    .guide-item p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @media (max-width: 720px) {
+      .steps-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .play-card, .setup-card { padding: 20px 16px; }
+      .target-word-box { padding: 12px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" title="Volver al inicio" aria-label="Volver al inicio" style="text-decoration: none; font-size: 1.4rem; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.12); color: inherit; display: inline-flex; align-items: center;">
+          🏠
+        </a>
+        <a href="#menu-juegos" class="brand" title="Ir al menú de juegos">
+          <div class="brand-logo">Aa</div>
+          <div>
+            <div class="brand-title">Taller de Sustantivos</div>
+            <div class="brand-sub">Análisis morfológico interactivo</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" title="Sustantivos analizados">⭐ <span id="statScore">0</span></div>
+        <div class="stat-pill streak" title="Racha sin errores">🔥 <span id="statStreak">0</span></div>
+        <button class="btn-icon" onclick="toggleSound()" id="btnSound" title="Activar o silenciar efectos">🔊 Sonido</button>
+        <button class="btn-icon" onclick="openGuide()">📘 Chuleta</button>
+        <button class="btn-icon" onclick="goHome()" id="btnHome" style="display:none;">⚙️ Niveles</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA RÁPIDA DE NIVELES DURANTE EL JUEGO -->
+  <nav class="level-nav" id="levelNav">
+    <div class="level-nav-inner">
+      <div class="level-tabs" id="levelTabs">
+        <button class="level-tab" data-lvl="1" onclick="changeManualLevel(1)">Nivel 1 · Básicos</button>
+        <button class="level-tab" data-lvl="2" onclick="changeManualLevel(2)">Nivel 2 · Abstractos y colectivos</button>
+        <button class="level-tab" data-lvl="3" onclick="changeManualLevel(3)">Nivel 3 · Género y número especiales</button>
+        <button class="level-tab" data-lvl="4" onclick="changeManualLevel(4)">Nivel 4 · Todos mezclados</button>
+      </div>
+
+      <button class="mode-badge guided" id="btnToggleMode" onclick="togglePlayMode()" title="Cambiar entre Modo Guiado y Nivel Manual">
+        🧭 Modo Guiado
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+
+    <!-- VISTA 1: PORTADA Y CONFIGURACIÓN -->
+    <section id="viewSetup">
+      <div class="hero">
+        <span class="hero-badge">ANÁLISIS MORFOLÓGICO PASO A PASO</span>
+        <h1>Domina el análisis de sustantivos</h1>
+        <p>Clasifica cada sustantivo paso a paso. Si es <strong>propio</strong>, el análisis finaliza al instante; si es <strong>común</strong>, completa sus cuatro propiedades.</p>
+      </div>
+
+      <div class="pipeline-preview">
+        <div class="pipe-step-card">
+          <div class="pipe-num">1</div>
+          <div class="pipe-text">
+            <strong>¿Común o propio?</strong>
+            <span>Si es propio, termina aquí</span>
+          </div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">2</div>
+          <div class="pipe-text">
+            <strong>Concreto / Abstracto</strong>
+            <span>¿Se percibe con sentidos?</span>
+          </div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">3</div>
+          <div class="pipe-text">
+            <strong>Individual / Colectivo</strong>
+            <span>¿Uno o un grupo en singular?</span>
+          </div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">4</div>
+          <div class="pipe-text">
+            <strong>Masculino / Femenino</strong>
+            <span>Elige su género</span>
+          </div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">5</div>
+          <div class="pipe-text">
+            <strong>Singular / Plural</strong>
+            <span>Elige su número</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h2 class="setup-title">Elige cómo quieres practicar</h2>
+
+        <div class="mode-choice-grid">
+          <div class="mode-option guided-opt selected" id="optGuided" onclick="selectSetupMode('guided')">
+            <div class="mode-option-top">
+              <div class="mode-option-title">🧭 Modo Guiado</div>
+              <span>✨</span>
+            </div>
+            <p>Comienza en el Nivel 1 y <strong>avanza automáticamente</strong> cada 3 sustantivos analizados sin fallos (o baja un nivel si necesitas reforzar).</p>
+          </div>
+
+          <div class="mode-option" id="optManual" onclick="selectSetupMode('manual')">
+            <div class="mode-option-top">
+              <div class="mode-option-title">🎛️ Elegir Nivel</div>
+              <span>🎯</span>
+            </div>
+            <p>Selecciona directamente el bloque de sustantivos que quieres entrenar o cambia de nivel en cualquier momento desde la barra superior.</p>
+          </div>
+        </div>
+
+        <div class="level-picker-box" id="setupLevelPicker">
+          <div class="level-picker-title">Selecciona el nivel de dificultad:</div>
+          <div class="level-pills-grid">
+            <button type="button" class="level-pill-btn active" data-lvl="1" onclick="selectSetupLevel(1)">
+              <strong>Nivel 1 · Básicos</strong>
+              <span>perro, mesas, Madrid, Ebro, libros, flor...</span>
+            </button>
+            <button type="button" class="level-pill-btn" data-lvl="2" onclick="selectSetupLevel(2)">
+              <strong>Nivel 2 · Abstractos y colectivos</strong>
+              <span>alegría, rebaño, jauría, amistad, bandadas...</span>
+            </button>
+            <button type="button" class="level-pill-btn" data-lvl="3" onclick="selectSetupLevel(3)">
+              <strong>Nivel 3 · Género y número especiales</strong>
+              <span>mapa, mano, planeta, tijeras, agua, paraguas...</span>
+            </button>
+            <button type="button" class="level-pill-btn" data-lvl="4" onclick="selectSetupLevel(4)">
+              <strong>Nivel 4 · Todos mezclados</strong>
+              <span>Reto completo combinando todos los niveles</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="startGame()">Comenzar taller ▶</button>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ÁREA DE JUEGO -->
+    <section id="viewPlay" style="display:none;">
+      <div class="play-card">
+        <div class="level-toast" id="levelToast"></div>
+
+        <div class="stepper-header">
+          <span class="level-tag-pill" id="currentLevelBadge">Nivel 1 · Básicos</span>
+          <div class="guided-progress" id="guidedProgressBox">
+            <span id="guidedLevelLabel">Nivel 1/4 · Sube con 3 sin fallo</span>
+            <div class="guided-dots" id="guidedDots">
+              <span class="g-dot"></span>
+              <span class="g-dot"></span>
+              <span class="g-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INDICADOR DE LOS 5 PASOS -->
+        <div class="steps-bar">
+          <div class="step-chip active" id="stepChip1">
+            <div class="step-badge">1</div>
+            <div class="step-label">Común / Propio</div>
+          </div>
+          <div class="step-chip" id="stepChip2">
+            <div class="step-badge">2</div>
+            <div class="step-label">Concreto / Abstracto</div>
+          </div>
+          <div class="step-chip" id="stepChip3">
+            <div class="step-badge">3</div>
+            <div class="step-label">Individual / Colectivo</div>
+          </div>
+          <div class="step-chip" id="stepChip4">
+            <div class="step-badge">4</div>
+            <div class="step-label">Género</div>
+          </div>
+          <div class="step-chip" id="stepChip5">
+            <div class="step-badge">5</div>
+            <div class="step-label">Número</div>
+          </div>
+        </div>
+
+        <!-- PALABRA A ANALIZAR -->
+        <div class="target-word-wrap" id="targetWordWrap">
+          <div class="target-word-box" id="targetWordBox">perro</div>
+        </div>
+
+        <!-- RESUMEN ACUMULADO -->
+        <div class="word-memory-bar" id="wordMemoryBar"></div>
+
+        <!-- ESCENARIO DINÁMICO -->
+        <div id="stepStage"></div>
+
+        <!-- AYUDA EN CASO DE ERROR -->
+        <div class="inline-hint" id="inlineHint"></div>
+
+        <!-- PANEL RESUMEN FINAL -->
+        <div class="feedback-panel" id="feedbackPanel">
+          <div class="feedback-top">
+            <div class="feedback-status" id="feedbackStatus">🎉 ¡Análisis completo!</div>
+            <div class="accent-tag" id="feedbackTag">Sustantivo común</div>
+          </div>
+
+          <div class="final-word-hero" id="finalWordHero">perro</div>
+
+          <div class="breakdown-row" id="feedbackBreakdown"></div>
+          <div class="feedback-rule" id="feedbackRule"></div>
+
+          <button class="btn-next" onclick="nextWord()">Siguiente sustantivo →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CHULETA -->
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeGuide()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📘 Chuleta de los sustantivos</h3>
+        <button class="btn-icon" onclick="closeGuide()">✕ Cerrar</button>
+      </div>
+
+      <div class="guide-item">
+        <h4>1️⃣ Común o Propio</h4>
+        <p><strong>Común:</strong> nombra a cualquier persona, animal, lugar u objeto de una clase (<em>perro, río, ciudad</em>). <strong>Propio:</strong> nombra a un ser o lugar concreto para distinguirlo de los demás y se escribe con mayúscula inicial (<em>Madrid, Ebro, Lucía</em>). Si es propio, el análisis termina en este paso.</p>
+      </div>
+
+      <div class="guide-item">
+        <h4>2️⃣ Concreto o Abstracto</h4>
+        <p><strong>Concreto:</strong> se puede percibir por los sentidos (<em>mesa, perfume, música, viento</em>). <strong>Abstracto:</strong> designa sentimientos, ideas o cualidades que no se perciben con los sentidos (<em>alegría, libertad, miedo, paciencia</em>).</p>
+      </div>
+
+      <div class="guide-item">
+        <h4>3️⃣ Individual o Colectivo</h4>
+        <p><strong>Individual:</strong> en singular nombra a un solo ser u objeto (<em>oveja, pino, árbol</em>). Aunque esté en plural (<em>ovejas</em>), sigue siendo individual. <strong>Colectivo:</strong> en singular nombra a un conjunto de seres u objetos de la misma clase (<em>rebaño, pinar, bosque</em>).</p>
+      </div>
+
+      <div class="guide-item">
+        <h4>4️⃣ Género (Masculino / Femenino) y 5️⃣ Número (Singular / Plural)</h4>
+        <p>Prueba con los artículos <strong>el/los</strong> (masculino) o <strong>la/las</strong> (femenino). ¡Ojo con los sustantivos femeninos que empiezan por <em>a-</em> tónica como <em>el agua</em> (plural: <em>las aguas</em>) o con palabras como <em>el mapa</em> (masculino) y <em>la mano</em> (femenino)!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       BANCO DE SUSTANTIVOS POR NIVELES
+       word: sustantivo | tipo: "comun" | "propio"
+       nat: "concreto" | "abstracto" (si es común)
+       cant: "individual" | "colectivo" (si es común)
+       gen: "masculino" | "femenino" (si es común)
+       num: "singular" | "plural" (si es común)
+       l: nivel (1..3) | r: explicación
+       ========================================================================= */
+    const NOUNS = [
+      { word: "Madrid", tipo: "propio", l: 1, r: "«Madrid» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Barcelona", tipo: "propio", l: 1, r: "«Barcelona» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Sevilla", tipo: "propio", l: 1, r: "«Sevilla» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Valencia", tipo: "propio", l: 1, r: "«Valencia» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Bilbao", tipo: "propio", l: 1, r: "«Bilbao» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Zaragoza", tipo: "propio", l: 1, r: "«Zaragoza» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Málaga", tipo: "propio", l: 1, r: "«Málaga» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Granada", tipo: "propio", l: 1, r: "«Granada» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Córdoba", tipo: "propio", l: 1, r: "«Córdoba» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Toledo", tipo: "propio", l: 1, r: "«Toledo» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "España", tipo: "propio", l: 1, r: "«España» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Francia", tipo: "propio", l: 1, r: "«Francia» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Italia", tipo: "propio", l: 1, r: "«Italia» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Portugal", tipo: "propio", l: 1, r: "«Portugal» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Alemania", tipo: "propio", l: 1, r: "«Alemania» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "México", tipo: "propio", l: 1, r: "«México» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Argentina", tipo: "propio", l: 1, r: "«Argentina» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Colombia", tipo: "propio", l: 1, r: "«Colombia» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Chile", tipo: "propio", l: 1, r: "«Chile» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Perú", tipo: "propio", l: 1, r: "«Perú» es un sustantivo propio porque nombra a un ser o lugar concreto (país concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Ebro", tipo: "propio", l: 1, r: "«Ebro» es un sustantivo propio porque nombra a un ser o lugar concreto (río específico) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Tajo", tipo: "propio", l: 1, r: "«Tajo» es un sustantivo propio porque nombra a un ser o lugar concreto (río específico) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Duero", tipo: "propio", l: 1, r: "«Duero» es un sustantivo propio porque nombra a un ser o lugar concreto (río específico) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Guadiana", tipo: "propio", l: 1, r: "«Guadiana» es un sustantivo propio porque nombra a un ser o lugar concreto (río específico) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Miño", tipo: "propio", l: 1, r: "«Miño» es un sustantivo propio porque nombra a un ser o lugar concreto (río específico) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Lucía", tipo: "propio", l: 1, r: "«Lucía» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Carlos", tipo: "propio", l: 1, r: "«Carlos» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Marta", tipo: "propio", l: 1, r: "«Marta» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Sofía", tipo: "propio", l: 1, r: "«Sofía» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Diego", tipo: "propio", l: 1, r: "«Diego» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Pablo", tipo: "propio", l: 1, r: "«Pablo» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Elena", tipo: "propio", l: 1, r: "«Elena» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Javier", tipo: "propio", l: 1, r: "«Javier» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Laura", tipo: "propio", l: 1, r: "«Laura» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Ana", tipo: "propio", l: 1, r: "«Ana» es un sustantivo propio porque nombra a un ser o lugar concreto (persona concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Toby", tipo: "propio", l: 1, r: "«Toby» es un sustantivo propio porque nombra a un ser o lugar concreto (mascota concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Luna", tipo: "propio", l: 1, r: "«Luna» es un sustantivo propio porque nombra a un ser o lugar concreto (mascota concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Max", tipo: "propio", l: 1, r: "«Max» es un sustantivo propio porque nombra a un ser o lugar concreto (mascota concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "América", tipo: "propio", l: 1, r: "«América» es un sustantivo propio porque nombra a un ser o lugar concreto (continente concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Europa", tipo: "propio", l: 1, r: "«Europa» es un sustantivo propio porque nombra a un ser o lugar concreto (continente concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Asia", tipo: "propio", l: 1, r: "«Asia» es un sustantivo propio porque nombra a un ser o lugar concreto (continente concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "África", tipo: "propio", l: 1, r: "«África» es un sustantivo propio porque nombra a un ser o lugar concreto (continente concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Oceanía", tipo: "propio", l: 1, r: "«Oceanía» es un sustantivo propio porque nombra a un ser o lugar concreto (continente concreto) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Teide", tipo: "propio", l: 1, r: "«Teide» es un sustantivo propio porque nombra a un ser o lugar concreto (volcán y montaña concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Everest", tipo: "propio", l: 1, r: "«Everest» es un sustantivo propio porque nombra a un ser o lugar concreto (montaña concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Londres", tipo: "propio", l: 1, r: "«Londres» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "París", tipo: "propio", l: 1, r: "«París» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Roma", tipo: "propio", l: 1, r: "«Roma» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Lisboa", tipo: "propio", l: 1, r: "«Lisboa» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "Berlín", tipo: "propio", l: 1, r: "«Berlín» es un sustantivo propio porque nombra a un ser o lugar concreto (ciudad concreta) y se escribe con mayúscula inicial. ¡Análisis finalizado!" },
+      { word: "perro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«perro» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el perro) y singular." },
+      { word: "perros", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«perros» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los perros) y plural." },
+      { word: "gato", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«gato» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el gato) y singular." },
+      { word: "gata", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«gata» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la gata) y singular." },
+      { word: "gatos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«gatos» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los gatos) y plural." },
+      { word: "mesa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«mesa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la mesa) y singular." },
+      { word: "mesas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«mesas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las mesas) y plural." },
+      { word: "silla", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«silla» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la silla) y singular." },
+      { word: "sillas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«sillas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las sillas) y plural." },
+      { word: "libro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«libro» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el libro) y singular." },
+      { word: "libros", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«libros» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los libros) y plural." },
+      { word: "cuaderno", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«cuaderno» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el cuaderno) y singular." },
+      { word: "cuadernos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«cuadernos» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los cuadernos) y plural." },
+      { word: "lápiz", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«lápiz» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el lápiz) y singular." },
+      { word: "lápices", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«lápices» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los lápices) y plural." },
+      { word: "bolígrafo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«bolígrafo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el bolígrafo) y singular." },
+      { word: "goma", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«goma» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la goma) y singular." },
+      { word: "regla", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«regla» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la regla) y singular." },
+      { word: "estuche", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«estuche» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el estuche) y singular." },
+      { word: "mochila", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«mochila» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la mochila) y singular." },
+      { word: "flor", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«flor» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la flor) y singular." },
+      { word: "flores", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«flores» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las flores) y plural." },
+      { word: "rosa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«rosa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la rosa) y singular." },
+      { word: "tulipán", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tulipán» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tulipán) y singular." },
+      { word: "árbol", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«árbol» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el árbol) y singular." },
+      { word: "árboles", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«árboles» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los árboles) y plural." },
+      { word: "hoja", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«hoja» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la hoja) y singular." },
+      { word: "hojas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«hojas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las hojas) y plural." },
+      { word: "rama", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«rama» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la rama) y singular." },
+      { word: "raíz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«raíz» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la raíz) y singular." },
+      { word: "niño", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«niño» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el niño) y singular." },
+      { word: "niña", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«niña» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la niña) y singular." },
+      { word: "niños", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«niños» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los niños) y plural." },
+      { word: "niñas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«niñas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las niñas) y plural." },
+      { word: "hombre", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«hombre» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el hombre) y singular." },
+      { word: "mujer", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«mujer» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la mujer) y singular." },
+      { word: "abuelo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«abuelo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el abuelo) y singular." },
+      { word: "abuela", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«abuela» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la abuela) y singular." },
+      { word: "hermano", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«hermano» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el hermano) y singular." },
+      { word: "hermana", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«hermana» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la hermana) y singular." },
+      { word: "primo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«primo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el primo) y singular." },
+      { word: "prima", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«prima» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la prima) y singular." },
+      { word: "tío", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tío» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tío) y singular." },
+      { word: "tía", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«tía» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la tía) y singular." },
+      { word: "amigo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«amigo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el amigo) y singular." },
+      { word: "amiga", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«amiga» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la amiga) y singular." },
+      { word: "vecino", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«vecino» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el vecino) y singular." },
+      { word: "vecina", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«vecina» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la vecina) y singular." },
+      { word: "ventana", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«ventana» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la ventana) y singular." },
+      { word: "ventanas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«ventanas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las ventanas) y plural." },
+      { word: "puerta", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«puerta» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la puerta) y singular." },
+      { word: "puertas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«puertas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las puertas) y plural." },
+      { word: "pared", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«pared» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la pared) y singular." },
+      { word: "techo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«techo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el techo) y singular." },
+      { word: "suelo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«suelo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el suelo) y singular." },
+      { word: "escalera", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«escalera» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la escalera) y singular." },
+      { word: "cocina", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«cocina» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la cocina) y singular." },
+      { word: "salón", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«salón» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el salón) y singular." },
+      { word: "cuarto", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«cuarto» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el cuarto) y singular." },
+      { word: "baño", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«baño» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el baño) y singular." },
+      { word: "cama", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«cama» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la cama) y singular." },
+      { word: "armario", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«armario» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el armario) y singular." },
+      { word: "espejo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«espejo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el espejo) y singular." },
+      { word: "lámpara", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«lámpara» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la lámpara) y singular." },
+      { word: "sofá", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«sofá» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el sofá) y singular." },
+      { word: "alfombra", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«alfombra» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la alfombra) y singular." },
+      { word: "cortina", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«cortina» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la cortina) y singular." },
+      { word: "cuadro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«cuadro» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el cuadro) y singular." },
+      { word: "manzana", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«manzana» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la manzana) y singular." },
+      { word: "manzanas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«manzanas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las manzanas) y plural." },
+      { word: "pera", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«pera» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la pera) y singular." },
+      { word: "plátano", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«plátano» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el plátano) y singular." },
+      { word: "naranja", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«naranja» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la naranja) y singular." },
+      { word: "fresa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«fresa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la fresa) y singular." },
+      { word: "uva", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«uva» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la uva) y singular." },
+      { word: "melón", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«melón» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el melón) y singular." },
+      { word: "sandía", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«sandía» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la sandía) y singular." },
+      { word: "limón", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«limón» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el limón) y singular." },
+      { word: "cereza", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«cereza» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la cereza) y singular." },
+      { word: "tomate", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tomate» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tomate) y singular." },
+      { word: "patata", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«patata» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la patata) y singular." },
+      { word: "zanahoria", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«zanahoria» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la zanahoria) y singular." },
+      { word: "lechuga", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«lechuga» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la lechuga) y singular." },
+      { word: "pan", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«pan» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el pan) y singular." },
+      { word: "queso", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«queso» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el queso) y singular." },
+      { word: "leche", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«leche» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la leche) y singular." },
+      { word: "huevo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«huevo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el huevo) y singular." },
+      { word: "huevos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«huevos» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los huevos) y plural." },
+      { word: "camisa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«camisa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la camisa) y singular." },
+      { word: "camiseta", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«camiseta» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la camiseta) y singular." },
+      { word: "pantalón", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«pantalón» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el pantalón) y singular." },
+      { word: "falda", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«falda» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la falda) y singular." },
+      { word: "vestido", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«vestido» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el vestido) y singular." },
+      { word: "chaqueta", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«chaqueta» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la chaqueta) y singular." },
+      { word: "abrigo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«abrigo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el abrigo) y singular." },
+      { word: "bufanda", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«bufanda» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la bufanda) y singular." },
+      { word: "zapato", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«zapato» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el zapato) y singular." },
+      { word: "zapatos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«zapatos» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los zapatos) y plural." },
+      { word: "calcetín", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«calcetín» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el calcetín) y singular." },
+      { word: "bota", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«bota» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la bota) y singular." },
+      { word: "sombrero", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«sombrero» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el sombrero) y singular." },
+      { word: "gorra", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«gorra» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la gorra) y singular." },
+      { word: "guante", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«guante» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el guante) y singular." },
+      { word: "guantes", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«guantes» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los guantes) y plural." },
+      { word: "coche", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«coche» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el coche) y singular." },
+      { word: "coches", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«coches» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los coches) y plural." },
+      { word: "autobús", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«autobús» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el autobús) y singular." },
+      { word: "tren", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tren» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tren) y singular." },
+      { word: "avión", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«avión» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el avión) y singular." },
+      { word: "barco", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«barco» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el barco) y singular." },
+      { word: "bicicleta", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«bicicleta» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la bicicleta) y singular." },
+      { word: "camión", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«camión» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el camión) y singular." },
+      { word: "estrella", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«estrella» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la estrella) y singular." },
+      { word: "estrellas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«estrellas» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las estrellas) y plural." },
+      { word: "sol", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«sol» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el sol) y singular." },
+      { word: "nube", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«nube» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la nube) y singular." },
+      { word: "nubes", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«nubes» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las nubes) y plural." },
+      { word: "montaña", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«montaña» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la montaña) y singular." },
+      { word: "río", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«río» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el río) y singular." },
+      { word: "lago", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«lago» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el lago) y singular." },
+      { word: "playa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«playa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la playa) y singular." },
+      { word: "piedra", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«piedra» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la piedra) y singular." },
+      { word: "roca", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«roca» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la roca) y singular." },
+      { word: "arena", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«arena» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la arena) y singular." },
+      { word: "pájaro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«pájaro» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el pájaro) y singular." },
+      { word: "pájaros", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«pájaros» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los pájaros) y plural." },
+      { word: "caballo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«caballo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el caballo) y singular." },
+      { word: "vaca", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«vaca» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la vaca) y singular." },
+      { word: "oveja", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«oveja» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la oveja) y singular." },
+      { word: "cerdo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«cerdo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el cerdo) y singular." },
+      { word: "gallina", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«gallina» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la gallina) y singular." },
+      { word: "conejo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«conejo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el conejo) y singular." },
+      { word: "ratón", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«ratón» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el ratón) y singular." },
+      { word: "león", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«león» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el león) y singular." },
+      { word: "tigre", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tigre» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tigre) y singular." },
+      { word: "elefante", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«elefante» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el elefante) y singular." },
+      { word: "jirafa", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«jirafa» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la jirafa) y singular." },
+      { word: "mono", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«mono» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el mono) y singular." },
+      { word: "oso", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«oso» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el oso) y singular." },
+      { word: "lobo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«lobo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el lobo) y singular." },
+      { word: "zorro", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«zorro» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el zorro) y singular." },
+      { word: "tortuga", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«tortuga» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la tortuga) y singular." },
+      { word: "pez", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«pez» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el pez) y singular." },
+      { word: "peces", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 1, r: "«peces» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (los peces) y plural." },
+      { word: "plato", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«plato» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el plato) y singular." },
+      { word: "vaso", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«vaso» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el vaso) y singular." },
+      { word: "taza", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«taza» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la taza) y singular." },
+      { word: "cuchara", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«cuchara» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la cuchara) y singular." },
+      { word: "tenedor", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«tenedor» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el tenedor) y singular." },
+      { word: "cuchillo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«cuchillo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el cuchillo) y singular." },
+      { word: "botella", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«botella» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la botella) y singular." },
+      { word: "jarra", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«jarra» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la jarra) y singular." },
+      { word: "reloj", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«reloj» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el reloj) y singular." },
+      { word: "teléfono", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«teléfono» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el teléfono) y singular." },
+      { word: "ordenador", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«ordenador» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el ordenador) y singular." },
+      { word: "pantalla", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«pantalla» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la pantalla) y singular." },
+      { word: "teclado", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«teclado» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el teclado) y singular." },
+      { word: "llave", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«llave» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la llave) y singular." },
+      { word: "llaves", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 1, r: "«llaves» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (las llaves) y plural." },
+      { word: "puente", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«puente» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el puente) y singular." },
+      { word: "calle", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«calle» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la calle) y singular." },
+      { word: "plaza", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«plaza» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la plaza) y singular." },
+      { word: "parque", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«parque» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el parque) y singular." },
+      { word: "escuela", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«escuela» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la escuela) y singular." },
+      { word: "colegio", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«colegio» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el colegio) y singular." },
+      { word: "hospital", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«hospital» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el hospital) y singular." },
+      { word: "tienda", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 1, r: "«tienda» es un sustantivo común, concreto (se percibe por los sentidos), individual, femenino (la tienda) y singular." },
+      { word: "museo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 1, r: "«museo» es un sustantivo común, concreto (se percibe por los sentidos), individual, masculino (el museo) y singular." },
+      { word: "alegría", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«alegría» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "tristeza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«tristeza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "miedo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«miedo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "amistad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«amistad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "libertad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«libertad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "paciencia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«paciencia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "esperanza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«esperanza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "valor", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«valor» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "sueños", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«sueños» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "justicia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«justicia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "amor", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«amor» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "verdades", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«verdades» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "odio", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«odio» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "envidia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«envidia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "orgullo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«orgullo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "humildad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«humildad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "bondad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«bondad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "maldad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«maldad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "belleza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«belleza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "fealdad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«fealdad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "inteligencia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«inteligencia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "sabiduría", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«sabiduría» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "ignorancia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«ignorancia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "memoria", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«memoria» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "olvido", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«olvido» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "pensamiento", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«pensamiento» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "pensamientos", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«pensamientos» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "idea", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«idea» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "ideas", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«ideas» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "duda", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«duda» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "dudas", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«dudas» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "certeza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«certeza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "fe", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«fe» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "confianza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«confianza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "desconfianza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«desconfianza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "respeto", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«respeto» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "sinceridad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«sinceridad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "honestidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«honestidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "mentira", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«mentira» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "mentiras", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«mentiras» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "culpa", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«culpa» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "perdón", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«perdón» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "gratitud", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«gratitud» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "generosidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«generosidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "egoísmo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«egoísmo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "valentía", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«valentía» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "cobardía", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«cobardía» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "ternura", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«ternura» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "cariño", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«cariño» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "felicidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«felicidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "infelicidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«infelicidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "paz", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«paz» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "guerra", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«guerra» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "calma", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«calma» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "nervios", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«nervios» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "ansiedad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«ansiedad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "aburrimiento", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«aburrimiento» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "emoción", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«emoción» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "emociones", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«emociones» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "sorpresa", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«sorpresa» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "asombro", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«asombro» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "vergüenza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«vergüenza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "dignidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«dignidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "honor", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«honor» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "gloria", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«gloria» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "éxito", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«éxito» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "fracaso", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«fracaso» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "esfuerzo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«esfuerzo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "talento", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«talento» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "creatividad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«creatividad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "imaginación", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«imaginación» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "curiosidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«curiosidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "atención", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«atención» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "concentración", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«concentración» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "disciplina", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«disciplina» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "constancia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«constancia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "fuerza", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«fuerza» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "debilidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«debilidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "salud", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«salud» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "enfermedad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«enfermedad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "juventud", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«juventud» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "vejez", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«vejez» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "infancia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«infancia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "tiempo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«tiempo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "futuro", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«futuro» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "pasado", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«pasado» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "presente", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«presente» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "historia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«historia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "destino", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«destino» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "suerte", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«suerte» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "azar", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«azar» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "milagro", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«milagro» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "misterio", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«misterio» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "secreto", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«secreto» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "secretos", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«secretos» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "intención", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«intención» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "deseo", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«deseo» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "deseos", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«deseos» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "voluntad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«voluntad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "libertades", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 2, r: "«libertades» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y plural." },
+      { word: "derecho", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«derecho» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "derechos", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 2, r: "«derechos» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y plural." },
+      { word: "deber", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«deber» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "responsabilidad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«responsabilidad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "solidaridad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«solidaridad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "empatía", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«empatía» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "tolerancia", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«tolerancia» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "igualdad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«igualdad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "silencio", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«silencio» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "armonía", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«armonía» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "caos", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«caos» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "orden", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«orden» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "aventura", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«aventura» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "peligro", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 2, r: "«peligro» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, masculino y singular." },
+      { word: "seguridad", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«seguridad» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "protección", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 2, r: "«protección» es un sustantivo común, abstracto (idea, sentimiento o cualidad no tangible), individual, femenino y singular." },
+      { word: "rebaño", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«rebaño» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de ovejas." },
+      { word: "rebaños", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "plural", l: 2, r: "«rebaños» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de ovejas." },
+      { word: "jauría", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«jauría» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de perros." },
+      { word: "bandada", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«bandada» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de aves." },
+      { word: "bandadas", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "plural", l: 2, r: "«bandadas» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de aves." },
+      { word: "bosque", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«bosque» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de árboles." },
+      { word: "bosques", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "plural", l: 2, r: "«bosques» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de árboles." },
+      { word: "enjambre", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«enjambre» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de abejas." },
+      { word: "flota", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«flota» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de barcos o vehículos." },
+      { word: "biblioteca", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«biblioteca» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de libros." },
+      { word: "archipiélago", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«archipiélago» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de islas." },
+      { word: "coro", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«coro» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de cantantes." },
+      { word: "coros", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "plural", l: 2, r: "«coros» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de cantantes." },
+      { word: "orquesta", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«orquesta» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de músicos." },
+      { word: "orquestas", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "plural", l: 2, r: "«orquestas» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de músicos." },
+      { word: "pinar", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«pinar» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de pinos." },
+      { word: "ejército", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«ejército» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de soldados." },
+      { word: "cardumen", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«cardumen» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de peces." },
+      { word: "banco", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«banco» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de peces o datos." },
+      { word: "manada", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«manada» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de animales." },
+      { word: "piara", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«piara» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de cerdos." },
+      { word: "yeguada", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«yeguada» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de yeguas." },
+      { word: "alameda", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«alameda» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de álamos." },
+      { word: "arboleda", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«arboleda» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de árboles." },
+      { word: "encinar", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«encinar» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de encinas." },
+      { word: "robledal", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«robledal» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de robles." },
+      { word: "naranjal", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«naranjal» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de naranjos." },
+      { word: "olivar", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«olivar» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de olivos." },
+      { word: "trigal", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«trigal» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de espigas de trigo." },
+      { word: "maizal", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«maizal» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de plantas de maíz." },
+      { word: "rosaleda", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«rosaleda» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de rosales." },
+      { word: "viñedo", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«viñedo» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de vides." },
+      { word: "vajilla", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«vajilla» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de platos y vasos." },
+      { word: "cubertería", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«cubertería» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de cubiertos." },
+      { word: "mobiliario", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«mobiliario» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de muebles." },
+      { word: "equipaje", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«equipaje» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de maletas." },
+      { word: "ropa", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«ropa» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de prendas." },
+      { word: "lencería", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«lencería» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de prendas finas." },
+      { word: "profesorado", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«profesorado» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de profesores." },
+      { word: "alumnado", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«alumnado» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de alumnos." },
+      { word: "público", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«público» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de espectadores." },
+      { word: "audiencia", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«audiencia» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de oyentes o espectadores." },
+      { word: "muchedumbre", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«muchedumbre» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de personas." },
+      { word: "multitud", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«multitud» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de personas." },
+      { word: "gente", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«gente» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de personas." },
+      { word: "familia", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«familia» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de parientes." },
+      { word: "equipo", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«equipo» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de jugadores." },
+      { word: "tripulación", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«tripulación» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de marineros o aviadores." },
+      { word: "batallón", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«batallón» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de soldados." },
+      { word: "pandilla", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«pandilla» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de amigos." },
+      { word: "vecindario", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«vecindario» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de vecinos." },
+      { word: "parvada", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«parvada» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de aves." },
+      { word: "junta", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 2, r: "«junta» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de miembros." },
+      { word: "comité", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«comité» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de representantes." },
+      { word: "senado", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«senado» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de senadores." },
+      { word: "diccionario", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«diccionario» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de palabras." },
+      { word: "abecedario", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«abecedario» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de letras." },
+      { word: "alfabeto", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«alfabeto» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de letras." },
+      { word: "rosario", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "masculino", num: "singular", l: 2, r: "«rosario» es un sustantivo común, concreto y colectivo porque en singular nombra un conjunto de cuentas." },
+      { word: "Amazonas", tipo: "propio", l: 2, r: "«Amazonas» es un sustantivo propio (río o selva específica) y se escribe con mayúscula inicial." },
+      { word: "Pirineos", tipo: "propio", l: 2, r: "«Pirineos» es un sustantivo propio (cordillera concreta) y se escribe con mayúscula inicial." },
+      { word: "Alpes", tipo: "propio", l: 2, r: "«Alpes» es un sustantivo propio (cordillera concreta) y se escribe con mayúscula inicial." },
+      { word: "Andes", tipo: "propio", l: 2, r: "«Andes» es un sustantivo propio (cordillera concreta) y se escribe con mayúscula inicial." },
+      { word: "Sahara", tipo: "propio", l: 2, r: "«Sahara» es un sustantivo propio (desierto concreto) y se escribe con mayúscula inicial." },
+      { word: "Nilo", tipo: "propio", l: 2, r: "«Nilo» es un sustantivo propio (río específico) y se escribe con mayúscula inicial." },
+      { word: "Danubio", tipo: "propio", l: 2, r: "«Danubio» es un sustantivo propio (río específico) y se escribe con mayúscula inicial." },
+      { word: "Atlántico", tipo: "propio", l: 2, r: "«Atlántico» es un sustantivo propio (océano concreto) y se escribe con mayúscula inicial." },
+      { word: "Pacífico", tipo: "propio", l: 2, r: "«Pacífico» es un sustantivo propio (océano concreto) y se escribe con mayúscula inicial." },
+      { word: "Índico", tipo: "propio", l: 2, r: "«Índico» es un sustantivo propio (océano concreto) y se escribe con mayúscula inicial." },
+      { word: "Cantábrico", tipo: "propio", l: 2, r: "«Cantábrico» es un sustantivo propio (mar concreto) y se escribe con mayúscula inicial." },
+      { word: "Cervantes", tipo: "propio", l: 2, r: "«Cervantes» es un sustantivo propio (escritor concreto) y se escribe con mayúscula inicial." },
+      { word: "Goya", tipo: "propio", l: 2, r: "«Goya» es un sustantivo propio (pintor concreto) y se escribe con mayúscula inicial." },
+      { word: "Velázquez", tipo: "propio", l: 2, r: "«Velázquez» es un sustantivo propio (pintor concreto) y se escribe con mayúscula inicial." },
+      { word: "Picasso", tipo: "propio", l: 2, r: "«Picasso» es un sustantivo propio (pintor concreto) y se escribe con mayúscula inicial." },
+      { word: "mapa", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "Aunque acaba en -a, «mapa» es masculino («el mapa»)." },
+      { word: "mapas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«mapas» es masculino plural («los mapas»)." },
+      { word: "planeta", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«planeta» acaba en -a pero es masculino («el planeta»)." },
+      { word: "planetas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«planetas» es masculino plural («los planetas»)." },
+      { word: "día", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«día» es abstracto (unidad de tiempo) y masculino («el día»)." },
+      { word: "días", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«días» es abstracto, masculino y plural («los días»)." },
+      { word: "problema", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«problema» acaba en -a pero es masculino («el problema»)." },
+      { word: "problemas", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«problemas» es masculino plural («los problemas»)." },
+      { word: "idioma", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«idioma» acaba en -a pero es masculino («el idioma»)." },
+      { word: "tema", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«tema» es masculino («el tema»)." },
+      { word: "sistema", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«sistema» es masculino («el sistema»)." },
+      { word: "poema", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«poema» es masculino («el poema»)." },
+      { word: "clima", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«clima» es masculino («el clima»)." },
+      { word: "pijama", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«pijama» es masculino («el pijama»)." },
+      { word: "drama", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«drama» es masculino («el drama»)." },
+      { word: "esquema", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«esquema» es masculino («el esquema»)." },
+      { word: "programa", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«programa» es masculino («el programa»)." },
+      { word: "telegrama", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«telegrama» es masculino («el telegrama»)." },
+      { word: "aroma", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«aroma» se percibe por el olfato (concreto) y es masculino («el aroma»)." },
+      { word: "mano", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "Aunque acaba en -o, «mano» es femenino («la mano»)." },
+      { word: "manos", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«manos» es femenino plural («las manos»)." },
+      { word: "foto", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«foto» es acortamiento de «fotografía»: es femenino («la foto»)." },
+      { word: "fotos", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«fotos» es femenino plural («las fotos»)." },
+      { word: "moto", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«moto» es acortamiento de «motocicleta»: es femenino («la moto»)." },
+      { word: "motos", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«motos» es femenino plural («las motos»)." },
+      { word: "radio", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "Como aparato o emisora, «radio» es femenino («la radio»)." },
+      { word: "disco", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "Como acortamiento de «discoteca», «disco» es femenino; ten en cuenta la concordancia." },
+      { word: "agua", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "¡Ojo! «agua» es femenino (decimos «el agua fría», pero «las aguas» en plural)." },
+      { word: "aguas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«aguas» es femenino plural («las aguas»)." },
+      { word: "águila", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«águila» es femenino (aunque lleve «el» en singular: «el águila rápida»)." },
+      { word: "águilas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«águilas» es femenino plural («las águilas»)." },
+      { word: "hada", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«hada» es femenino («el hada buena» en singular, «las hadas» en plural)." },
+      { word: "hadas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«hadas» es femenino plural («las hadas»)." },
+      { word: "hacha", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«hacha» es femenino («el hacha afilada» / «las hachas»)." },
+      { word: "hachas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«hachas» es femenino plural («las hachas»)." },
+      { word: "alma", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«alma» es abstracto y femenino («el alma pura» / «las almas»)." },
+      { word: "almas", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«almas» es abstracto, femenino y plural." },
+      { word: "aula", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«aula» es femenino («el aula grande» / «las aulas»)." },
+      { word: "aulas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«aulas» es femenino plural («las aulas»)." },
+      { word: "arca", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«arca» es femenino («el arca» / «las arcas»)." },
+      { word: "arma", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«arma» es femenino («el arma» / «las armas»)." },
+      { word: "armas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«armas» es femenino plural («las armas»)." },
+      { word: "ave", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«ave» es femenino («el ave rápida» / «las aves»)." },
+      { word: "hambre", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«hambre» es abstracto y femenino («mucha hambre»)." },
+      { word: "área", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«área» es femenino («el área pequeña» / «las áreas»)." },
+      { word: "tijeras", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«tijeras» es común, concreto, individual, femenino y plural." },
+      { word: "gafas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«gafas» es femenino plural («las gafas»)." },
+      { word: "pinzas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«pinzas» es femenino plural («las pinzas»)." },
+      { word: "prismáticos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«prismáticos» es masculino plural («los prismáticos»)." },
+      { word: "víveres", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«víveres» se usa en plural y es masculino («los víveres»)." },
+      { word: "paraguas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«paraguas» es invariable en número; aquí se considera singular («el paraguas»)." },
+      { word: "pararrayos", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«pararrayos» es invariable; en singular decimos «el pararrayos»." },
+      { word: "abrebotellas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«abrebotellas» es invariable; en singular decimos «el abrebotellas»." },
+      { word: "sacapuntas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«sacapuntas» es invariable; en singular decimos «el sacapuntas»." },
+      { word: "saltamontes", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«saltamontes» es invariable; en singular decimos «el saltamontes»." },
+      { word: "ciempies", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«ciempies» es masculino (la grafía normativa es «ciempiés»)." },
+      { word: "crisis", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«crisis» es invariable en número y femenino («la crisis»)." },
+      { word: "tesis", tipo: "comun", nat: "abstracto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«tesis» es invariable en número y femenino («la tesis»)." },
+      { word: "análisis", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«análisis» es invariable y masculino («el análisis»)." },
+      { word: "lunes", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«lunes» es invariable en número y masculino («el lunes»)." },
+      { word: "martes", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«martes» es invariable en número y masculino («el martes»)." },
+      { word: "jueves", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«jueves» es invariable en número y masculino («el jueves»)." },
+      { word: "viernes", tipo: "comun", nat: "abstracto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«viernes» es invariable en número y masculino («el viernes»)." },
+      { word: "constelación", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 3, r: "«constelación» es colectivo porque en singular nombra un conjunto de estrellas." },
+      { word: "dentadura", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 3, r: "«dentadura» es el colectivo de diente: común, concreto, colectivo, femenino y singular." },
+      { word: "viento", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«viento» se percibe por el tacto y el oído, por eso es concreto." },
+      { word: "perfume", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«perfume» se percibe por el olfato, así que es concreto." },
+      { word: "música", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«música» se percibe por el oído, por eso es concreta." },
+      { word: "ruido", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«ruido» se percibe por el oído, por eso es concreto." },
+      { word: "frío", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«frío» se percibe por el tacto, así que suele clasificarse como concreto." },
+      { word: "calor", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«calor» se percibe por el tacto; en el español estándar es masculino («el calor»)." },
+      { word: "sabor", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«sabor» se percibe por el gusto, por eso es concreto." },
+      { word: "olor", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«olor» se percibe por el olfato, por eso es concreto." },
+      { word: "luz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«luz» se percibe por la vista: común, concreto, individual, femenino y singular." },
+      { word: "sombra", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«sombra» se percibe por la vista: común, concreto, individual, femenino y singular." },
+      { word: "humo", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«humo» se percibe por la vista y el olfato: concreto, masculino y singular." },
+      { word: "vapor", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«vapor» se percibe por la vista y el tacto: concreto, masculino y singular." },
+      { word: "niebla", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«niebla» se percibe por la vista: concreto, femenino y singular." },
+      { word: "relámpago", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«relámpago» se percibe por la vista: concreto, masculino y singular." },
+      { word: "trueno", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«trueno» se percibe por el oído: concreto, masculino y singular." },
+      { word: "guitarristas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«guitarristas» es individual en plural, masculino y plural." },
+      { word: "pianista", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "singular", l: 3, r: "«pianista» puede ser masculino o femenino según el artículo; aquí es masculino." },
+      { word: "periodista", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«periodista» es común en cuanto al género; aquí lo usamos en femenino." },
+      { word: "turistas", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«turistas» es individual en plural." },
+      { word: "atletas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«atletas» es individual en plural." },
+      { word: "florecillas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«florecillas» es femenino plural." },
+      { word: "árbitros", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«árbitros» es masculino plural." },
+      { word: "huéspedes", tipo: "comun", nat: "concreto", cant: "individual", gen: "masculino", num: "plural", l: 3, r: "«huéspedes» es masculino plural." },
+      { word: "peceras", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«peceras» es femenino plural." },
+      { word: "jeringas", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "plural", l: 3, r: "«jeringas» es femenino plural." },
+      { word: "cúpula", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«cúpula» es femenino singular." },
+      { word: "catedral", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«catedral» es femenino singular («la catedral»)." },
+      { word: "colmena", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "singular", l: 3, r: "«colmena» puede entenderse como colectivo (conjunto de abejas en su vivienda)." },
+      { word: "manadas", tipo: "comun", nat: "concreto", cant: "colectivo", gen: "femenino", num: "plural", l: 3, r: "«manada» es colectivo (conjunto de animales); aquí está en femenino plural." },
+      { word: "alumna", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«alumna» es femenino singular." },
+      { word: "cárcel", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«cárcel» es femenino singular («la cárcel»)." },
+      { word: "miel", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«miel» es femenino singular («la miel»)." },
+      { word: "sal", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«sal» es femenino singular («la sal»)." },
+      { word: "sangre", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«sangre» es femenino singular («la sangre»)." },
+      { word: "piel", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«piel» es femenino singular («la piel»)." },
+      { word: "nieve", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«nieve» es femenino singular («la nieve»)." },
+      { word: "nuez", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«nuez» es femenino singular («la nuez»)." },
+      { word: "voz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«voz» es femenino singular («la voz»)." },
+      { word: "cruz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«cruz» es femenino singular («la cruz»)." },
+      { word: "nariz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«nariz» es femenino singular («la nariz»)." },
+      { word: "cicatriz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«cicatriz» es femenino singular («la cicatriz»)." },
+      { word: "actriz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«actriz» es femenino singular («la actriz»)." },
+      { word: "emperatriz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«emperatriz» es femenino singular («la emperatriz»)." },
+      { word: "perdiz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«perdiz» es femenino singular («la perdiz»)." },
+      { word: "codorniz", tipo: "comun", nat: "concreto", cant: "individual", gen: "femenino", num: "singular", l: 3, r: "«codorniz» es femenino singular («la codorniz»)." },
+      { word: "Guadalquivir", tipo: "propio", l: 3, r: "«Guadalquivir» es un sustantivo propio porque nombra a un río concreto." },
+      { word: "Mediterráneo", tipo: "propio", l: 3, r: "«Mediterráneo» es un sustantivo propio porque nombra a un mar específico." },
+      { word: "Cantabria", tipo: "propio", l: 3, r: "«Cantabria» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Galicia", tipo: "propio", l: 3, r: "«Galicia» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Andalucía", tipo: "propio", l: 3, r: "«Andalucía» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Cataluña", tipo: "propio", l: 3, r: "«Cataluña» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Asturias", tipo: "propio", l: 3, r: "«Asturias» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Navarra", tipo: "propio", l: 3, r: "«Navarra» es un sustantivo propio porque nombra a un comunidad autónoma." },
+      { word: "Canarias", tipo: "propio", l: 3, r: "«Canarias» es un sustantivo propio porque nombra a un archipiélago concreto." },
+      { word: "Baleares", tipo: "propio", l: 3, r: "«Baleares» es un sustantivo propio porque nombra a un archipiélago concreto." },
+      { word: "Marte", tipo: "propio", l: 3, r: "«Marte» es un sustantivo propio porque nombra a un planeta concreto." },
+      { word: "Júpiter", tipo: "propio", l: 3, r: "«Júpiter» es un sustantivo propio porque nombra a un planeta concreto." },
+      { word: "Saturno", tipo: "propio", l: 3, r: "«Saturno» es un sustantivo propio porque nombra a un planeta concreto." },
+      { word: "Venus", tipo: "propio", l: 3, r: "«Venus» es un sustantivo propio porque nombra a un planeta concreto." },
+      { word: "Urano", tipo: "propio", l: 3, r: "«Urano» es un sustantivo propio porque nombra a un planeta concreto." }
+    ];
+
+    const LEVEL_NAMES = {
+      1: "Nivel 1 · Básicos",
+      2: "Nivel 2 · Abstractos y colectivos",
+      3: "Nivel 3 · Género y número especiales",
+      4: "Nivel 4 · Todos mezclados"
+    };
+
+    const LABELS = {
+      comun: "Común",
+      propio: "Propio",
+      concreto: "Concreto",
+      abstracto: "Abstracto",
+      individual: "Individual",
+      colectivo: "Colectivo",
+      masculino: "Masculino",
+      femenino: "Femenino",
+      singular: "Singular",
+      plural: "Plural"
+    };
+
+    /* =========================================================================
+       ESTADO GLOBAL
+       ========================================================================= */
+    const state = {
+      mode: "guided",       // "guided" | "manual"
+      level: 1,             // 1..4
+      guidedStreakUp: 0,    // 3 para subir
+      guidedFailStreak: 0,  // 2 para bajar
+      score: 0,
+      streak: 0,
+      sound: true,
+      usedWords: new Set(),
+      currentWord: null,
+      currentStep: 1,       // 1: común/propio | 2: concreto/abstracto | 3: indiv/colect | 4: género | 5: número | 6: resumen
+      hadMistakeInWord: false
+    };
+
+    /* =========================================================================
+       EFECTOS DE SONIDO
+       ========================================================================= */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "tap") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "step") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.07);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === "levelup") {
+          osc.type = "triangle";
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            osc.frequency.setValueAtTime(f, now + i * 0.08);
+          });
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      document.getElementById("btnSound").textContent = state.sound ? "🔊 Sonido" : "🔇 Silencio";
+    }
+
+    /* =========================================================================
+       NAVEGACIÓN Y MODOS
+       ========================================================================= */
+    function goHome() {
+      playTone("tap");
+      document.getElementById("viewSetup").style.display = "block";
+      document.getElementById("viewPlay").style.display = "none";
+      document.getElementById("levelNav").classList.remove("visible");
+      document.getElementById("btnHome").style.display = "none";
+      selectSetupMode(state.mode, true);
+      selectSetupLevel(state.level, true);
+    }
+
+    function selectSetupMode(mode, silent = false) {
+      if (!silent) playTone("tap");
+      state.mode = mode;
+      document.getElementById("optGuided").classList.toggle("selected", mode === "guided");
+      document.getElementById("optManual").classList.toggle("selected", mode === "manual");
+      document.getElementById("setupLevelPicker").classList.toggle("visible", mode === "manual");
+    }
+
+    function selectSetupLevel(lvl, silent = false) {
+      if (!silent) playTone("tap");
+      state.level = Number(lvl);
+      document.querySelectorAll(".level-pill-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.lvl) === state.level);
+      });
+    }
+
+    function startGame() {
+      playTone("step");
+      if (state.mode === "guided") {
+        state.level = 1;
+        state.guidedStreakUp = 0;
+        state.guidedFailStreak = 0;
+      }
+      document.getElementById("viewSetup").style.display = "none";
+      document.getElementById("viewPlay").style.display = "block";
+      document.getElementById("levelNav").classList.add("visible");
+      document.getElementById("btnHome").style.display = "inline-flex";
+      syncTopLevelUI();
+      nextWord();
+    }
+
+    function changeManualLevel(lvl) {
+      playTone("tap");
+      state.mode = "manual";
+      state.level = Number(lvl);
+      syncTopLevelUI();
+      showToast(`Modo Manual: ${LEVEL_NAMES[state.level]}`, false);
+      nextWord();
+    }
+
+    function togglePlayMode() {
+      playTone("tap");
+      if (state.mode === "guided") {
+        state.mode = "manual";
+        showToast("Cambiado a Selección Manual de Nivel", false);
+      } else {
+        state.mode = "guided";
+        state.guidedStreakUp = 0;
+        state.guidedFailStreak = 0;
+        showToast("Modo Guiado activado: avanza cada 3 sustantivos sin error", false);
+      }
+      syncTopLevelUI();
+    }
+
+    function syncTopLevelUI() {
+      document.querySelectorAll(".level-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.lvl) === state.level);
+      });
+
+      const modeBadge = document.getElementById("btnToggleMode");
+      if (state.mode === "guided") {
+        modeBadge.className = "mode-badge guided";
+        modeBadge.innerHTML = "🧭 Modo Guiado";
+      } else {
+        modeBadge.className = "mode-badge manual";
+        modeBadge.innerHTML = "🎛️ Nivel Manual";
+      }
+
+      document.getElementById("currentLevelBadge").textContent = LEVEL_NAMES[state.level];
+
+      const guidedBox = document.getElementById("guidedProgressBox");
+      if (state.mode === "guided") {
+        guidedBox.style.display = "flex";
+        document.getElementById("guidedLevelLabel").textContent =
+          state.level < 4 ? `Nivel ${state.level}/4 · Sube con 3 sin fallo` : `Nivel máximo (4/4)`;
+        const dots = document.querySelectorAll("#guidedDots .g-dot");
+        dots.forEach((d, i) => d.classList.toggle("filled", i < state.guidedStreakUp));
+      } else {
+        guidedBox.style.display = "none";
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isDown = false) {
+      const el = document.getElementById("levelToast");
+      el.textContent = msg;
+      el.className = "level-toast visible" + (isDown ? " down" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("visible");
+      }, 3600);
+    }
+
+    /* =========================================================================
+       SELECCIÓN DE SUSTANTIVO
+       ========================================================================= */
+    function pickWordForCurrentLevel() {
+      const pool = state.level === 4
+        ? NOUNS
+        : NOUNS.filter(w => w.l === state.level);
+
+      let candidates = pool.filter(w => !state.usedWords.has(w.word));
+      if (candidates.length === 0) {
+        pool.forEach(w => state.usedWords.delete(w.word));
+        candidates = pool;
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      state.usedWords.add(chosen.word);
+      return chosen;
+    }
+
+    /* =========================================================================
+       FLUJO PRINCIPAL DE LOS 5 PASOS
+       ========================================================================= */
+    function nextWord() {
+      const w = pickWordForCurrentLevel();
+      state.currentWord = w;
+      state.currentStep = 1;
+      state.hadMistakeInWord = false;
+
+      document.getElementById("feedbackPanel").classList.remove("visible");
+      document.getElementById("targetWordWrap").style.display = "block";
+      document.getElementById("targetWordBox").textContent = w.word;
+      hideHint();
+      syncTopLevelUI();
+      renderCurrentStep();
+    }
+
+    function updateStepperUI(endedAsPropio = false) {
+      for (let i = 1; i <= 5; i++) {
+        const chip = document.getElementById("stepChip" + i);
+        chip.classList.remove("active", "done", "skipped");
+        if (endedAsPropio && i > 1) {
+          chip.classList.add("skipped");
+          chip.querySelector(".step-badge").textContent = "—";
+        } else if (i < state.currentStep) {
+          chip.classList.add("done");
+          chip.querySelector(".step-badge").textContent = "✓";
+        } else if (i === state.currentStep) {
+          chip.classList.add("active");
+          chip.querySelector(".step-badge").textContent = String(i);
+        } else {
+          chip.querySelector(".step-badge").textContent = String(i);
+        }
+      }
+    }
+
+    function renderWordMemory() {
+      const bar = document.getElementById("wordMemoryBar");
+      const w = state.currentWord;
+      const items = [];
+
+      if (state.currentStep >= 2) {
+        items.push(`<span class="mem-badge tipo">🏷️ <strong>${LABELS[w.tipo]}</strong></span>`);
+      }
+      if (state.currentStep >= 3) {
+        items.push(`<span class="mem-badge naturaleza">👁️ <strong>${LABELS[w.nat]}</strong></span>`);
+      }
+      if (state.currentStep >= 4) {
+        items.push(`<span class="mem-badge cantidad">🧩 <strong>${LABELS[w.cant]}</strong></span>`);
+      }
+      if (state.currentStep >= 5) {
+        items.push(`<span class="mem-badge genero">⚧ <strong>${LABELS[w.gen]}</strong></span>`);
+      }
+
+      bar.innerHTML = items.join("");
+    }
+
+    function showHint(msg) {
+      const el = document.getElementById("inlineHint");
+      el.innerHTML = msg;
+      el.classList.add("visible");
+    }
+
+    function hideHint() {
+      const el = document.getElementById("inlineHint");
+      el.classList.remove("visible");
+    }
+
+    const STEP_CONFIG = {
+      1: {
+        title: "Paso 1 · ¿Es un sustantivo común o propio?",
+        desc: "Si es propio, el análisis finalizará automáticamente.",
+        field: "tipo",
+        options: [
+          { value: "comun", label: "Común", emoji: "📦", desc: "Clase general (perro, mesa, río)" },
+          { value: "propio", label: "Propio", emoji: "📍", desc: "Nombre único en mayúscula" }
+        ],
+        hintWrong: (w) => w.tipo === "propio"
+          ? `❌ Fíjate bien: «${w.word}» se escribe con mayúscula inicial porque nombra a un ser o lugar concreto.`
+          : `❌ «${w.word}» nombra a una clase general de seres, objetos o ideas, no a uno único en particular.`
+      },
+      2: {
+        title: "Paso 2 · ¿Es concreto o abstracto?",
+        desc: "Piensa si puedes percibirlo con alguno de los cinco sentidos.",
+        field: "nat",
+        options: [
+          { value: "concreto", label: "Concreto", emoji: "👀", desc: "Se percibe con los sentidos" },
+          { value: "abstracto", label: "Abstracto", emoji: "💭", desc: "Sentimiento, idea o cualidad" }
+        ],
+        hintWrong: (w) => w.nat === "concreto"
+          ? `❌ Pista: «${w.word}» sí se puede percibir por los sentidos (ver, tocar, oír, oler...).`
+          : `❌ Pista: «${w.word}» no se puede tocar ni ver con los sentidos; es una idea, emoción o concepto.`
+      },
+      3: {
+        title: "Paso 3 · ¿Es individual o colectivo?",
+        desc: "Fíjate en lo que significa la palabra en singular.",
+        field: "cant",
+        options: [
+          { value: "individual", label: "Individual", emoji: "1️⃣", desc: "En singular nombra a uno solo" },
+          { value: "colectivo", label: "Colectivo", emoji: "👥", desc: "En singular nombra a un grupo" }
+        ],
+        hintWrong: (w) => w.cant === "colectivo"
+          ? `❌ Pista: ya en singular, «${w.word}» designa a un conjunto de seres u objetos de la misma clase.`
+          : `❌ Pista: piensa en singular; aunque la palabra esté en plural, si en singular nombra a uno solo es individual.`
+      },
+      4: {
+        title: "Paso 4 · ¿Cuál es su género?",
+        desc: "Prueba a poner delante «el / los» o «la / las».",
+        field: "gen",
+        options: [
+          { value: "masculino", label: "Masculino", emoji: "♂️", desc: "Concuerda con el / los / un" },
+          { value: "femenino", label: "Femenino", emoji: "♀️", desc: "Concuerda con la / las / una" }
+        ],
+        hintWrong: (w) => `❌ Pista: prueba con el adjetivo o con el artículo en plural para comprobar la concordancia de «${w.word}».`
+      },
+      5: {
+        title: "Paso 5 · ¿Cuál es su número?",
+        desc: "Indica si designa a un solo elemento o a varios.",
+        field: "num",
+        options: [
+          { value: "singular", label: "Singular", emoji: "🔹", desc: "Uno solo" },
+          { value: "plural", label: "Plural", emoji: "🔸", desc: "Más de uno" }
+        ],
+        hintWrong: (w) => `❌ Pista: fíjate en si el sustantivo «${w.word}» concuerda con un determinante singular (el/la) o plural (los/las).`
+      }
+    };
+
+    function renderCurrentStep() {
+      updateStepperUI(false);
+      renderWordMemory();
+      hideHint();
+
+      const cfg = STEP_CONFIG[state.currentStep];
+      const stage = document.getElementById("stepStage");
+
+      stage.innerHTML = `
+        <div class="step-prompt">
+          <h3>${cfg.title}</h3>
+          <p>${cfg.desc}</p>
+        </div>
+        <div class="options-grid">
+          ${cfg.options.map(opt => `
+            <button type="button" class="opt-btn" onclick="validateStep('${opt.value}', this)">
+              <span class="opt-emoji">${opt.emoji}</span>
+              <span>${opt.label}</span>
+              <small>${opt.desc}</small>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function validateStep(chosenVal, btnEl) {
+      const w = state.currentWord;
+      const cfg = STEP_CONFIG[state.currentStep];
+      const expectedVal = w[cfg.field];
+
+      if (chosenVal === expectedVal) {
+        btnEl.classList.add("correct");
+        document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+
+        // Si en el paso 1 es propio, finaliza inmediatamente el análisis
+        if (state.currentStep === 1 && w.tipo === "propio") {
+          playTone("ok");
+          setTimeout(() => completeWordAnalysis(true), 320);
+          return;
+        }
+
+        // Si acaba de completar el paso 5, finaliza el análisis
+        if (state.currentStep === 5) {
+          playTone("ok");
+          setTimeout(() => completeWordAnalysis(false), 320);
+          return;
+        }
+
+        playTone("step");
+        setTimeout(() => {
+          state.currentStep += 1;
+          renderCurrentStep();
+        }, 300);
+      } else {
+        state.hadMistakeInWord = true;
+        playTone("bad");
+        btnEl.classList.add("wrong");
+        btnEl.disabled = true;
+        showHint(cfg.hintWrong(w));
+      }
+    }
+
+    /* =========================================================================
+       COMPLETAR ANÁLISIS Y ACTUALIZAR PROGRESIÓN
+       ========================================================================= */
+    function completeWordAnalysis(isPropio) {
+      const w = state.currentWord;
+      state.currentStep = 6;
+      updateStepperUI(isPropio);
+      hideHint();
+      document.getElementById("stepStage").innerHTML = "";
+      document.getElementById("wordMemoryBar").innerHTML = "";
+      document.getElementById("targetWordWrap").style.display = "none";
+
+      state.score += 1;
+      if (!state.hadMistakeInWord) {
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+      }
+
+      document.getElementById("statScore").textContent = state.score;
+      document.getElementById("statStreak").textContent = state.streak;
+
+      if (state.mode === "guided") {
+        if (!state.hadMistakeInWord) {
+          state.guidedStreakUp += 1;
+          state.guidedFailStreak = 0;
+          if (state.guidedStreakUp >= 3 && state.level < 4) {
+            state.level += 1;
+            state.guidedStreakUp = 0;
+            playTone("levelup");
+            showToast(`🚀 ¡3 sustantivos seguidos sin fallos! Subes al ${LEVEL_NAMES[state.level]}`, false);
+          }
+        } else {
+          state.guidedStreakUp = 0;
+          state.guidedFailStreak += 1;
+          if (state.guidedFailStreak >= 2 && state.level > 1) {
+            state.level -= 1;
+            state.guidedFailStreak = 0;
+            showToast(`🛡️ Reforzamos base: bajamos al ${LEVEL_NAMES[state.level]}`, true);
+          }
+        }
+      }
+
+      syncTopLevelUI();
+
+      const panel = document.getElementById("feedbackPanel");
+      document.getElementById("feedbackStatus").textContent = isPropio
+        ? "🎉 ¡Sustantivo propio! Análisis finalizado"
+        : "🎉 ¡Análisis completo!";
+      document.getElementById("feedbackTag").textContent = isPropio
+        ? "Sustantivo propio"
+        : "Sustantivo común";
+      document.getElementById("finalWordHero").textContent = w.word;
+
+      const breakdown = document.getElementById("feedbackBreakdown");
+      if (isPropio) {
+        breakdown.innerHTML = `
+          <div class="attr-pill c-propio">
+            <span class="txt">Propio</span>
+            <span class="lbl">Clase</span>
+          </div>
+        `;
+      } else {
+        breakdown.innerHTML = `
+          <div class="attr-pill c-tipo">
+            <span class="txt">${LABELS[w.tipo]}</span>
+            <span class="lbl">Clase</span>
+          </div>
+          <div class="attr-pill c-nat">
+            <span class="txt">${LABELS[w.nat]}</span>
+            <span class="lbl">Naturaleza</span>
+          </div>
+          <div class="attr-pill c-cant">
+            <span class="txt">${LABELS[w.cant]}</span>
+            <span class="lbl">Cantidad</span>
+          </div>
+          <div class="attr-pill c-gen">
+            <span class="txt">${LABELS[w.gen]}</span>
+            <span class="lbl">Género</span>
+          </div>
+          <div class="attr-pill c-num">
+            <span class="txt">${LABELS[w.num]}</span>
+            <span class="lbl">Número</span>
+          </div>
+        `;
+      }
+
+      document.getElementById("feedbackRule").textContent = w.r;
+      panel.classList.add("visible");
+    }
+
+    /* =========================================================================
+       MODAL DE AYUDA
+       ========================================================================= */
+    function openGuide() {
+      playTone("tap");
+      document.getElementById("guideModal").classList.add("visible");
+    }
+
+    function closeGuide() {
+      playTone("tap");
+      document.getElementById("guideModal").classList.remove("visible");
+    }
+
+    /* =========================================================================
+       ATAJOS DE TECLADO (Enter para empezar/avanzar y 1-2 para opciones)
+       ========================================================================= */
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("guideModal").classList.contains("visible")) {
+        if (e.key === "Escape") closeGuide();
+        return;
+      }
+      if (document.getElementById("viewPlay").style.display === "none") {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          startGame();
+        }
+        return;
+      }
+
+      if (e.key === "Enter" && state.currentStep === 6) {
+        e.preventDefault();
+        nextWord();
+        return;
+      }
+
+      if (e.key === "1" || e.key === "2") {
+        const idx = Number(e.key) - 1;
+        const btns = document.querySelectorAll("#stepStage .opt-btn:not(:disabled)");
+        if (btns[idx]) btns[idx].click();
+      }
+    });
+  </script>
+</body>
+</html>
